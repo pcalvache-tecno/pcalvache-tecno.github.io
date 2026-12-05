@@ -185,7 +185,7 @@ function calc(){O={};F[mode].forEach(a=>O[a[0]]=num(a[0]));R=solve();const r=R,o
  else{const tip=mode==='s'?'d\'excitació en sèrie':mode==='d'?'d\'excitació en derivació':'d\'excitació independent';
   en='Un motor de corrent continu '+tip+' s\'alimenta a '+nn(o.U)+' V i consumeix '+nn(o.I)+' A. La resistència de l\'induït és de '+nn(o.Ri)+' Ω'+(mode==='s'?' i la del debanat sèrie de '+nn(o.Rs)+' Ω':mode==='d'?' i la del circuit d\'excitació de '+nn(o.Rx)+' Ω':'')+'. Gira a '+nn(o.n)+' min⁻¹'+(o.Pm>0?' i té unes pèrdues mecàniques i al ferro de '+nn(o.Pm)+' W.':'. Negligiu les pèrdues mecàniques.');
   ap=[[mode==='d'?'Calculeu el corrent d\'excitació, el de l\'induït i la força contraelectromotriu.':'Calculeu la força contraelectromotriu.',0.5],['Calculeu la potència absorbida, les pèrdues al coure i la potència útil.',0.75],['Calculeu el rendiment i el parell útil.',0.75],[o.k>0?'Calculeu el corrent d\'arrencada directa i la resistència que cal posar en sèrie amb l\'induït per limitar-lo a '+nn(o.k)+' vegades el corrent nominal.':'Calculeu el corrent que consumiria l\'induït en arrencar directament i comenteu-ne el resultat.',0.5]]}
- $('enun').innerHTML='<p>'+en+'</p><ol class="ap" type="a">'+ap.map(a=>'<li>'+a[0]+' <span class="pts">['+nn(a[1])+' punts]</span></li>').join('')+'</ol>';
+ $('enun').innerHTML='<p>'+en+'</p><ol class="ap" type="a">'+ap.map(a=>'<li>'+a[0]+' <span class="pts">['+nn(a[1])+(a[1]===1?' punt':' punts')+']</span></li>').join('')+'</ol>';
  if(V3.ready)V3.rebuild()}
 
 function setMode(m,keep){mode=m;['s','d','i','a'].forEach(x=>$('m_'+x).setAttribute('aria-pressed',x===m));form(keep);calc()}

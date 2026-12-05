@@ -199,7 +199,7 @@ function enun(S){const els=[];if(true)els.push('una resistència R = '+nn(P.R)+'
  let ap;
  if(mode==='s')ap=[['Calculeu '+(P.L>0&&P.C>0?'les reactàncies':'la reactància')+' i la impedància del circuit.',0.5],['Calculeu la intensitat i la lectura del wattímetre.',0.5],['Calculeu el factor de potència i indiqueu si el circuit és inductiu o capacitiu.',0.5],['Calculeu les potències reactiva i aparent.',0.5],[isFinite(S.f0)?'Calculeu la freqüència de ressonància i la intensitat a aquesta freqüència.':(S.Q>0?'Calculeu el condensador que caldria connectar en paral·lel per tenir cos φ = 1.':'Calculeu la tensió en borns de cada element.'),0.5]];
  else ap=[['Calculeu la intensitat de cada branca.',0.75],['Calculeu la intensitat total que dona la font (lectura de l\'amperímetre).',0.5],['Calculeu les potències activa, reactiva i aparent, i la lectura del wattímetre.',0.75],['Calculeu el factor de potència i indiqueu-ne el caràcter.',0.5]];
- return '<p>Un circuit '+(mode==='s'?'sèrie':'paral·lel')+' format per '+list+' s\'alimenta amb una font de corrent altern de '+nn(P.U)+' V i '+nn(P.f)+' Hz. Un amperímetre i un wattímetre ideals mesuren la intensitat i la potència que dona la font.</p><ol class="ap" type="a">'+ap.map(a=>'<li>'+a[0]+' <span class="pts">['+nn(a[1])+' punts]</span></li>').join('')+'</ol>'}
+ return '<p>Un circuit '+(mode==='s'?'sèrie':'paral·lel')+' format per '+list+' s\'alimenta amb una font de corrent altern de '+nn(P.U)+' V i '+nn(P.f)+' Hz. Un amperímetre i un wattímetre ideals mesuren la intensitat i la potència que dona la font.</p><ol class="ap" type="a">'+ap.map(a=>'<li>'+a[0]+' <span class="pts">['+nn(a[1])+(a[1]===1?' punt':' punts')+']</span></li>').join('')+'</ol>'}
 
 /* ---------- interfície ---------- */
 const ins={};

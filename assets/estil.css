@@ -73,3 +73,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:16px 0;color:var
 .meter{flex:1;min-width:120px;background:#111;color:#f2f2f2;border-radius:10px;padding:8px 12px;font:600 1.3rem/1.2 ui-monospace,Consolas,monospace}
 .meter small{display:block;color:#bbb;font:600 .8rem system-ui,sans-serif}
 .meters{display:flex;gap:10px;flex-wrap:wrap}
+.ov{text-decoration:overline}
+table.tt td,table.tt th{text-align:center;min-width:2.2em;padding:3px 6px}
+.inp.wide{width:220px;max-width:60vw}

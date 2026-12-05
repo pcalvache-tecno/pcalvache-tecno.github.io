@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratori lògic · simulador</title>
+<link rel="stylesheet" href="../assets/estil.css">
+<style>
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.row2{grid-template-columns:minmax(0,1fr)}}
+svg.lgfig{display:block;margin:6px auto;max-width:100%;height:auto;color:var(--ink)}
+table.tt td.out{cursor:pointer;font-weight:700;user-select:none}
+table.tt tr.cur td{background:#fde2dc;color:#111}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.sw button{min-width:64px}
+.lamp{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);vertical-align:middle;margin-left:6px}
+.lamp.on{background:#ffd84d;box-shadow:0 0 14px #ffcc00}
+</style>
+</head>
+<body>
+<header class="top noprint"><div class="in">
+  <a class="brand" href="../index.html">Tecnologia i Enginyeria II · 2n BAT</a>
+  <nav><a href="../index.html">Inici</a><a href="../simuladors.html" aria-current="page">Simuladors</a><a href="../pau.html">PAU</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb noprint"><a href="../index.html">Inici</a> / <a href="../simuladors.html">Simuladors</a> / Laboratori lògic</p>
+<div class="hero"><h1>Laboratori lògic</h1>
+<p>Escriu una funció, clica les sortides de la taula de veritat o tria un sistema: veuràs el mapa de Karnaugh amb els grups, la funció simplificada, l'esquema de portes i el de contactes. Prem les entrades per provar el circuit.</p></div>
+
+<section class="card noprint">
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b>Variables:</b><button class="tg" id="n2">2</button><button class="tg" id="n3">3</button><button class="tg" id="n4">4</button>
+  <span style="flex:1"></span><label for="story" style="font-weight:600">Sistema:</label><select id="story" style="font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:320px"></select></div>
+ <div class="fld" style="margin-top:10px"><label for="expr">Funció S =</label><input id="expr" autocomplete="off" autocapitalize="off" spellcheck="false" value="(c+p)o'"><span class="u"><button class="btn sec" id="bExpr" style="margin:0">Aplica</button></span></div>
+ <div class="fld"><label for="names">Noms de les variables</label><input id="names" autocomplete="off" autocapitalize="off" spellcheck="false" value="c,p,o"><span class="u">separats per comes</span></div>
+ <p id="err" class="warn" hidden></p>
+ <p style="margin:4px 0 0;color:var(--mute);font-size:.88rem"><b>+</b> = OR · <b>·</b> o res = AND · <b>'</b> = negació · parèntesis permesos. També pots clicar les sortides de la taula (0 → 1 → X indiferent).</p>
+</section>
+
+<div class="row2">
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Taula de veritat</h2><div id="tt" class="tablewrap"></div></section>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Mapa de Karnaugh</h2><svg id="km" class="lgfig" style="width:320px"></svg>
+ <p style="margin:6px 0 0">Canònica: <span id="can"></span></p>
+ <p style="margin:6px 0 0;font-size:1.15rem"><b>Simplificada: <span id="sname">S</span> = <span id="simp"></span></b></p><div id="grp" style="font-size:.92rem"></div></section>
+</div>
+
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Prova el circuit</h2>
+ <div class="sw" id="sw"></div><p style="margin:2px 0 8px">Sortida S = <b id="sv"></b><span class="lamp" id="lamp"></span></p>
+ <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap"><button class="tg" id="vG" aria-pressed="true">Portes lògiques</button><button class="tg" id="vC" aria-pressed="false">Contactes</button><button class="tg" id="v3d" aria-pressed="false">Vista 3D</button></div>
+ <svg id="gt" class="lgfig" style="width:620px"></svg><svg id="ct" class="lgfig" style="width:560px;display:none"></svg>
+ <div id="v3w" hidden><div id="v3c" style="height:380px;border-radius:10px;overflow:hidden;background:var(--soft);touch-action:none;margin-top:8px"></div><p id="v3msg" style="margin:6px 0 0;color:var(--bad);font-size:.9rem"></p></div>
+ <p style="margin:6px 0 0;color:var(--mute);font-size:.86rem">Cables en vermell: valor 1 · en gris: valor 0. Contactes en verd: tancats · en vermell: oberts.</p>
+</section>
+
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Enunciat tipus PAU</h2><div id="enun"></div>
+<div class="noprint"><button class="btn sec" id="bCopy">Copia l'enunciat</button><button class="btn sec" id="bLink">Copia l'enllaç d'aquest exercici</button><button class="btn sec" id="bPrint">Imprimeix / desa en PDF</button></div><p id="msg" style="color:var(--mute);font-size:.88rem;margin:4px 0 0"></p></section>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Resolució pas a pas</h2><details class="sol" id="solBox"><summary>Mostra la resolució</summary><div id="sol"></div></details></section>
+<footer class="noprint">Simulador del bloc de <a href="../digitals.html">sistemes digitals i de control</a>.</footer>
+</main>
+<script src="../assets/logica.js"></script>
+<script src="../assets/bloc.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),L=window.LG,PS=window.U.pas,ov=L.ov;
+const ST=[
+ ['— lliure —','',null,'S',null],
+ ['Porta de garatge','La porta d\'un garatge s\'obre (motor M) quan es prem el comandament a distància o el polsador interior, però mai si la fotocèl·lula detecta un obstacle.',[['c','comandament premut','no premut'],['p','polsador premut','no premut'],['o','obstacle detectat','no detectat']],'M',"(c+p)o'"],
+ ['Bomba de rec','La bomba de rec d\'un hivernacle (B) funciona quan la terra és seca, excepte si és de dia i alhora plou.',[['h','terra seca','terra humida'],['l','és de dia','és de nit'],['p','plou','no plou']],'B',"h(lp)'"],
+ ['Barrera d\'un pàrquing','La barrera d\'un pàrquing (B) s\'aixeca si l\'usuari passa una targeta vàlida i el pàrquing no és ple, o bé si el vigilant prem el polsador d\'obertura.',[['t','targeta vàlida','no vàlida'],['p','pàrquing ple','no ple'],['v','polsador premut','no premut']],'B',"tp'+v"],
+ ['Ventilació d\'un túnel','Els ventiladors d\'un túnel (V) s\'engeguen si el nivell de CO és alt o si hi ha fum, sempre que l\'operari no hagi activat el mode manteniment.',[['c','CO alt','CO normal'],['f','fum detectat','sense fum'],['m','manteniment activat','desactivat']],'V',"(c+f)m'"],
+ ['Llum d\'escala amb 3 commutadors','El llum d\'una escala (L) es controla amb tres interruptors commutats. El llum canvia d\'estat cada vegada que s\'acciona qualsevol interruptor (comença apagat amb tots a 0).',[['a','interruptor a 1','a 0'],['b','interruptor a 1','a 0'],['c','interruptor a 1','a 0']],'L',"a'b'c+a'bc'+ab'c'+abc"],
+ ['Enllumenat d\'un pati (4 variables)','El llum L d\'un pati s\'encén si és fosc i es detecta presència. També s\'encén si és fosc i es prem el polsador manual, però només fora de l\'horari nocturn que marca un temporitzador.',[['f','és fosc','hi ha llum'],['p','presència detectada','no'],['m','polsador premut','no'],['t','horari nocturn','fora d\'horari nocturn']],'L',"fp+fmt'"],
+ ['Dipòsit amb dos sensors (indiferents)','Un dipòsit té un sensor de nivell baix (b) i un d\'alt (a), que valen 1 quan estan coberts d\'aigua. La bomba d\'omplir (P) funciona quan el nivell és per sota del sensor baix, i també entre els dos sensors si l\'interruptor de reomplir (r) està activat. La combinació a = 1 i b = 0 és impossible.',[['a','sensor alt cobert','descobert'],['b','sensor baix cobert','descobert'],['r','reomplir activat','desactivat']],'P',null]
+];
+let n=3,vars=['c','p','o'],t=[],dc=[],terms=[],vals=[0,0,0],sIdx=1,outName='S';
+const sel=$('story');sel.innerHTML=ST.map((s,i)=>'<option value="'+i+'">'+s[0]+'</option>').join('');
+function setN(k,keepVars){n=k;['n2','n3','n4'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i+2===k));if(!keepVars){vars=['a','b','c','d'].slice(0,k);$('names').value=vars.join(',')}vals=Array(k).fill(0)}
+function fromExpr(){$('err').hidden=true;try{const v=$('names').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);if(v.length<2||v.length>4||v.some(x=>!/^[a-z]$/.test(x)))throw new Error('Escriu 2, 3 o 4 variables d\'una sola lletra, separades per comes.');
+  if(new Set(v).size!==v.length)throw new Error('Hi ha variables repetides.');setN(v.length,true);vars=v;t=L.tt(L.parse($('expr').value,vars),n);dc=[];update()}catch(e){$('err').hidden=false;$('err').textContent='⚠ '+e.message}}
+function loadStory(i){sIdx=i;const s=ST[i];if(!s[2]){outName='S';return}outName=s[3];const v=s[2].map(x=>x[0]);$('names').value=v.join(',');
+ if(s[4]){$('expr').value=s[4];fromExpr()}else{setN(3,true);vars=v;t=[0,0,0,0,0,0,0,0];[[0,0,0],[0,0,1],[0,1,1]].forEach(b=>t[b[0]*4+b[1]*2+b[2]]=1);dc=[4,5];t[4]=0;t[5]=0;$('expr').value='';update()}}
+function cyc(m){if(dc.includes(m)){dc=dc.filter(x=>x!==m);t[m]=0}else if(t[m]===1){t[m]=0;dc.push(m)}else t[m]=1;sIdx=0;sel.value='0';outName='S';update()}
+function update(){terms=L.minimize(t,n,dc);const S=outName;
+ // taula
+ let h='<table class="ftab tt"><tr>'+vars.map(v=>'<th>'+v+'</th>').join('')+'<th>'+S+'</th></tr>';for(let m=0;m<(1<<n);m++){const b=L.bits(m,n),cur=b.every((x,k)=>x===vals[k]);h+='<tr'+(cur?' class="cur"':'')+'>'+b.map(x=>'<td>'+x+'</td>').join('')+'<td class="out" data-m="'+m+'" title="Clica per canviar">'+(dc.includes(m)?'X':t[m])+'</td></tr>'}
+ $('tt').innerHTML=h+'</table>';$('tt').querySelectorAll('td.out').forEach(td=>td.onclick=()=>cyc(+td.dataset.m));
+ const tk=t.map((x,m)=>dc.includes(m)?'X':x);
+ L.kmap($('km'),tk,vars,terms);$('can').innerHTML=L.canon(t,vars,true);$('simp').innerHTML=L.sop(terms,vars,true);$('sname').textContent=S;
+ $('grp').innerHTML=terms.map((c,g)=>'<div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:'+L.COL[g%8]+'"></span> '+L.sop([c],vars,true)+'</div>').join('');
+ switches();circuit();steps();statement();if(V3.ready)V3.rebuild()}
+function out(){let any=false;terms.forEach(c=>{if(L.termLits(c,n).every(l=>vals[l[0]]===l[1]))any=true});if(terms.length===1&&terms[0].mask===0)any=true;return any?1:0}
+function switches(){$('sw').innerHTML=vars.map((v,k)=>'<button class="tg" data-k="'+k+'" aria-pressed="'+(vals[k]===1)+'">'+v+' = '+vals[k]+'</button>').join('');$('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;vals[k]=1-vals[k];update()})}
+function circuit(){L.gates($('gt'),terms,vars,vals);L.contacts($('ct'),terms,vars,vals);const o=out();$('sv').textContent=o;$('lamp').className='lamp'+(o?' on':'')}
+function steps(){let h='',k=0;const st=(a,...r)=>{h+=PS('Pas '+(++k)+'. '+a,...r)};const S=outName,ones=t.map((x,m)=>x?m:-1).filter(m=>m>=0);
+ st('Taula de veritat','Amb '+n+' variables hi ha 2<sup>'+n+'</sup> = '+(1<<n)+' combinacions. La sortida val 1 a les files '+ones.join(', ')+(dc.length?' i és indiferent (X) a les files '+dc.join(', '):'')+'.','','','');
+ st('Funció canònica','Un producte per cada fila amb sortida 1: la variable va negada si val 0 en aquella fila.','',S+' = '+L.canon(t,vars,true),'');
+ terms.forEach((c,g)=>{const lits=L.termLits(c,n),fixed=lits.map(l=>vars[l[0]]+' = '+l[1]),free=vars.filter((v,i)=>!lits.some(l=>l[0]===i)),size=1<<free.length;
+  st('Grup '+(g+1)+' de Karnaugh','Grup de '+size+' casell'+(size>1?'es':'a')+'. '+(free.length?'Hi canvia'+(free.length>1?'n':'')+' '+free.join(' i ')+', que desapareix'+(free.length>1?'en':'')+'. ':'')+(fixed.length?'Es mantenen '+fixed.join(', ')+'.':''),'','',L.sop([c],vars,true))});
+ st('Funció simplificada','Sumem (OR) els termes de tots els grups.','','',S+' = '+L.sop(terms,vars,true));
+ st('Esquemes','A les portes: una AND per cada terme i una OR final; les variables negades passen per una porta NOT. Als contactes: cada terme és una branca de contactes en sèrie i les branques van en paral·lel.','','','');
+ $('sol').innerHTML=h}
+function statement(){const s=ST[sIdx];let en;
+ if(s[2]){en='<p>'+s[1]+'</p><div class="tablewrap"><table class="ftab">'+s[2].map(v=>'<tr><td>'+v[0]+'</td><td>1: '+v[1]+'</td><td>0: '+v[2]+'</td></tr>').join('')+'<tr><td>'+s[3]+'</td><td>1: activat</td><td>0: aturat</td></tr></table></div>'}
+ else en='<p>Un sistema automàtic té '+n+' entrades ('+vars.join(', ')+') i una sortida S que segueix la funció S = '+L.canon(t,vars,true)+(dc.length?', amb les combinacions '+dc.join(', ')+' indiferents':'')+'.</p>';
+ const ap=[[s[2]?'Escriviu la taula de veritat del sistema.':'Escriviu la taula de veritat.',n===4?1:0.75],['Determineu la funció lògica i simplifiqueu-la.',1],['Dibuixeu l\'esquema de portes lògiques equivalent.',n===4?0.5:0.75]];
+ $('enun').innerHTML=en+'<ol class="ap" type="a">'+ap.map(a=>'<li>'+a[0]+' <span class="pts">['+String(a[1]).replace('.',',')+(a[1]===1?' punt':' punts')+']</span></li>').join('')+'</ol>'}
+['n2','n3','n4'].forEach((id,i)=>$(id).onclick=()=>{setN(i+2);t=Array(1<<n).fill(0);dc=[];sIdx=0;sel.value='0';outName='S';$('expr').value='';update()});
+$('bExpr').onclick=()=>{sIdx=0;sel.value='0';outName='S';fromExpr()};$('expr').addEventListener('keydown',e=>{if(e.key==='Enter')$('bExpr').click()});
+sel.onchange=()=>loadStory(+sel.value);
+function view(v){$('vG').setAttribute('aria-pressed',v==='g');$('vC').setAttribute('aria-pressed',v==='c');$('v3d').setAttribute('aria-pressed',v==='3');$('gt').style.display=v==='g'?'block':'none';$('ct').style.display=v==='c'?'block':'none';$('v3w').hidden=v!=='3';
+ if(v!=='3'){V3.on=false;return}ensure(()=>{if(!V3.ready)init3d();V3.on=true;V3.resize()})}
+$('vG').onclick=()=>view('g');$('vC').onclick=()=>view('c');$('v3d').onclick=()=>view('3');
+$('bCopy').onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText($('enun').innerText).then(()=>$('msg').textContent='Enunciat copiat.')};
+$('bLink').onclick=()=>{const url=location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify({v:vars,t,dc,s:sIdx}));try{history.replaceState(null,'',url)}catch(e){}
+ if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>$('msg').textContent='Enllaç copiat. Qui l\'obri veurà aquest mateix exercici.',()=>$('msg').textContent=url);else $('msg').textContent=url};
+$('bPrint').onclick=()=>{$('solBox').open=true;window.print()};
+
+/* ---------- 3D: tauler amb interruptors i làmpada ---------- */
+const V3={ready:false,on:false},CDN='https://cdn.jsdelivr.net/npm/three@0.128.0/';
+function load(src,ok,bad){const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)}
+function ensure(cb){const m=$('v3msg');if(window.THREE&&THREE.OrbitControls){cb();return}m.textContent='Carregant el motor 3D…';const bad=()=>{m.textContent='No s\'ha pogut carregar el motor 3D (cal connexió a internet).'};load(CDN+'build/three.min.js',()=>load(CDN+'examples/js/controls/OrbitControls.js',()=>{m.textContent='';cb()},bad),bad)}
+function label(T,txt){const cv=document.createElement('canvas');cv.width=256;cv.height=96;const c=cv.getContext('2d');c.fillStyle='rgba(255,255,255,.94)';c.strokeStyle='#222';c.lineWidth=3;c.beginPath();if(c.roundRect)c.roundRect(4,12,248,72,14);else c.rect(4,12,248,72);c.fill();c.stroke();c.fillStyle='#222';c.font='700 34px system-ui,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,128,50);
+ const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),transparent:true,depthTest:false}));sp.scale.set(1.4,.52,1);sp.renderOrder=5;return sp}
+function init3d(){const T=THREE,host=$('v3c'),w=host.clientWidth||600,h=host.clientHeight||380;
+ const rd=new T.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.setSize(w,h);host.appendChild(rd.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,w/h,.1,100);cam.position.set(0,6,8);const ctl=new T.OrbitControls(cam,rd.domElement);ctl.enableDamping=true;ctl.target.set(0,0.5,0);
+ sc.add(new T.AmbientLight(0xffffff,.6));const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(3,8,5);sc.add(dl);
+ const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.1},o||{}));
+ const board=new T.Mesh(new T.BoxGeometry(9,.3,4.5),M(0x2d6a4f));board.position.y=-.15;sc.add(board);
+ let grp=new T.Group(),bulb,light,levers=[];sc.add(grp);const ray=new T.Raycaster(),mouse=new T.Vector2();
+ V3.rebuild=()=>{sc.remove(grp);grp=new T.Group();sc.add(grp);levers=[];
+  vars.forEach((v,k)=>{const x=-3.3+k*1.5,base=new T.Mesh(new T.BoxGeometry(.9,.3,1.2),M(0x222222));base.position.set(x,.15,.6);grp.add(base);
+   const lev=new T.Mesh(new T.BoxGeometry(.22,.9,.22),M(vals[k]?0xd23c3c:0xbbbbbb));lev.position.set(x,.55,.6);lev.rotation.x=vals[k]?-0.5:0.5;lev.userData.k=k;grp.add(lev);levers.push(lev);
+   const lb=label(T,v+' = '+vals[k]);lb.position.set(x,1.5,.6);grp.add(lb);
+   const wire=new T.Mesh(new T.BoxGeometry(.06,.04,1.6),M(vals[k]?0xd23c3c:0x888888));wire.position.set(x,.02,-.6);grp.add(wire)});
+  const chip=new T.Mesh(new T.BoxGeometry(3.4,.35,1),M(0x111111));chip.position.set(-1,.18,-1.6);grp.add(chip);
+  for(let i=0;i<7;i++){[-2.15,-1.05].forEach(z=>{const p=new T.Mesh(new T.BoxGeometry(.08,.2,.12),M(0xcccccc,{metalness:.8}));p.position.set(-2.4+i*.47,.1,z);grp.add(p)})}
+  const lc=label(T,'S = '+L.sop(terms,vars));lc.scale.set(2.6,.52,1);lc.position.set(-1,1,-1.6);grp.add(lc);
+  const o=out();bulb=new T.Mesh(new T.SphereGeometry(.55,24,16),M(o?0xffe066:0xeeeeee,{emissive:o?0xffcc00:0x000000,emissiveIntensity:o?.9:0,transparent:true,opacity:.95}));bulb.position.set(3.2,1.1,-.6);grp.add(bulb);
+  const sock=new T.Mesh(new T.CylinderGeometry(.3,.35,.5,16),M(0x777777,{metalness:.6}));sock.position.set(3.2,.35,-.6);grp.add(sock);
+  if(light)sc.remove(light);light=new T.PointLight(0xffcc33,o?1.4:0,6);light.position.set(3.2,1.2,-.6);sc.add(light)};
+ rd.domElement.addEventListener('click',e=>{const r=rd.domElement.getBoundingClientRect();mouse.x=((e.clientX-r.left)/r.width)*2-1;mouse.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(mouse,cam);const hit=ray.intersectObjects(levers)[0];if(hit){const k=hit.object.userData.k;vals[k]=1-vals[k];update()}});
+ V3.render=()=>{ctl.update();rd.render(sc,cam)};
+ V3.resize=()=>{const a=host.clientWidth,b=host.clientHeight;if(!a||!b)return;rd.setSize(a,b);cam.aspect=a/b;cam.updateProjectionMatrix()};
+ addEventListener('resize',V3.resize);V3.ready=true;V3.rebuild()}
+(function loop(){if(V3.on&&V3.ready)V3.render();requestAnimationFrame(loop)})();
+
+/* ---------- inici ---------- */
+let ok=false;try{if(location.hash.length>1){const d=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(Array.isArray(d.v)&&d.v.length>=2&&d.v.length<=4&&Array.isArray(d.t)&&d.t.length===(1<<d.v.length)){setN(d.v.length,true);vars=d.v.map(String);$('names').value=vars.join(',');t=d.t.map(x=>x?1:0);dc=(d.dc||[]).map(Number);sIdx=ST[d.s]&&ST[d.s][2]?d.s:0;sel.value=String(sIdx);outName=sIdx?ST[sIdx][3]:'S';$('expr').value='';update();ok=true}}}catch(e){}
+if(!ok){sel.value='1';loadStory(1)}
+}
+</script>
+</body>
+</html>

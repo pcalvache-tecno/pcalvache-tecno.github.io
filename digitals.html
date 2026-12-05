@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemes digitals i de control · Tecnologia i Enginyeria II</title>
+<link rel="stylesheet" href="assets/estil.css">
+<style>.gt{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.gt .card{margin:0;text-align:center}.gt svg{width:150px;height:70px;color:var(--ink)}.lgfig{max-width:100%;height:auto;color:var(--ink)}svg.lgfig{display:block;margin:6px auto}</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html">Tecnologia i Enginyeria II · 2n BAT</a>
+  <nav><a href="index.html">Inici</a><a href="simuladors.html">Simuladors</a><a href="pau.html">PAU</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="index.html">Inici</a> / Sistemes digitals i de control</p>
+  <div class="hero">
+    <h1>Sistemes digitals i de control</h1>
+    <p>Sistema binari, portes lògiques, àlgebra de Boole, taules de veritat, mapes de Karnaugh, esquemes de portes i de contactes, i sistemes de control en llaç obert i tancat.</p>
+  </div>
+  <nav class="toc noprint" aria-label="Apartats">
+    <a href="#teoria">1. Teoria</a><a href="#formules">2. Resum</a><a href="#exemples">3. Exemples resolts</a><a href="#exercicis">4. Exercicis tipus PAU</a><a href="#generador">5. Generador</a><a href="#test">6. Test</a><a href="#simuladors">7. Simuladors</a>
+  </nav>
+
+<section class="blk" id="teoria"><h2>1. Teoria</h2>
+
+<h3>1.1 Senyals i sistema binari</h3>
+<div class="card">
+<ul>
+<li><b>Senyal analògic</b>: pot prendre qualsevol valor dins d'un interval (temperatura, tensió d'un micròfon). <b>Senyal digital</b>: només pren uns quants valors; en electrònica digital, dos: <b>0</b> i <b>1</b> (bit).</li>
+<li><b>Binari → decimal</b>: cada bit es multiplica per la potència de 2 de la seva posició (la dreta és 2⁰): 1011<sub>(2</sub> = 8 + 0 + 2 + 1 = 11.</li>
+<li><b>Decimal → binari</b>: divisions successives per 2; els residus llegits de l'últim al primer formen el nombre binari.</li>
+<li><b>Suma binària</b>: 0+0 = 0 · 0+1 = 1 · 1+1 = 10 (0 i en porto 1) · 1+1+1 = 11. <b>Resta</b>: 0−1 = 1 i en dec 1 a la columna següent.</li>
+<li>Amb n bits es poden fer <b>2ⁿ combinacions</b> (de 0 a 2ⁿ − 1). Hexadecimal (base 16, dígits 0-9 i A-F): cada xifra equival a 4 bits.</li>
+</ul>
+</div>
+
+<h3>1.2 Portes lògiques</h3>
+<div class="gt" id="gates"></div>
+<p style="color:var(--mute);font-size:.9rem">Símbols de la norma americana (ANSI), els més habituals a la PAU. La NAND i la NOR són <b>universals</b>: amb només un d'aquests tipus es pot fer qualsevol funció.</p>
+
+<h3>1.3 Àlgebra de Boole</h3>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Propietat</th><th>Suma (OR)</th><th>Producte (AND)</th></tr>
+<tr><td>Element neutre</td><td class="f">a + 0 = a</td><td class="f">a · 1 = a</td></tr>
+<tr><td>Element absorbent</td><td class="f">a + 1 = 1</td><td class="f">a · 0 = 0</td></tr>
+<tr><td>Idempotència</td><td class="f">a + a = a</td><td class="f">a · a = a</td></tr>
+<tr><td>Complement</td><td class="f">a + <span class="ov">a</span> = 1</td><td class="f">a · <span class="ov">a</span> = 0</td></tr>
+<tr><td>Absorció</td><td class="f">a + a·b = a</td><td class="f">a·(a + b) = a</td></tr>
+<tr><td>Distributiva</td><td class="f">a·(b + c) = a·b + a·c</td><td class="f">a + b·c = (a + b)·(a + c)</td></tr>
+<tr><td><b>De Morgan</b></td><td class="f"><span class="ov">a + b</span> = <span class="ov">a</span> · <span class="ov">b</span></td><td class="f"><span class="ov">a · b</span> = <span class="ov">a</span> + <span class="ov">b</span></td></tr>
+<tr><td>Doble negació</td><td class="f" colspan="2"><span style="display:inline-block;border-top:1px solid currentColor;padding-top:2px"><span class="ov">a</span></span> = a</td></tr>
+</table></div>
+
+<h3>1.4 D'un enunciat a la funció lògica (procediment PAU)</h3>
+<div class="card">
+<ol>
+<li><b>Variables d'estat</b>: cada sensor o polsador és una entrada (1/0) i cada motor o llum és una sortida. L'enunciat de la PAU ja les defineix.</li>
+<li><b>Taula de veritat</b>: 2ⁿ files, en ordre binari (000, 001, 010…). Per a cada fila, decideix si la sortida val 1 o 0.</li>
+<li><b>Funció canònica</b> (suma de productes o minterms): un producte per cada fila amb sortida 1; la variable va negada si val 0. Exemple: la fila a = 1, b = 0, c = 1 dóna a·<span class="ov">b</span>·c.</li>
+<li><b>Simplificació</b> per Karnaugh (o per àlgebra de Boole).</li>
+<li><b>Esquema</b> de portes lògiques i/o de contactes de la funció simplificada.</li>
+</ol>
+</div>
+
+<h3>1.5 Mapes de Karnaugh</h3>
+<div class="card">
+<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center"><svg class="lgfig" data-lg="kmap" data-v="a,b,c" data-f="ab'+bc" style="width:260px"></svg><svg class="lgfig" data-lg="kmap" data-v="a,b,c,d" data-f="b'd'+ac" style="width:300px"></svg></div>
+<ul>
+<li>Cada casella és una fila de la taula. Les files i columnes segueixen el <b>codi de Gray</b> (00, 01, 11, 10): entre dues caselles veïnes només canvia una variable.</li>
+<li>Es fan grups de <b>1, 2, 4, 8 o 16</b> uns adjacents, en forma de rectangle. Les vores oposades també són veïnes (el mapa "es tanca" sobre si mateix), i les quatre cantonades d'un mapa de 4 variables formen un grup.</li>
+<li>Els grups han de ser <b>tan grans com es pugui</b> i n'hi ha d'haver <b>el mínim nombre</b>. Un 1 pot formar part de més d'un grup.</li>
+<li>De cada grup es fa un producte amb les variables que <b>no canvien</b> dins del grup. Un grup de 2 elimina 1 variable, un de 4 n'elimina 2, un de 8 n'elimina 3.</li>
+<li>Les combinacions impossibles (indiferents, X) es poden prendre com a 1 si ajuden a fer grups més grans.</li>
+</ul>
+<p style="margin:0">Exemples: a l'esquerra, S = a·<span class="ov">b</span> + b·c. A la dreta, les quatre cantonades formen el grup <span class="ov">b</span>·<span class="ov">d</span>, i S = <span class="ov">b</span>·<span class="ov">d</span> + a·c.</p>
+</div>
+
+<h3>1.6 Esquemes de contactes</h3>
+<div class="card">
+<ul>
+<li><b>AND</b> → contactes en <b>sèrie</b> · <b>OR</b> → contactes en <b>paral·lel</b>.</li>
+<li>Variable sense negar → contacte <b>normalment obert</b> (NO), es tanca quan la variable val 1. Variable negada → contacte <b>normalment tancat</b> (NC), s'obre quan la variable val 1.</li>
+<li>La càrrega (làmpada, bobina d'un relé o d'un contactor que mou un motor) s'activa quan hi ha algun camí tancat.</li>
+</ul>
+<svg class="lgfig" data-lg="contacts" data-v="a,b,c" data-f="ab'+c" style="width:440px"></svg>
+<p style="margin:0;text-align:center;color:var(--mute);font-size:.9rem">S = a·<span class="ov">b</span> + c</p>
+</div>
+
+<h3>1.7 Sistemes de control</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 680 190" width="680" role="img" aria-label="Diagrama de blocs d'un sistema de control en llaç tancat">
+ <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+ <g fill="none" stroke="currentColor" stroke-width="2">
+  <circle cx="110" cy="70" r="18" fill="#fff3d6" stroke="#b9770e"/>
+  <rect x="180" y="45" width="110" height="50" rx="6" fill="#dbeaf5" stroke="#215f89"/><rect x="330" y="45" width="110" height="50" rx="6" fill="#e3f1e8" stroke="#1e7a46"/><rect x="480" y="45" width="100" height="50" rx="6" fill="#fde2dc" stroke="#c0392b"/>
+  <rect x="330" y="125" width="110" height="44" rx="6" fill="#ece3f5" stroke="#6a3d9a"/>
+  <path d="M20,70 H92" marker-end="url(#ar)"/><path d="M128,70 H180" marker-end="url(#ar)"/><path d="M290,70 H330" marker-end="url(#ar)"/><path d="M440,70 H480" marker-end="url(#ar)"/><path d="M580,70 H660" marker-end="url(#ar)"/>
+  <path d="M620,70 V147 H440" marker-end="url(#ar)"/><path d="M330,147 H110 V88" marker-end="url(#ar)"/>
+ </g>
+ <g font-size="13" fill="currentColor" text-anchor="middle"><text x="40" y="60">consigna x</text><text x="235" y="75" font-weight="700">Controlador</text><text x="385" y="75" font-weight="700">Actuador</text><text x="530" y="75" font-weight="700">Procés</text><text x="385" y="152" font-weight="700">Sensor</text>
+ <text x="640" y="60">sortida y</text><text x="110" y="35">comparador</text><text x="154" y="62">e</text><text x="100" y="108">−</text><text x="86" y="62">+</text><text x="230" y="140">realimentació</text></g>
+</svg>
+<ul>
+<li><b>Llaç obert</b>: l'acció de control no depèn de la sortida (una torradora amb temporitzador, un rec que s'activa cada dia a la mateixa hora). Simple i barat, però no corregeix les pertorbacions.</li>
+<li><b>Llaç tancat</b>: un <b>sensor</b> mesura la sortida i un <b>comparador</b> la compara amb la <b>consigna</b>; el <b>controlador</b> actua sobre l'<b>actuador</b> segons l'<b>error</b> e = x − H·y (termòstat d'una calefacció, control de velocitat d'un cotxe).</li>
+<li><b>Funció de transferència</b> d'un bloc: G = sortida / entrada. Blocs en <b>sèrie</b>: G = G₁·G₂. En <b>paral·lel</b>: G = G₁ + G₂. <b>Llaç tancat amb realimentació negativa</b>: <span class="f">T = G / (1 + G·H)</span>.</li>
+<li><b>Sensors i transductors</b>: converteixen una magnitud física en un senyal elèctric (termistor NTC/PTC, LDR, final de cursa, sensor inductiu o capacitiu, encoder, fotocèl·lula). <b>Actuadors</b>: motors, cilindres, electrovàlvules, resistències calefactores, relés.</li>
+</ul>
+</div>
+</section>
+
+<section class="blk" id="formules"><h2>2. Resum per repassar</h2>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Concepte</th><th>Expressió</th><th>Comentari</th></tr>
+<tr><td>Combinacions amb n variables</td><td class="f">2ⁿ</td><td>3 variables → 8 files · 4 → 16</td></tr>
+<tr><td>Binari → decimal</td><td class="f">Σ bit · 2<sup>posició</sup></td><td>posició 0 a la dreta</td></tr>
+<tr><td>NOT · AND · OR</td><td class="f"><span class="ov">a</span> · a·b · a + b</td><td>—</td></tr>
+<tr><td>NAND · NOR</td><td class="f"><span class="ov">a·b</span> · <span class="ov">a + b</span></td><td>portes universals</td></tr>
+<tr><td>XOR</td><td class="f">a ⊕ b = <span class="ov">a</span>·b + a·<span class="ov">b</span></td><td>1 si són diferents</td></tr>
+<tr><td>De Morgan</td><td class="f"><span class="ov">a + b</span> = <span class="ov">a</span>·<span class="ov">b</span> ; <span class="ov">a·b</span> = <span class="ov">a</span> + <span class="ov">b</span></td><td>—</td></tr>
+<tr><td>Absorció</td><td class="f">a + a·b = a ; a + <span class="ov">a</span>·b = a + b</td><td>molt útils per simplificar</td></tr>
+<tr><td>Contactes</td><td class="f">AND = sèrie · OR = paral·lel</td><td>negada = contacte NC</td></tr>
+<tr><td>Blocs en sèrie / paral·lel</td><td class="f">G₁·G₂ ; G₁ + G₂</td><td>—</td></tr>
+<tr><td>Llaç tancat (realimentació negativa)</td><td class="f">T = G / (1 + G·H) ; e = x − H·y</td><td>—</td></tr>
+</table></div>
+</section>
+
+<section class="blk" id="exemples"><h2>3. Exemples resolts</h2>
+<div class="card"><h3 style="margin-top:0">Exemple 1. Conversions <span class="lvl b">bàsic</span></h3>
+<p>Passa 89 a binari i 1100101<sub>(2</sub> a decimal.</p>
+<div class="step"><span class="k">89 → binari:</span> 89:2 = 44 r 1 · 44:2 = 22 r 0 · 22:2 = 11 r 0 · 11:2 = 5 r 1 · 5:2 = 2 r 1 · 2:2 = 1 r 0 · 1:2 = 0 r 1 → de baix a dalt: <span class="res">1011001<sub>(2</sub></span></div>
+<div class="step"><span class="k">1100101 → decimal:</span> 64 + 32 + 4 + 1 → <span class="res">101</span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 2. Suma binària <span class="lvl b">bàsic</span></h3>
+<p>Calcula 101101 + 11011.</p>
+<div class="step"><span class="k">Columna a columna</span> (de dreta a esquerra): 1+1 = 0 i porto 1 · 0+1+1 = 0 i porto 1 · 1+0+1 = 0 i porto 1 · 1+1+1 = 1 i porto 1 · 0+1+1 = 0 i porto 1 · 1+0+1 = 0 i porto 1 · queda 1 → <span class="res">1001000<sub>(2</sub></span></div>
+<div class="step"><span class="k">Comprovació:</span> 45 + 27 = 72 = 64 + 8 ✔</div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 3. Simplificació amb De Morgan <span class="lvl p">nivell PAU</span></h3>
+<p>Simplifica S = <span class="ov">a + b</span> + <span class="ov">a</span>·b.</p>
+<div class="step"><span class="k">De Morgan:</span> <span class="ov">a + b</span> = <span class="ov">a</span>·<span class="ov">b</span> → S = <span class="ov">a</span>·<span class="ov">b</span> + <span class="ov">a</span>·b</div>
+<div class="step"><span class="k">Traiem factor comú:</span> S = <span class="ov">a</span>·(<span class="ov">b</span> + b) = <span class="ov">a</span>·1 → <span class="res">S = <span class="ov">a</span></span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 4. Porta de garatge: de l'enunciat a l'esquema <span class="lvl p">nivell PAU</span></h3>
+<p>La porta d'un garatge s'obre (motor M) quan es prem el comandament (c) o el polsador interior (p), però mai si la fotocèl·lula detecta un obstacle (o). Variables: 1 = premut / obstacle detectat; M = 1 motor en marxa.</p>
+<div class="step"><span class="k">Taula de veritat:</span> M = 1 quan (c = 1 o p = 1) i o = 0 → files 010, 100 i 110.<div id="ex4tt"></div></div>
+<div class="step"><span class="k">Funció canònica:</span> M = <span class="ov">c</span>·p·<span class="ov">o</span> + c·<span class="ov">p</span>·<span class="ov">o</span> + c·p·<span class="ov">o</span></div>
+<div class="step"><span class="k">Karnaugh:</span> dos grups de 2. <svg class="lgfig" data-lg="kmap" data-v="c,p,o" data-f="(c+p)o'" style="width:260px"></svg> → <span class="res">M = c·<span class="ov">o</span> + p·<span class="ov">o</span> = (c + p)·<span class="ov">o</span></span></div>
+<div class="step"><span class="k">Portes lògiques:</span><svg class="lgfig" data-lg="gates" data-v="c,p,o" data-f="(c+p)o'" style="width:440px"></svg></div>
+<div class="step"><span class="k">Contactes:</span><svg class="lgfig" data-lg="contacts" data-v="c,p,o" data-f="(c+p)o'" style="width:420px"></svg></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 5. Llaç tancat <span class="lvl b">bàsic</span></h3>
+<p>Un sistema té una cadena directa de guany G = 20 i una realimentació negativa H = 0,1. Quina és la sortida si l'entrada és x = 3?</p>
+<div class="step"><span class="k">Funció de transferència:</span> T = G/(1 + G·H) = 20/(1 + 2) → <span class="res">T = 6,667</span></div>
+<div class="step"><span class="k">Sortida i error:</span> y = 6,667·3 → <span class="res">y = 20</span> · e = x − H·y = 3 − 0,1·20 → <span class="res">e = 1</span> (G·e = 20 = y ✔)</div>
+</div>
+</section>
+
+<section class="blk" id="exercicis"><h2>4. Exercicis tipus PAU</h2>
+<div class="note">Exercicis inventats amb l'estil i la puntuació de la PAU (2,5 punts cadascun). Uns 20-25 min per exercici.</div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 1. Bomba de rec d'un hivernacle <span class="lvl p">nivell PAU</span></h3>
+<p>La bomba de rec d'un hivernacle funciona quan la terra és seca, excepte si és de dia i alhora plou. Utilitzeu les variables d'estat següents:</p>
+<div class="tablewrap"><table class="ftab"><tr><td>humitat: h</td><td>1: terra seca</td><td>0: terra humida</td></tr><tr><td>llum: l</td><td>1: és de dia</td><td>0: és de nit</td></tr><tr><td>pluja: p</td><td>1: plou</td><td>0: no plou</td></tr><tr><td>bomba: b</td><td>1: en marxa</td><td>0: aturada</td></tr></table></div>
+<ol class="ap" type="a">
+<li>Escriviu la taula de veritat del sistema. <span class="pts">[1 punt]</span></li>
+<li>Determineu la funció lògica i simplifiqueu-la. <span class="pts">[1 punt]</span></li>
+<li>Dibuixeu l'esquema de portes lògiques equivalent. <span class="pts">[0,5 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> La bomba funciona amb h = 1, tret de la combinació l = 1 i p = 1.<div data-tt="h,l,p" data-f="h(lp)'" data-o="b"></div></div>
+<div class="step"><span class="k">b)</span> b = h·<span class="ov">l</span>·<span class="ov">p</span> + h·<span class="ov">l</span>·p + h·l·<span class="ov">p</span>. Karnaugh: <svg class="lgfig" data-lg="kmap" data-v="h,l,p" data-f="h(lp)'" style="width:260px"></svg> <span class="res">b = h·<span class="ov">l</span> + h·<span class="ov">p</span></span> (= h·(<span class="ov">l</span> + <span class="ov">p</span>) = h·<span class="ov">l·p</span>)</div>
+<div class="step"><span class="k">c)</span><svg class="lgfig" data-lg="gates" data-v="h,l,p" data-f="h(lp)'" style="width:440px"></svg>També es pot fer amb una porta NAND (l, p) i una AND amb h.</div>
+</div></details></div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 2. Barrera d'un pàrquing <span class="lvl p">nivell PAU</span></h3>
+<p>La barrera d'un pàrquing s'aixeca si l'usuari passa una targeta vàlida i el pàrquing no és ple, o bé si el vigilant prem el polsador d'obertura.</p>
+<div class="tablewrap"><table class="ftab"><tr><td>targeta: t</td><td>1: vàlida</td><td>0: no vàlida o sense targeta</td></tr><tr><td>ple: p</td><td>1: pàrquing ple</td><td>0: hi ha places</td></tr><tr><td>vigilant: v</td><td>1: polsador premut</td><td>0: no premut</td></tr><tr><td>barrera: B</td><td>1: s'aixeca</td><td>0: tancada</td></tr></table></div>
+<ol class="ap" type="a">
+<li>Escriviu la taula de veritat. <span class="pts">[0,75 punts]</span></li>
+<li>Determineu la funció lògica i simplifiqueu-la. <span class="pts">[1 punt]</span></li>
+<li>Dibuixeu l'esquema de contactes equivalent. <span class="pts">[0,75 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> B = 1 sempre que v = 1, i també a la fila t = 1, p = 0, v = 0.<div data-tt="t,p,v" data-f="tp'+v" data-o="B"></div></div>
+<div class="step"><span class="k">b)</span> Karnaugh: un grup de 4 (v = 1) i un grup de 2 (t = 1, p = 0). <svg class="lgfig" data-lg="kmap" data-v="t,p,v" data-f="tp'+v" style="width:260px"></svg> <span class="res">B = v + t·<span class="ov">p</span></span></div>
+<div class="step"><span class="k">c)</span><svg class="lgfig" data-lg="contacts" data-v="t,p,v" data-f="tp'+v" style="width:420px"></svg>El contacte de p és normalment tancat (s'obre quan el pàrquing és ple).</div>
+</div></details></div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 3. Enllumenat d'un pati <span class="lvl s">per sobre de PAU</span></h3>
+<p>El llum L d'un pati s'encén si és fosc i el detector de presència detecta algú. També s'encén si és fosc i es prem el polsador manual, però en aquest cas només fora de l'horari nocturn (de 1 h a 6 h), que marca un temporitzador.</p>
+<div class="tablewrap"><table class="ftab"><tr><td>fosc: f</td><td>1: és fosc</td><td>0: hi ha llum</td></tr><tr><td>presència: p</td><td>1: detectada</td><td>0: no</td></tr><tr><td>manual: m</td><td>1: polsador premut</td><td>0: no</td></tr><tr><td>temporitzador: t</td><td>1: horari nocturn</td><td>0: fora d'horari nocturn</td></tr></table></div>
+<ol class="ap" type="a">
+<li>Escriviu la taula de veritat (16 combinacions). <span class="pts">[1 punt]</span></li>
+<li>Simplifiqueu la funció per Karnaugh. <span class="pts">[1 punt]</span></li>
+<li>Dibuixeu l'esquema de portes lògiques. <span class="pts">[0,5 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span><div data-tt="f,p,m,t" data-f="fp+fmt'" data-o="L"></div></div>
+<div class="step"><span class="k">b)</span> Un grup de 4 (f = 1, p = 1) i un grup de 2 (f = 1, m = 1, t = 0). <svg class="lgfig" data-lg="kmap" data-v="f,p,m,t" data-f="fp+fmt'" style="width:300px"></svg> <span class="res">L = f·p + f·m·<span class="ov">t</span></span> = f·(p + m·<span class="ov">t</span>)</div>
+<div class="step"><span class="k">c)</span><svg class="lgfig" data-lg="gates" data-v="f,p,m,t" data-f="fp+fmt'" style="width:480px"></svg></div>
+</div></details></div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 4. Control de temperatura d'un forn <span class="lvl b">bàsic</span></h3>
+<p>Un forn elèctric té un control de temperatura en llaç tancat. El controlador té un guany G₁ = 5, el conjunt actuador-forn un guany G₂ = 8 °C/V i el sensor de temperatura dóna H = 0,05 V/°C. La consigna és x = 15 V.</p>
+<ol class="ap" type="a">
+<li>Dibuixeu el diagrama de blocs i identifiqueu-ne els elements. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu la funció de transferència del sistema. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu la temperatura del forn i el senyal d'error. <span class="pts">[1 punt]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> Consigna → comparador → controlador (G₁) → actuador i forn (G₂) → temperatura; el sensor (H) torna la temperatura mesurada al comparador (realimentació negativa). És un sistema de llaç tancat.</div>
+<div class="step"><span class="k">b)</span> G = G₁·G₂ = 40 · T = G/(1 + G·H) = 40/(1 + 40·0,05) = 40/3 → <span class="res">T = 13,33 °C/V</span></div>
+<div class="step"><span class="k">c)</span> y = T·x = 13,33·15 → <span class="res">y = 200 °C</span> · e = x − H·y = 15 − 0,05·200 → <span class="res">e = 5 V</span> (G·e = 40·5 = 200 ✔)</div>
+</div></details></div>
+</section>
+
+<section class="blk" id="generador"><h2>5. Generador d'exercicis</h2>
+<div class="card noprint"><p style="margin-top:0">Cada clic genera un exercici nou. Escriu els resultats i prem <b>Comprova</b>. Les funcions lògiques s'escriuen amb lletres, <b>+</b> per a l'OR, <b>·</b> o res per a l'AND i <b>'</b> per negar (exemple: <code>a'b + c</code>). Es comprova si la teva funció és <b>equivalent</b>.</p><div id="genBtns"></div></div>
+<div id="genOut"></div>
+<div class="card noprint"><b>Fitxa per imprimir:</b> un exercici de cada tipus amb la solució al final. <button class="btn sec" id="btnFitxa">Genera la fitxa</button> <button class="btn sec" id="btnPrint">Imprimeix / desa en PDF</button></div>
+<div id="fitxaOut"></div>
+</section>
+
+<section class="blk" id="test"><h2>6. Test tipus PAU</h2>
+<div class="card noprint"><p style="margin-top:0">8 preguntes, en contestes <b>només 5</b>. Encert +0,5 · error −0,16 · en blanc 0.</p><button class="btn" id="btnTest">Nou test</button></div>
+<div id="testOut"></div>
+</section>
+
+<section class="blk" id="simuladors"><h2>7. Simuladors</h2>
+<div class="grid">
+  <a class="tile" href="simuladors/logica.html"><h3>Laboratori lògic</h3><p>De l'enunciat o la taula de veritat a Karnaugh, portes lògiques i contactes. Prova les entrades i mira com s'encén la sortida. Resolució pas a pas, enunciat tipus PAU i vista 3D.</p><span class="lvl p">nivell PAU</span></a>
+</div>
+</section>
+<footer>Tecnologia i Enginyeria II · 2n BAT · INS Montserrat Roig. Exercicis tipus PAU inventats per practicar.</footer>
+</main>
+<script src="assets/logica.js"></script>
+<script src="assets/bloc.js"></script>
+<script src="assets/digitals.js"></script>
+<script>
+(function(){
+var L=window.LG,NS='http://www.w3.org/2000/svg';
+// símbols de portes
+var G=[['NOT','S = <span class="ov">a</span>','not',[1,0]],['AND','S = a·b','and',[0,0,0,1]],['OR','S = a + b','or',[0,1,1,1]],['NAND','S = <span class="ov">a·b</span>','nand',[1,1,1,0]],['NOR','S = <span class="ov">a + b</span>','nor',[1,0,0,0]],['XOR','S = a ⊕ b','xor',[0,1,1,0]]];
+function sym(k){var s='<svg viewBox="0 0 150 70" role="img" aria-label="Porta '+k+'"><g fill="#fff3d6" stroke="#b9770e" stroke-width="2.4">',inp='<g stroke="currentColor" stroke-width="2"><line x1="10" y1="25" x2="45" y2="25"/><line x1="10" y1="45" x2="45" y2="45"/></g>',bub=function(x){return '<circle cx="'+x+'" cy="35" r="5"/>'};
+ if(k==='not')return s+'<path d="M50,15 L50,55 L90,35 Z"/>'+bub(95)+'</g><g stroke="currentColor" stroke-width="2"><line x1="10" y1="35" x2="50" y2="35"/><line x1="100" y1="35" x2="140" y2="35"/></g></svg>';
+ var body=(k==='and'||k==='nand')?'<path d="M45,12 H75 A23,23 0 0 1 75,58 H45 Z"/>':'<path d="M42,12 Q58,35 42,58 Q85,58 102,35 Q85,12 42,12 Z"/>'+(k==='xor'?'<path d="M34,12 Q50,35 34,58" fill="none"/>':'');
+ var end=(k==='and'||k==='or'||k==='xor')?(k==='and'?98:102):(k==='nand'?103:107);
+ return s+body+((k==='nand'||k==='nor')?bub(k==='nand'?103:107):'')+'</g>'+inp+'<line x1="'+(end+((k==='nand'||k==='nor')?5:0))+'" y1="35" x2="140" y2="35" stroke="currentColor" stroke-width="2"/></svg>'}
+document.getElementById('gates').innerHTML=G.map(function(g){var n=g[3].length===2?1:2,h='<table class="ftab tt" style="margin:6px auto 0"><tr>'+(n===1?'<th>a</th>':'<th>a</th><th>b</th>')+'<th>S</th></tr>';g[3].forEach(function(v,m){h+='<tr>'+(n===1?'<td>'+m+'</td>':'<td>'+(m>>1)+'</td><td>'+(m&1)+'</td>')+'<td><b>'+v+'</b></td></tr>'});
+ return '<div class="card"><b>'+g[0]+'</b><br>'+sym(g[2])+'<div class="f">'+g[1]+'</div>'+h+'</table></div>'}).join('');
+document.querySelectorAll('svg[data-lg]').forEach(function(s){var v=s.dataset.v.split(','),t=L.tt(L.parse(s.dataset.f,v),v.length),m=L.minimize(t,v.length);L[s.dataset.lg](s,s.dataset.lg==='kmap'?t:m,s.dataset.lg==='kmap'?v:v,s.dataset.lg==='kmap'?m:undefined)});
+document.querySelectorAll('[data-tt]').forEach(function(d){var v=d.dataset.tt.split(',');d.innerHTML=L.ttHTML(L.tt(L.parse(d.dataset.f,v),v.length),v,d.dataset.o)});
+var e4=document.getElementById('ex4tt');e4.innerHTML=L.ttHTML(L.tt(L.parse("(c+p)o'",['c','p','o']),3),['c','p','o'],'M');
+})();
+</script>
+</body>
+</html>

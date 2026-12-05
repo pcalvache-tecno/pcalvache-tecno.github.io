@@ -15,10 +15,13 @@ window.U=U;
 var LV={b:['b','bàsic'],p:['p','nivell PAU'],s:['s','per sobre de PAU']},uid=0;
 function card(t,ex,interactive){var id='g'+(++uid),lv=LV[t.nivell];
  var h='<div class="card"><h3 style="margin-top:0">'+ex.tit+' <span class="lvl '+lv[0]+'">'+lv[1]+'</span></h3><p>'+ex.enun+'</p><p style="margin:0 0 6px">Calcula:</p>';
- if(interactive){h+='<div class="tablewrap"><table class="ftab">';ex.ans.forEach(function(a,i){h+='<tr><td>'+a[0]+'</td><td><input class="inp" inputmode="decimal" id="'+id+'_'+i+'" autocomplete="off"> '+a[1]+'</td><td id="'+id+'_m'+i+'"></td></tr>'});h+='</table></div><button class="btn" data-chk="'+id+'">Comprova</button>'}
+ if(interactive){h+='<div class="tablewrap"><table class="ftab">';ex.ans.forEach(function(a,i){h+='<tr><td>'+a[0]+'</td><td><input class="inp'+(a[3]?' wide':'')+'" '+(a[3]?'autocapitalize="off" spellcheck="false"':'inputmode="decimal"')+' id="'+id+'_'+i+'" autocomplete="off"'+(a[3]&&a[3].bool?' placeholder="ex.: a\'·b + c"':'')+'> '+a[1]+'</td><td id="'+id+'_m'+i+'"></td></tr>'});h+='</table></div><button class="btn" data-chk="'+id+'">Comprova</button>'}
  else{h+='<ol class="ap" type="a">';ex.ans.forEach(function(a){h+='<li>'+a[0]+(a[1]?' ('+a[1]+')':'')+'</li>'});h+='</ol>'}
  h+='<details class="sol"><summary>Solució pas a pas</summary><div>'+ex.sol.join('')+'</div></details></div>';return {html:h,id:id}}
-function check(id,ex){ex.ans.forEach(function(a,i){var v=$(id+'_'+i).value.replace(',','.').replace('−','-').trim(),m=$(id+'_m'+i);if(v===''){m.innerHTML='';return}var x=parseFloat(v);
+function check(id,ex){ex.ans.forEach(function(a,i){var raw=$(id+'_'+i).value,v=raw.replace(',','.').replace('−','-').trim(),m=$(id+'_m'+i);if(v===''){m.innerHTML='';return}
+ if(a[3]==='txt'){var nz=function(z){return String(z).replace(/\s+/g,'').replace(/^0+(?=\d)/,'').toUpperCase()};m.innerHTML=nz(raw)===nz(a[2])?'<span class="ok">✔</span>':'<span class="bad">✘ revisa-ho</span>';return}
+ if(a[3]&&a[3].bool){var L=window.LG;try{var f=L.parse(raw,a[3].bool),t=L.tt(f,a[3].bool.length);m.innerHTML=t.join('')===a[3].tt.join('')?'<span class="ok">✔ equivalent</span>':'<span class="bad">✘ no és equivalent</span>'}catch(e){m.innerHTML='<span class="bad">'+e.message+'</span>'}return}
+ var x=parseFloat(v);
  m.innerHTML=(!isNaN(x)&&Math.abs(x-a[2])<=Math.max(Math.abs(a[2])*0.01,0.005))?'<span class="ok">✔</span>':'<span class="bad">✘ revisa-ho</span>'})}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 document.addEventListener('DOMContentLoaded',function(){

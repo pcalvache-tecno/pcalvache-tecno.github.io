@@ -140,7 +140,7 @@ function calc(){O=read();R=solve(O);draw();const r=R,simple=mode==='pn'&&O.tipus
   ap=[[simple?'Calculeu la superfície de l\'èmbol.':'Calculeu la superfície útil en l\'avanç i en el retrocés.',0.5],[simple?'Calculeu la força útil d\'avanç.':'Calculeu la força real d\'avanç i de retrocés.',0.75],['Calculeu el volum d\'aire a la pressió de treball que consumeix en un cicle, en litres.',0.5],['Calculeu el consum d\'aire lliure, en L/min.',0.75]]}
  else{en='Un cilindre oleohidràulic de doble efecte té un èmbol de '+nn(O.D)+' mm, una tija de '+nn(O.d)+' mm i una cursa de '+nn(O.c)+' mm. La bomba dona un cabal de '+nn(O.Q)+' L/min a '+nn(O.p)+' bar, amb un rendiment del '+f4(O.etab*100)+' %.';
   ap=[['Calculeu la força d\'avanç i de retrocés.',0.75],['Calculeu la velocitat d\'avanç i de retrocés.',0.75],['Calculeu el temps que dura un cicle complet.',0.5],['Calculeu la potència hidràulica i la del motor que mou la bomba.',0.5]]}
- $('enun').innerHTML='<p>'+en+'</p><ol class="ap" type="a">'+ap.map(a=>'<li>'+a[0]+' <span class="pts">['+nn(a[1])+' punts]</span></li>').join('')+'</ol>';
+ $('enun').innerHTML='<p>'+en+'</p><ol class="ap" type="a">'+ap.map(a=>'<li>'+a[0]+' <span class="pts">['+nn(a[1])+(a[1]===1?' punt':' punts')+']</span></li>').join('')+'</ol>';
  if(V3.ready)V3.rebuild()}
 
 function setMode(m,keep){mode=m;$('mPn').setAttribute('aria-pressed',m==='pn');$('mHi').setAttribute('aria-pressed',m==='hi');form(keep);x=0;target=0;auto=false;$('bAuto').textContent='Cicles automàtics';calc()}
