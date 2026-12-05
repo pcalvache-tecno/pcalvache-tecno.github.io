@@ -46,8 +46,8 @@ td,th{font-variant-numeric:tabular-nums}
 {
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',U=window.U,f4=U.f4,nn=U.n,PS=U.pas,PI=Math.PI;
 let mode='pn';
-const F={pn:[['tipus','Tipus de cilindre','',0,'tipus'],['D','Diàmetre de l\'èmbol D','mm',63],['d','Diàmetre de la tija d','mm',20],['c','Cursa c','mm',250],['p','Pressió de treball (relativa)','bar',6.5],['eta','Rendiment del cilindre η','',0.9],['Fm','Força de la molla','N',80],['nc','Cicles per minut','cicles/min',12]],
- hi:[['D','Diàmetre de l\'èmbol D','mm',80],['d','Diàmetre de la tija d','mm',40],['c','Cursa c','mm',300],['p','Pressió de l\'oli','bar',80],['eta','Rendiment del cilindre η','',1],['Q','Cabal de la bomba','L/min',15],['etab','Rendiment de la bomba','',0.85]]};
+const F={pn:[['tipus','Tipus de cilindre','',0,'tipus'],['D','Diàmetre de l\'èmbol D','mm',40],['d','Diàmetre de la tija d','mm',16],['c','Cursa c','mm',320],['p','Pressió de treball (relativa)','bar',7],['eta','Rendiment del cilindre η','',0.88],['Fm','Força de la molla','N',40],['nc','Cicles per minut','cicles/min',15]],
+ hi:[['D','Diàmetre de l\'èmbol D','mm',100],['d','Diàmetre de la tija d','mm',45],['c','Cursa c','mm',240],['p','Pressió de l\'oli','bar',70],['eta','Rendiment del cilindre η','',1],['Q','Cabal de la bomba','L/min',15],['etab','Rendiment de la bomba','',0.85]]};
 const V={};
 function field(k,l,u,def,kind){const inp=kind==='tipus'?'<select id="f_'+k+'"><option value="doble">Doble efecte</option><option value="simple">Simple efecte (molla)</option></select>':'<input id="f_'+k+'" inputmode="decimal" autocomplete="off" value="'+nn(def)+'">';
  return '<div class="fld" id="w_'+k+'"><label for="f_'+k+'">'+l+'</label>'+inp+'<span class="u">'+u+'</span></div>'}
