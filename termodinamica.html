@@ -23,32 +23,36 @@
 
 <section class="blk" id="teoria"><h2>1. Teoria</h2>
 
+<div class="card noprint"><b>Formulari per descarregar:</b> <a href="assets/docs/Formulari_termodinamica.pdf" target="_blank" rel="noopener">Termodinàmica i màquines tèrmiques · formulari de 2n de Batxillerat (PDF)</a></div>
 <h3>1.1 Calor i temperatura</h3>
 <div class="card">
 <ul>
 <li>La <b>temperatura</b> absoluta es mesura en kelvin: <span class="f">T(K) = T(°C) + 273,15</span>. A les fórmules de màquines tèrmiques, <b>sempre en K</b>.</li>
 <li><b>Calor sensible</b> (canvia la temperatura): <span class="f">Q = m · c · ΔT</span>. Aigua: c = 4180 J/(kg·K).</li>
-<li><b>Calor latent</b> (canvi d'estat, temperatura constant): <span class="f">Q = m · L</span>. Fusió del gel: L<sub>f</sub> ≈ 334 kJ/kg.</li>
-<li><b>Calor d'un combustible</b>: <span class="f">Q = m · P<sub>c</sub></span> (P<sub>c</sub>: poder calorífic, J/kg). Si et donen litres: m = ρ · V.</li>
-<li>Unitats d'energia: J · kJ · MJ · <b>1 kWh = 3,6 MJ</b> · 1 cal = 4,18 J.</li>
+<li><b>Calor latent</b> (canvi d'estat, temperatura constant): <span class="f">Q = m · L</span>. L<sub>f</sub>: calor latent de fusió · L<sub>v</sub>: de vaporització. Fusió del gel: L<sub>f</sub> ≈ 334 kJ/kg.</li>
+<li><b>Canvis d'estat</b>: sòlid → líquid (fusió) → gas (vaporització); a l'inrevés, condensació (gas → líquid) i solidificació (líquid → sòlid). Mentre canvia d'estat, la temperatura no varia.</li>
+<li><b>Calor d'un combustible</b>: <span class="f">Q = m · P<sub>c</sub></span> (P<sub>c</sub>: poder calorífic, J/kg). Si el poder calorífic ve per volum (J/L o J/m³): <span class="f">E<sub>c</sub> = V · P<sub>c</sub></span>. Si et donen litres i P<sub>c</sub> en J/kg: m = ρ · V.</li>
+<li>Unitats d'energia: J · kJ · MJ · <b>1 kWh = 3,6 MJ</b> · 1 Wh = 3600 J · 1 cal = 4,18 J. Potència: 1 CV ≈ 735 W.</li>
 </ul>
 </div>
 
 <h3>1.2 Primer principi de la termodinàmica</h3>
 <div class="card">
 <p>L'energia es conserva: la calor que rep un sistema serveix per augmentar-ne l'energia interna i per fer treball.</p>
-<p style="text-align:center"><span class="f">Q = ΔU + W</span></p>
+<p style="text-align:center"><span class="f">Q = ΔU + W</span> &nbsp; o, el que és el mateix, &nbsp; <span class="f">ΔU = Q − W</span></p>
 <ul>
 <li>Conveni de signes: Q &gt; 0 si el sistema <b>absorbeix</b> calor; W &gt; 0 si el sistema <b>fa</b> treball (el gas s'expandeix).</li>
 <li>Treball d'un gas a pressió constant: <span class="f">W = p · ΔV</span>. En un diagrama p-V, el treball és l'<b>àrea</b> sota la corba.</li>
-<li>Gas ideal: <span class="f">p · V = n · R · T</span>, amb R = 8,314 J/(mol·K).</li>
+<li>Gas ideal: <span class="f">p · V = n · R · T</span>, amb R = 8,314 J/(mol·K), p en Pa, V en m³, T en K i n en mol.</li>
+<li>Entre dos estats d'un mateix gas: <span class="f">p₁·V₁/T₁ = p₂·V₂/T₂</span>.</li>
+<li>Energia interna d'un gas ideal: <span class="f">ΔU = n · c<sub>v</sub> · ΔT</span>. Coeficient adiabàtic: <span class="f">γ = c<sub>p</sub>/c<sub>v</sub></span> (aire, O₂, N₂: 1,4 · CO₂: 1,3 · gasos monoatòmics: 1,67).</li>
 </ul>
 <div class="tablewrap"><table class="ftab">
-<tr><th>Transformació</th><th>Què es manté</th><th>Conseqüència</th></tr>
-<tr><td>Isòcora</td><td>Volum</td><td>W = 0 → Q = ΔU</td></tr>
-<tr><td>Isòbara</td><td>Pressió</td><td>W = p·ΔV</td></tr>
-<tr><td>Isoterma</td><td>Temperatura</td><td>ΔU = 0 → Q = W ; p₁·V₁ = p₂·V₂</td></tr>
-<tr><td>Adiabàtica</td><td>No hi ha intercanvi de calor</td><td>Q = 0 → W = −ΔU</td></tr>
+<tr><th>Transformació</th><th>Què es manté</th><th>Relació entre estats</th><th>Treball i calor</th></tr>
+<tr><td>Isòbara</td><td>Pressió</td><td class="f">V₁/T₁ = V₂/T₂</td><td>W = p·ΔV · Q = n·c<sub>p</sub>·ΔT</td></tr>
+<tr><td>Isòcora</td><td>Volum</td><td class="f">p₁/T₁ = p₂/T₂</td><td>W = 0 → Q = ΔU = n·c<sub>v</sub>·ΔT</td></tr>
+<tr><td>Isoterma</td><td>Temperatura</td><td class="f">p₁·V₁ = p₂·V₂</td><td>ΔU = 0 → Q = W = n·R·T·ln(V₂/V₁)</td></tr>
+<tr><td>Adiabàtica</td><td>No hi ha intercanvi de calor</td><td class="f">p₁·V₁<sup>γ</sup> = p₂·V₂<sup>γ</sup></td><td>Q = 0 → W = −ΔU</td></tr>
 </table></div>
 </div>
 
@@ -81,6 +85,7 @@
 <div class="card">
 <p>Cap màquina real que treballi entre T₁ i T₂ pot superar la màquina de Carnot (temperatures en K):</p>
 <p style="text-align:center"><span class="f">η<sub>C</sub> = 1 − T₂ / T₁</span> &nbsp;&nbsp; <span class="f">COP<sub>f,C</sub> = T₂ / (T₁ − T₂)</span> &nbsp;&nbsp; <span class="f">COP<sub>bc,C</sub> = T₁ / (T₁ − T₂)</span></p>
+<p style="text-align:center">Treball màxim teòric que es pot obtenir de Q₁: <span class="f">W<sub>màx</sub> = η<sub>C</sub> · Q₁</span> &nbsp;·&nbsp; sempre <span class="f">0 ≤ η ≤ η<sub>C</sub></span></p>
 <div class="warn">Si et surt un rendiment real més gran que el de Carnot, hi ha un error (o les temperatures no estan en kelvin).</div>
 </div>
 
@@ -104,11 +109,15 @@
 <tr><td>Calor sensible</td><td class="f">Q = m·c·ΔT</td><td>J (c en J/(kg·K))</td></tr>
 <tr><td>Calor latent</td><td class="f">Q = m·L</td><td>J</td></tr>
 <tr><td>Calor d'un combustible</td><td class="f">Q = m·P<sub>c</sub> ; m = ρ·V</td><td>J (P<sub>c</sub> en J/kg)</td></tr>
-<tr><td>Primer principi</td><td class="f">Q = ΔU + W</td><td>J</td></tr>
+<tr><td>Primer principi</td><td class="f">Q = ΔU + W ⇔ ΔU = Q − W</td><td>J</td></tr>
 <tr><td>Treball a p constant</td><td class="f">W = p·ΔV</td><td>J (Pa·m³)</td></tr>
-<tr><td>Gas ideal</td><td class="f">p·V = n·R·T</td><td>R = 8,314 J/(mol·K)</td></tr>
+<tr><td>Gas ideal</td><td class="f">p·V = n·R·T ; p₁V₁/T₁ = p₂V₂/T₂</td><td>R = 8,314 J/(mol·K)</td></tr>
+<tr><td>Isòbara · isòcora</td><td class="f">V₁/T₁ = V₂/T₂ · p₁/T₁ = p₂/T₂</td><td>T en K</td></tr>
+<tr><td>Isoterma · adiabàtica</td><td class="f">W = n·R·T·ln(V₂/V₁) · p·V<sup>γ</sup> = constant</td><td>J ; γ = c<sub>p</sub>/c<sub>v</sub></td></tr>
+<tr><td>Energia interna (gas ideal)</td><td class="f">ΔU = n·c<sub>v</sub>·ΔT</td><td>J</td></tr>
 <tr><td>Motor tèrmic</td><td class="f">Q₁ = W + Q₂ ; η = W/Q₁</td><td>—</td></tr>
 <tr><td>Frigorífic / bomba de calor</td><td class="f">COP<sub>f</sub> = Q₂/W ; COP<sub>bc</sub> = Q₁/W</td><td>—</td></tr>
+<tr><td>Treball màxim</td><td class="f">W<sub>màx</sub> = η<sub>C</sub>·Q₁</td><td>J</td></tr>
 <tr><td>Carnot</td><td class="f">η = 1 − T₂/T₁ ; COP<sub>f</sub> = T₂/(T₁−T₂) ; COP<sub>bc</sub> = T₁/(T₁−T₂)</td><td>T en K</td></tr>
 <tr><td>Cilindrada</td><td class="f">V<sub>u</sub> = π·D²/4·L ; V<sub>T</sub> = z·V<sub>u</sub></td><td>m³ (1 cm³ = 10⁻⁶ m³)</td></tr>
 <tr><td>Relació de compressió</td><td class="f">r = (V<sub>u</sub> + V<sub>c</sub>)/V<sub>c</sub></td><td>—</td></tr>
