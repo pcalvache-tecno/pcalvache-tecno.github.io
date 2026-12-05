@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinemàtica i dinàmica de màquines · Tecnologia i Enginyeria II</title>
+<link rel="stylesheet" href="assets/estil.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html">Tecnologia i Enginyeria II · 2n BAT</a>
+  <nav><a href="index.html">Inici</a><a href="simuladors.html">Simuladors</a><a href="pau.html">PAU</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="index.html">Inici</a> / Cinemàtica i dinàmica de màquines</p>
+  <div class="hero">
+    <h1>Cinemàtica i dinàmica de màquines</h1>
+    <p>Moviment circular, transmissions per politges i engranatges, relació de transmissió, parell i potència, rendiments en cadena, vehicles en pla i en pendent, bateries i autonomia.</p>
+  </div>
+  <nav class="toc noprint" aria-label="Apartats">
+    <a href="#teoria">1. Teoria</a><a href="#formules">2. Fórmules</a><a href="#exemples">3. Exemples resolts</a><a href="#exercicis">4. Exercicis tipus PAU</a><a href="#generador">5. Generador</a><a href="#test">6. Test</a><a href="#simuladors">7. Simuladors</a>
+  </nav>
+
+<section class="blk" id="teoria"><h2>1. Teoria</h2>
+
+<h3>1.1 Moviment rectilini i circular</h3>
+<div class="card">
+<ul>
+<li><b>MRU</b>: <span class="f">x = v·t</span>. <b>MRUA</b>: <span class="f">v = v₀ + a·t</span> · <span class="f">x = v₀·t + ½·a·t²</span> · <span class="f">v² = v₀² + 2·a·x</span>.</li>
+<li>Velocitat de rotació: n en min⁻¹ (rpm) o ω en rad/s: <span class="f">ω = 2·π·n / 60</span>.</li>
+<li>Velocitat lineal d'un punt a distància r de l'eix (perifèria d'una roda, politja o tambor): <span class="f">v = ω·r</span>. Un vehicle que no patina avança a la velocitat de la perifèria de les rodes.</li>
+<li>Unitats: 1 km/h = 1/3,6 m/s · diàmetre D = 2·r.</li>
+</ul>
+</div>
+
+<h3>1.2 Transmissions</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 640 190" width="640" role="img" aria-label="Transmissió per politges i corretja i parell d'engranatges">
+ <defs><marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+ <g stroke="currentColor" stroke-width="2">
+  <circle cx="80" cy="95" r="30" fill="#dbeaf5" stroke="#215f89"/><circle cx="240" cy="95" r="60" fill="#e3f1e8" stroke="#1e7a46"/>
+  <line x1="80" y1="65" x2="240" y2="35"/><line x1="80" y1="125" x2="240" y2="155"/>
+  <circle cx="80" cy="95" r="4" fill="currentColor"/><circle cx="240" cy="95" r="5" fill="currentColor"/>
+  <g transform="translate(430,95)"><circle r="40" fill="#dbeaf5" stroke="#215f89" stroke-dasharray="6 3" stroke-width="6"/><circle r="4" fill="currentColor"/></g>
+  <g transform="translate(530,95)"><circle r="58" fill="#fde2dc" stroke="#c0392b" stroke-dasharray="6 3" stroke-width="6"/><circle r="5" fill="currentColor"/></g>
+ </g>
+ <path d="M62,58 a40,40 0 0 1 36,-4" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#mr)"/><path d="M214,26 a72,72 0 0 1 52,0" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#mr)"/>
+ <path d="M412,48 a50,50 0 0 1 36,0" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#mr)"/><path d="M556,28 a70,70 0 0 0 -52,0" fill="none" stroke="#c0392b" stroke-width="2" marker-end="url(#mr)"/>
+ <g font-size="13" fill="currentColor" text-anchor="middle"><text x="80" y="175">d₁, n₁</text><text x="240" y="178">d₂, n₂</text><text x="160" y="16" font-weight="700">Politges i corretja: mateix sentit</text>
+ <text x="430" y="175">z₁, n₁</text><text x="530" y="175">z₂, n₂</text><text x="480" y="16" font-weight="700">Engranatges: sentit contrari</text></g>
+</svg>
+<ul>
+<li><b>Relació de transmissió</b>: <span class="f">i = n₂ / n₁</span> (sortida / entrada). Si i &lt; 1 és un <b>reductor</b> (baixa la velocitat i augmenta el parell); si i &gt; 1, un multiplicador. Algunes PAU l'anomenen r o τ: llegeix sempre com la defineix l'enunciat.</li>
+<li><b>Politges i corretja</b> (o roda dentada i cadena): la velocitat lineal de la corretja és la mateixa a les dues politges: <span class="f">n₁·d₁ = n₂·d₂</span> → <span class="f">i = d₁/d₂</span>.</li>
+<li><b>Engranatges</b>: <span class="f">n₁·z₁ = n₂·z₂</span> → <span class="f">i = z₁/z₂</span> (z: nombre de dents). Dues rodes engranades giren en sentit contrari.</li>
+<li><b>Tren de transmissió</b> (diverses etapes): <span class="f">i<sub>total</sub> = i₁·i₂·i₃…</span> = producte de (dents o diàmetres conductors) / producte de (conduïts).</li>
+<li><b>Cargol sense fi</b> i roda dentada de z dents: per cada volta del cargol (d'una entrada) la roda avança una dent: i = 1/z.</li>
+</ul>
+</div>
+
+<h3>1.3 Parell, potència i rendiment</h3>
+<div class="card">
+<ul>
+<li>Potència en rotació: <span class="f">P = M·ω</span> (W = N·m · rad/s). En translació: <span class="f">P = F·v</span>.</li>
+<li>Rendiment d'una etapa: <span class="f">η = P<sub>sortida</sub> / P<sub>entrada</sub></span>. En una cadena (motor → reductor → …): <span class="f">η<sub>total</sub> = η₁·η₂·η₃…</span></li>
+<li>Parell a la sortida d'una transmissió: <span class="f">M₂ = M₁·η / i</span> (un reductor amb i = 1/10 multiplica el parell gairebé per 10).</li>
+<li>Força que fa una roda o un tambor de radi r: <span class="f">F = M / r</span>.</li>
+<li>Potència dissipada (perduda): <span class="f">P<sub>dis</sub> = P<sub>entrada</sub> − P<sub>sortida</sub></span>.</li>
+</ul>
+</div>
+
+<h3>1.4 Dinàmica: forces sobre vehicles i càrregues</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 560 210" width="560" role="img" aria-label="Forces sobre un vehicle en una pendent">
+ <defs><marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e7a46"/></marker><marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#215f89"/></marker><marker id="mrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+ <path d="M20,190 L540,190 L540,60 Z" fill="#e9e1d3" stroke="currentColor" stroke-width="2"/>
+ <g transform="translate(300,130) rotate(-14)"><rect x="-50" y="-34" width="100" height="34" rx="6" fill="#f0c46a" stroke="currentColor" stroke-width="2"/><circle cx="-30" cy="2" r="10" fill="#444"/><circle cx="30" cy="2" r="10" fill="#444"/>
+  <path d="M0,-18 H90" stroke="#1e7a46" stroke-width="3" marker-end="url(#mg)"/><path d="M0,-18 H-80" stroke="#c0392b" stroke-width="3" marker-end="url(#mrd)"/></g>
+ <path d="M300,112 V182" stroke="#215f89" stroke-width="3" marker-end="url(#mb)"/>
+ <path d="M500,190 a40,40 0 0 0 -4,-12" fill="none" stroke="currentColor"/><text x="470" y="184" font-size="13" fill="currentColor">φ</text>
+ <g font-size="13" font-weight="700"><text x="370" y="80" fill="#1e7a46">F tractora</text><text x="40" y="112" fill="#c0392b">m·g·sin φ + F<tspan font-size="10" dy="3">res</tspan></text><text x="306" y="176" fill="#215f89">m·g</text></g>
+</svg>
+<ul>
+<li>Segona llei de Newton: <span class="f">ΣF = m·a</span>. A velocitat constant, a = 0: la força tractora iguala les resistències.</li>
+<li>En una pendent d'angle φ, la component del pes que s'oposa a pujar és <span class="f">m·g·sin φ</span>. Si et donen el pendent en %: tan φ = %/100.</li>
+<li>Resistència al rodolament: <span class="f">F<sub>r</sub> = μ<sub>r</sub>·m·g·cos φ</span> (si l'enunciat no la dóna, es negligeix).</li>
+<li>Elevar una càrrega a velocitat constant amb un tambor: F = m·g, <span class="f">P = m·g·v</span>, parell al tambor M = m·g·r.</li>
+<li>Energia: cinètica <span class="f">E<sub>c</sub> = ½·m·v²</span> · potencial <span class="f">E<sub>p</sub> = m·g·h</span> · <span class="f">E = P·t</span>.</li>
+</ul>
+</div>
+
+<h3>1.5 Bateries i autonomia</h3>
+<div class="card">
+<ul>
+<li>Capacitat d'una bateria: C en A·h. Energia emmagatzemada: <span class="f">E = U·C</span> (W·h). 1 W·h = 3600 J.</li>
+<li>Temps d'autonomia: <span class="f">t = E / P<sub>consumida</sub></span> (h si E en W·h i P en W). Distància: <span class="f">d = v·t</span>.</li>
+<li>La potència que s'extreu de la bateria és la potència útil dividida pel rendiment de tota la cadena: <span class="f">P<sub>bat</sub> = P<sub>u</sub> / (η<sub>motor</sub>·η<sub>reductor</sub>…)</span>.</li>
+</ul>
+</div>
+</section>
+
+<section class="blk" id="formules"><h2>2. Fórmules clau amb unitats</h2>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Concepte</th><th>Fórmula</th><th>Unitats</th></tr>
+<tr><td>Velocitat angular</td><td class="f">ω = 2·π·n/60</td><td>rad/s (n en min⁻¹)</td></tr>
+<tr><td>Velocitat lineal</td><td class="f">v = ω·r</td><td>m/s</td></tr>
+<tr><td>MRUA</td><td class="f">v = v₀ + a·t ; x = v₀·t + ½·a·t²</td><td>m, s</td></tr>
+<tr><td>Relació de transmissió</td><td class="f">i = n₂/n₁ = d₁/d₂ = z₁/z₂</td><td>—</td></tr>
+<tr><td>Tren de transmissió</td><td class="f">i = i₁·i₂·…</td><td>—</td></tr>
+<tr><td>Potència</td><td class="f">P = M·ω = F·v</td><td>W</td></tr>
+<tr><td>Rendiment en cadena</td><td class="f">η = η₁·η₂·… = P<sub>s</sub>/P<sub>e</sub></td><td>—</td></tr>
+<tr><td>Parell de sortida</td><td class="f">M₂ = M₁·η/i</td><td>N·m</td></tr>
+<tr><td>Segona llei de Newton</td><td class="f">F = m·a</td><td>N</td></tr>
+<tr><td>Força en pendent</td><td class="f">F = m·g·sin φ</td><td>N</td></tr>
+<tr><td>Energia</td><td class="f">E<sub>c</sub> = ½·m·v² ; E<sub>p</sub> = m·g·h ; E = P·t</td><td>J</td></tr>
+<tr><td>Bateria</td><td class="f">E = U·C ; t = E/P</td><td>W·h, h</td></tr>
+</table></div>
+</section>
+
+<section class="blk" id="exemples"><h2>3. Exemples resolts</h2>
+<div class="card"><h3 style="margin-top:0">Exemple 1. Politges <span class="lvl b">bàsic</span></h3>
+<p>Un motor que gira a 1440 min⁻¹ té una politja de 80 mm que mou, amb una corretja, una politja de 240 mm. Calcula la velocitat de sortida i la relació de transmissió.</p>
+<div class="step"><span class="k">Velocitat:</span> n₁·d₁ = n₂·d₂ → n₂ = 1440·80/240 → <span class="res">n₂ = 480 min⁻¹</span></div>
+<div class="step"><span class="k">Relació:</span> i = n₂/n₁ = 480/1440 → <span class="res">i = 0,3333</span> (reductor 1:3)</div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 2. Tren d'engranatges <span class="lvl b">bàsic</span></h3>
+<p>Un tren de dues etapes té z₁ = 15 i z₂ = 45 a la primera i z₃ = 12 i z₄ = 48 a la segona (z₂ i z₃ al mateix eix). L'eix d'entrada gira a 1500 min⁻¹.</p>
+<div class="step"><span class="k">Relació:</span> i = (15/45)·(12/48) = 0,3333·0,25 → <span class="res">i = 0,08333</span> (1:12)</div>
+<div class="step"><span class="k">Velocitat de sortida:</span> n₄ = 1500·0,08333 → <span class="res">n₄ = 125 min⁻¹</span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 3. Motor i reductor <span class="lvl p">nivell PAU</span></h3>
+<p>Un motor de 2,2 kW a 1440 min⁻¹ mou un reductor de relació i = 1/20 i rendiment 0,9. Calcula la potència, la velocitat i el parell a la sortida.</p>
+<div class="step"><span class="k">Potència:</span> P₂ = η·P₁ = 0,9·2200 → <span class="res">P₂ = 1980 W</span></div>
+<div class="step"><span class="k">Velocitat:</span> n₂ = 1440/20 = 72 min⁻¹ → ω₂ = 2·π·72/60 = 7,540 rad/s</div>
+<div class="step"><span class="k">Parell:</span> M₂ = P₂/ω₂ = 1980/7,540 → <span class="res">M₂ = 262,6 N·m</span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 4. Energia d'una bateria <span class="lvl b">bàsic</span></h3>
+<p>Una bateria de 48 V i 15 A·h alimenta un motor que consumeix 360 W. Quanta energia té i quant dura?</p>
+<div class="step"><span class="k">Energia:</span> E = U·C = 48·15 → <span class="res">E = 720 W·h</span> (= 2,592 MJ)</div>
+<div class="step"><span class="k">Autonomia:</span> t = E/P = 720/360 → <span class="res">t = 2 h</span></div>
+</div>
+</section>
+
+<section class="blk" id="exercicis"><h2>4. Exercicis tipus PAU</h2>
+<div class="note">Exercicis inventats amb l'estil i la puntuació de la PAU (2,5 punts cadascun). Uns 20-25 min per exercici.</div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 1. Muntacàrregues d'obra <span class="lvl p">nivell PAU</span></h3>
+<p>Un muntacàrregues puja una càrrega de 400 kg a velocitat constant de 0,5 m/s. El cable s'enrotlla en un tambor de 300 mm de diàmetre, accionat per un motor a través d'un reductor de relació i = n<sub>tambor</sub>/n<sub>motor</sub> = 1/40 i rendiment 0,85. Negligiu el pes del cable i les altres pèrdues.</p>
+<ol class="ap" type="a">
+<li>Calculeu la velocitat de gir del tambor i la del motor, en min⁻¹. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu el parell al tambor i el parell que ha de fer el motor. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu la potència útil i la potència del motor. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu l'energia que consumeix el motor per pujar la càrrega 12 m. <span class="pts">[0,5 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> ω<sub>t</sub> = v/r = 0,5/0,15 = 3,333 rad/s → n<sub>t</sub> = 3,333·60/(2·π) → <span class="res">n<sub>t</sub> = 31,83 min⁻¹</span> · n<sub>m</sub> = n<sub>t</sub>/i = 31,83·40 → <span class="res">n<sub>m</sub> = 1273 min⁻¹</span></div>
+<div class="step"><span class="k">b)</span> F = m·g = 400·9,81 = 3924 N · M<sub>t</sub> = F·r = 3924·0,15 → <span class="res">M<sub>t</sub> = 588,6 N·m</span> · M<sub>m</sub> = M<sub>t</sub>·i/η = 588,6/(40·0,85) → <span class="res">M<sub>m</sub> = 17,31 N·m</span></div>
+<div class="step"><span class="k">c)</span> P<sub>u</sub> = F·v = 3924·0,5 → <span class="res">P<sub>u</sub> = 1962 W</span> · P<sub>m</sub> = 1962/0,85 → <span class="res">P<sub>m</sub> = 2308 W</span> (comprovació: M<sub>m</sub>·ω<sub>m</sub> = 17,31·133,3 = 2308 W ✔)</div>
+<div class="step"><span class="k">d)</span> t = h/v = 12/0,5 = 24 s · E = P<sub>m</sub>·t = 2308·24 → <span class="res">E = 55,40 kJ</span> (E<sub>p</sub> = m·g·h = 47,09 kJ; la resta es perd al reductor)</div>
+</div></details></div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 2. Patinet elèctric en una pujada <span class="lvl p">nivell PAU</span></h3>
+<p>Un patinet elèctric té una bateria de 48 V i 12 A·h. El motor (rendiment 0,85) mou la roda a través d'un reductor de relació i = n<sub>roda</sub>/n<sub>motor</sub> = 0,2 i rendiment 0,95. La roda té 200 mm de diàmetre. Amb la persona, la massa total és de 95 kg i puja un carrer de pendent φ = 6° a 15 km/h constants. Negligiu les resistències al rodolament i aerodinàmiques.</p>
+<ol class="ap" type="a">
+<li>Calculeu l'energia emmagatzemada a la bateria. <span class="pts">[0,25 punts]</span></li>
+<li>Calculeu la força i la potència a la roda. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu la potència que subministra la bateria i la velocitat de gir del motor. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu l'autonomia (temps i distància) si tot el recorregut fos aquesta pujada. <span class="pts">[0,75 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> E = U·C = 48·12 → <span class="res">E = 576 W·h</span></div>
+<div class="step"><span class="k">b)</span> v = 15/3,6 = 4,167 m/s · F = m·g·sin φ = 95·9,81·sin 6° → <span class="res">F = 97,42 N</span> · P<sub>r</sub> = F·v → <span class="res">P<sub>r</sub> = 405,9 W</span></div>
+<div class="step"><span class="k">c)</span> P<sub>bat</sub> = P<sub>r</sub>/(0,85·0,95) → <span class="res">P<sub>bat</sub> = 502,7 W</span> · ω<sub>r</sub> = v/r = 4,167/0,1 = 41,67 rad/s → n<sub>r</sub> = 397,9 min⁻¹ → n<sub>m</sub> = n<sub>r</sub>/0,2 → <span class="res">n<sub>m</sub> = 1989 min⁻¹</span></div>
+<div class="step"><span class="k">d)</span> t = E/P<sub>bat</sub> = 576/502,7 → <span class="res">t = 1,146 h</span> (1 h 8 min) · d = v·t = 15·1,146 → <span class="res">d = 17,19 km</span></div>
+</div></details></div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 3. Acceleració d'un cotxe elèctric <span class="lvl s">per sobre de PAU</span></h3>
+<p>Un cotxe elèctric de 1400 kg accelera uniformement de 0 a 100 km/h en 11 s per una carretera plana. Les rodes tenen un diàmetre de 0,62 m i la transmissió té una relació fixa i = n<sub>roda</sub>/n<sub>motor</sub> = 1/9 i un rendiment de 0,9. Negligiu les resistències a l'avanç.</p>
+<ol class="ap" type="a">
+<li>Calculeu l'acceleració, la força de tracció i la distància recorreguda. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu la potència a les rodes i la del motor en arribar a 100 km/h. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu el parell a les rodes i el parell del motor. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu la velocitat de gir del motor a 100 km/h. <span class="pts">[0,5 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> v = 100/3,6 = 27,78 m/s · a = v/t = 27,78/11 → <span class="res">a = 2,525 m/s²</span> · F = m·a = 1400·2,525 → <span class="res">F = 3535 N</span> · x = ½·a·t² → <span class="res">x = 152,8 m</span></div>
+<div class="step"><span class="k">b)</span> P<sub>r</sub> = F·v = 3535·27,78 → <span class="res">P<sub>r</sub> = 98,20 kW</span> · P<sub>m</sub> = 98,20/0,9 → <span class="res">P<sub>m</sub> = 109,1 kW</span> (és la potència màxima: amb força constant, la potència creix amb la velocitat)</div>
+<div class="step"><span class="k">c)</span> M<sub>r</sub> = F·r = 3535·0,31 → <span class="res">M<sub>r</sub> = 1096 N·m</span> · M<sub>m</sub> = M<sub>r</sub>·i/η = 1096/(9·0,9) → <span class="res">M<sub>m</sub> = 135,3 N·m</span></div>
+<div class="step"><span class="k">d)</span> ω<sub>r</sub> = v/r = 27,78/0,31 = 89,61 rad/s → n<sub>r</sub> = 855,7 min⁻¹ · n<sub>m</sub> = 9·855,7 → <span class="res">n<sub>m</sub> = 7701 min⁻¹</span></div>
+</div></details></div>
+</section>
+
+<section class="blk" id="generador"><h2>5. Generador d'exercicis</h2>
+<div class="card noprint"><p style="margin-top:0">Cada clic genera un exercici nou. Escriu els resultats (amb coma o punt) i prem <b>Comprova</b>. S'accepta un error del 1 %. Fes servir g = 9,81 m/s².</p><div id="genBtns"></div></div>
+<div id="genOut"></div>
+<div class="card noprint"><b>Fitxa per imprimir:</b> un exercici de cada tipus amb la solució al final. <button class="btn sec" id="btnFitxa">Genera la fitxa</button> <button class="btn sec" id="btnPrint">Imprimeix / desa en PDF</button></div>
+<div id="fitxaOut"></div>
+</section>
+
+<section class="blk" id="test"><h2>6. Test tipus PAU</h2>
+<div class="card noprint"><p style="margin-top:0">8 preguntes, en contestes <b>només 5</b>. Encert +0,5 · error −0,16 · en blanc 0.</p><button class="btn" id="btnTest">Nou test</button></div>
+<div id="testOut"></div>
+</section>
+
+<section class="blk" id="simuladors"><h2>7. Simuladors</h2>
+<div class="grid">
+  <a class="tile" href="simuladors/transmissio.html"><h3>Cadena de transmissió</h3><p>Motor, etapes de politges o engranatges i càrrega (tambor que eleva un pes o vehicle en pendent). Velocitats, parells, potències i rendiments pas a pas, enunciat tipus PAU i 3D.</p><span class="lvl p">nivell PAU</span></a>
+</div>
+</section>
+<footer>Tecnologia i Enginyeria II · 2n BAT · INS Montserrat Roig. Exercicis tipus PAU inventats per practicar.</footer>
+</main>
+<script src="assets/bloc.js"></script>
+<script src="assets/mecanica.js"></script>
+</body>
+</html>
