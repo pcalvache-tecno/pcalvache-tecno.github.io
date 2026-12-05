@@ -7,14 +7,18 @@ Web estàtica (HTML + CSS + JS, sense dependències de compilació) per a l'alum
 ```
 index.html              Portada i llista de blocs
 cc.html                 Bloc: circuits de corrent continu
+ca.html                 Bloc: circuits de corrent altern
 pau.html                Com és la PAU i on trobar exàmens
 simuladors.html         Índex de simuladors
 simuladors/
   circuit-mixt.html     Simulador CC nivell PAU (esquema + 3D)
   kirchhoff.html        Simulador de Kirchhoff (esquema + 3D)
+  crea-exercici-cc.html Crea el teu exercici de CC
+  rlc.html              Simulador RLC sèrie i paral·lel (esquema + 3D)
 assets/
   estil.css             Estil comú (blau #215f89, mode fosc automàtic)
   cc.js                 Generador d'exercicis i test del bloc CC
+  ca.js                 Generador d'exercicis i test del bloc CA
 ```
 
 Cada bloc segueix la mateixa estructura: 1) teoria, 2) fórmules amb unitats, 3) exemples resolts, 4) exercicis tipus PAU amb solució, 5) generador d'exercicis, 6) test tipus PAU, 7) simuladors.
@@ -34,7 +38,7 @@ Per actualitzar-la, torna a pujar només els fitxers modificats (substitueixen e
 ## Pla de treball
 
 - [x] Corrent continu
-- [ ] Corrent altern (simulador RLC esquema + 3D)
+- [x] Corrent altern (simulador RLC esquema + 3D)
 - [ ] Màquines elèctriques de c.c.
 - [ ] Pneumàtica, oleohidràulica i electropneumàtica (simuladors esquema + 3D)
 - [ ] Termodinàmica i màquines tèrmiques

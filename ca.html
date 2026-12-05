@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuits de corrent altern · Tecnologia i Enginyeria II</title>
+<link rel="stylesheet" href="assets/estil.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html">Tecnologia i Enginyeria II · 2n BAT</a>
+  <nav><a href="index.html">Inici</a><a href="cc.html">Corrent continu</a><a href="ca.html" aria-current="page">Corrent altern</a><a href="simuladors.html">Simuladors</a><a href="pau.html">PAU</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="index.html">Inici</a> / Circuits de corrent altern</p>
+  <div class="hero">
+    <h1>Circuits de corrent altern</h1>
+    <p>Bloc 3 · Electromecànica. Corrent altern monofàsic: valors eficaços, reactàncies, impedància, circuits RLC en sèrie i en paral·lel, potències, factor de potència, compensació i ressonància.</p>
+  </div>
+  <nav class="toc noprint" aria-label="Apartats">
+    <a href="#teoria">1. Teoria</a><a href="#formules">2. Fórmules</a><a href="#exemples">3. Exemples resolts</a><a href="#exercicis">4. Exercicis tipus PAU</a><a href="#generador">5. Generador</a><a href="#test">6. Test</a><a href="#simuladors">7. Simuladors</a>
+  </nav>
+  <div class="note">A la PAU entra el <b>corrent altern monofàsic</b> (no el trifàsic). Els problemes es resolen amb <b>mòduls</b> (valors eficaços) i el <b>triangle de potències</b>, sense nombres complexos.</div>
+
+<!-- ===================== 1. TEORIA ===================== -->
+<section class="blk" id="teoria"><h2>1. Teoria</h2>
+
+<h3>1.1 El senyal altern</h3>
+<div class="card">
+<p>En corrent altern (CA) la tensió canvia de valor i de sentit de manera sinusoidal: <span class="f">u(t) = U<sub>màx</sub> · sin(ω·t)</span>.</p>
+<ul>
+<li><b>Freqüència f</b> (Hz): cicles per segon. A Europa, la xarxa és de <b>50 Hz</b>. <b>Període</b> <span class="f">T = 1/f</span> (a 50 Hz, T = 20 ms).</li>
+<li><b>Pulsació</b> <span class="f">ω = 2·π·f</span> (rad/s). A 50 Hz, ω = 314,2 rad/s.</li>
+<li><b>Valor eficaç</b>: el valor de CC que produiria la mateixa calor en una resistència. <span class="f">U = U<sub>màx</sub> / √2</span>. Els 230 V de casa són eficaços (U<sub>màx</sub> = 325,3 V).</li>
+</ul>
+<div class="note">Tots els càlculs de la PAU es fan amb <b>valors eficaços</b>. Els aparells de mesura (voltímetre i amperímetre) també marquen valors eficaços.</div>
+</div>
+
+<h3>1.2 Els tres receptors bàsics</h3>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Element</th><th>Oposició al corrent</th><th>Desfasament del corrent</th><th>Potència que consumeix</th></tr>
+<tr><td>Resistència R</td><td>R (Ω), no depèn de f</td><td>En fase amb la tensió (φ = 0°)</td><td>Activa: P = R·I²</td></tr>
+<tr><td>Bobina L</td><td>Reactància inductiva <span class="f">X<sub>L</sub> = 2·π·f·L</span> (Ω)</td><td>Endarrerit 90° respecte de la tensió</td><td>Reactiva: Q<sub>L</sub> = X<sub>L</sub>·I² (no consumeix P)</td></tr>
+<tr><td>Condensador C</td><td>Reactància capacitiva <span class="f">X<sub>C</sub> = 1 / (2·π·f·C)</span> (Ω)</td><td>Avançat 90° respecte de la tensió</td><td>Reactiva: Q<sub>C</sub> = X<sub>C</sub>·I² (no consumeix P)</td></tr>
+</table>
+<p style="margin:8px 0 0">Si f augmenta, X<sub>L</sub> augmenta i X<sub>C</sub> disminueix. Compte amb les unitats: L en henry (1 mH = 10⁻³ H) i C en farad (1 µF = 10⁻⁶ F).</p>
+</div>
+
+<h3>1.3 Circuit RLC en sèrie</h3>
+<div class="card">
+<p>Per tots els elements passa la <b>mateixa intensitat</b>. Les tensions no se sumen directament perquè estan desfasades: U<sub>L</sub> i U<sub>C</sub> són oposades i U<sub>R</sub> és perpendicular a totes dues.</p>
+<p style="text-align:center"><span class="f">Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)</span> &nbsp;&nbsp; <span class="f">I = U / Z</span> &nbsp;&nbsp; <span class="f">cos φ = R / Z</span></p>
+<p style="text-align:center"><span class="f">U<sub>R</sub> = R·I</span> &nbsp; <span class="f">U<sub>L</sub> = X<sub>L</sub>·I</span> &nbsp; <span class="f">U<sub>C</sub> = X<sub>C</sub>·I</span> &nbsp;&nbsp; <span class="f">U = √(U<sub>R</sub>² + (U<sub>L</sub> − U<sub>C</sub>)²)</span></p>
+<ul>
+<li>Si X<sub>L</sub> &gt; X<sub>C</sub>, el circuit és <b>inductiu</b> (el corrent va endarrerit). Si X<sub>C</sub> &gt; X<sub>L</sub>, és <b>capacitiu</b> (el corrent va avançat).</li>
+<li>Circuits RL o RC: és el mateix amb X<sub>C</sub> = 0 o amb X<sub>L</sub> = 0.</li>
+</ul>
+<div class="warn">Error típic: sumar U<sub>R</sub> + U<sub>L</sub> + U<sub>C</sub> com en CC. En CA, la suma es fa amb Pitàgores. Per això un voltímetre sobre la bobina pot marcar més que la tensió de la font.</div>
+</div>
+
+<h3>1.4 Circuit RLC en paral·lel</h3>
+<div class="card">
+<p>Tots els elements tenen la <b>mateixa tensió</b>. Calcula la intensitat de cada branca i suma-les amb Pitàgores:</p>
+<p style="text-align:center"><span class="f">I<sub>R</sub> = U/R</span> &nbsp; <span class="f">I<sub>L</sub> = U/X<sub>L</sub></span> &nbsp; <span class="f">I<sub>C</sub> = U/X<sub>C</sub></span> &nbsp;&nbsp; <span class="f">I = √(I<sub>R</sub>² + (I<sub>L</sub> − I<sub>C</sub>)²)</span> &nbsp;&nbsp; <span class="f">cos φ = I<sub>R</sub> / I</span></p>
+<p style="margin:0">Si una branca té R i L en sèrie, primer calcula la seva Z, la seva I i les seves potències; després suma les P i les Q de totes les branques (mètode de les potències).</p>
+</div>
+
+<h3>1.5 Potències i triangle de potències</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 360 190" width="360" role="img" aria-label="Triangle de potències: P horitzontal, Q vertical, S hipotenusa, angle phi entre P i S">
+ <g stroke="currentColor" stroke-width="2.5" fill="none"><path d="M40 160 H300 V40 Z"/><path d="M90 160 A50 50 0 0 0 86 141" stroke-width="1.6"/></g>
+ <g fill="currentColor" font-size="15" font-family="system-ui,sans-serif" font-weight="600"><text x="150" y="182">P (W)</text><text x="310" y="105">Q (var)</text><text x="120" y="88">S (VA)</text><text x="98" y="152">φ</text></g>
+</svg>
+<div class="tablewrap"><table class="ftab">
+<tr><th>Potència</th><th>Fórmules</th><th>Unitat</th><th>Què representa</th></tr>
+<tr><td>Activa P</td><td class="f">P = U·I·cos φ = R·I²</td><td>W</td><td>Energia útil (calor, treball). La mesura el <b>wattímetre</b>.</td></tr>
+<tr><td>Reactiva Q</td><td class="f">Q = U·I·sin φ = X·I²</td><td>var</td><td>Energia que va i ve entre la xarxa i bobines o condensadors.</td></tr>
+<tr><td>Aparent S</td><td class="f">S = U·I = √(P² + Q²)</td><td>VA</td><td>La que ha de subministrar la xarxa.</td></tr>
+</table></div>
+<p style="margin:8px 0 0"><b>Factor de potència</b>: <span class="f">cos φ = P / S</span>. En sèrie, cos φ = R/Z; en paral·lel, cos φ = I<sub>R</sub>/I. Les Q de bobines i condensadors tenen signe contrari: <span class="f">Q = Q<sub>L</sub> − Q<sub>C</sub></span>.</p>
+</div>
+
+<h3>1.6 Compensació del factor de potència</h3>
+<div class="card">
+<p>Les instal·lacions amb motors són inductives i tenen un cos φ baix: la xarxa ha de donar més intensitat per a la mateixa P. Per millorar-ho, es connecta un <b>condensador en paral·lel</b> que aporta la reactiva que falta.</p>
+<p style="text-align:center"><span class="f">Q<sub>C</sub> = Q<sub>inicial</sub> − Q<sub>final</sub> = P·(tan φ<sub>1</sub> − tan φ<sub>2</sub>)</span> &nbsp;&nbsp; <span class="f">C = Q<sub>C</sub> / (2·π·f·U²)</span></p>
+<p style="margin:0">La P no canvia; disminueixen la Q, la S i la intensitat de línia <span class="f">I = P / (U·cos φ)</span>. Per a cos φ = 1, Q<sub>C</sub> = Q<sub>inicial</sub>.</p>
+</div>
+
+<h3>1.7 Ressonància</h3>
+<div class="card">
+<p>Quan <b>X<sub>L</sub> = X<sub>C</sub></b>, els efectes de la bobina i del condensador s'anul·len. Passa a la freqüència de ressonància:</p>
+<p style="text-align:center"><span class="f">f<sub>0</sub> = 1 / (2·π·√(L·C))</span></p>
+<ul style="margin:0">
+<li><b>Sèrie</b>: Z = R (mínima) → intensitat i potència màximes, cos φ = 1.</li>
+<li><b>Paral·lel</b>: I<sub>L</sub> = I<sub>C</sub> → la intensitat total és mínima i igual a I<sub>R</sub>, cos φ = 1.</li>
+</ul>
+</div>
+</section>
+
+<!-- ===================== 2. FÓRMULES ===================== -->
+<section class="blk" id="formules"><h2>2. Fórmules clau amb unitats</h2>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Concepte</th><th>Fórmula</th><th>Unitats</th></tr>
+<tr><td>Període i pulsació</td><td class="f">T = 1/f ; ω = 2·π·f</td><td>s ; rad/s</td></tr>
+<tr><td>Valor eficaç</td><td class="f">U = U<sub>màx</sub>/√2</td><td>V</td></tr>
+<tr><td>Reactància inductiva</td><td class="f">X<sub>L</sub> = 2·π·f·L</td><td>Ω (L en H)</td></tr>
+<tr><td>Reactància capacitiva</td><td class="f">X<sub>C</sub> = 1/(2·π·f·C)</td><td>Ω (C en F)</td></tr>
+<tr><td>Impedància sèrie</td><td class="f">Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)</td><td>Ω</td></tr>
+<tr><td>Llei d'Ohm en CA</td><td class="f">I = U/Z</td><td>A</td></tr>
+<tr><td>Paral·lel</td><td class="f">I = √(I<sub>R</sub>² + (I<sub>L</sub> − I<sub>C</sub>)²)</td><td>A</td></tr>
+<tr><td>Factor de potència</td><td class="f">cos φ = R/Z = P/S</td><td>—</td></tr>
+<tr><td>Potència activa</td><td class="f">P = U·I·cos φ = R·I²</td><td>W</td></tr>
+<tr><td>Potència reactiva</td><td class="f">Q = U·I·sin φ = X·I²</td><td>var</td></tr>
+<tr><td>Potència aparent</td><td class="f">S = U·I = √(P² + Q²)</td><td>VA</td></tr>
+<tr><td>Compensació</td><td class="f">Q<sub>C</sub> = P·(tan φ<sub>1</sub> − tan φ<sub>2</sub>) ; C = Q<sub>C</sub>/(2·π·f·U²)</td><td>var ; F</td></tr>
+<tr><td>Ressonància</td><td class="f">f<sub>0</sub> = 1/(2·π·√(L·C))</td><td>Hz</td></tr>
+</table></div>
+<div class="note"><b>Calculadora en graus (DEG)</b> per a φ. Passa sempre mH → H i µF → F abans de substituir.</div>
+</section>
+
+<!-- ===================== 3. EXEMPLES ===================== -->
+<section class="blk" id="exemples"><h2>3. Exemples resolts</h2>
+
+<div class="card"><h3 style="margin-top:0">Exemple 1. Càrrega RL i triangle de potències <span class="lvl b">bàsic</span></h3>
+<p>Una càrrega té R = 8 Ω en sèrie amb una reactància inductiva X<sub>L</sub> = 6 Ω i es connecta a 230 V. Calcula Z, I, cos φ, P, Q i S.</p>
+<div class="step"><span class="k">Impedància:</span> Z = √(8² + 6²) = √100 → <span class="res">Z = 10 Ω</span></div>
+<div class="step"><span class="k">Intensitat:</span> I = U/Z = 230/10 → <span class="res">I = 23 A</span></div>
+<div class="step"><span class="k">Factor de potència:</span> cos φ = R/Z = 8/10 → <span class="res">cos φ = 0,8</span> (inductiu, φ = 36,87°)</div>
+<div class="step"><span class="k">Potències:</span> P = R·I² = 8·23² → <span class="res">P = 4232 W</span> · Q = X<sub>L</sub>·I² = 6·23² → <span class="res">Q = 3174 var</span> · S = U·I = 230·23 → <span class="res">S = 5290 VA</span></div>
+<div class="step"><span class="k">Comprovació:</span> √(4232² + 3174²) = 5290 VA ✔</div>
+</div>
+
+<div class="card"><h3 style="margin-top:0">Exemple 2. Freqüència de ressonància <span class="lvl b">bàsic</span></h3>
+<p>Un circuit RLC sèrie té L = 100 mH i C = 100 µF. A quina freqüència entra en ressonància?</p>
+<div class="step"><span class="k">Unitats:</span> L = 0,1 H · C = 100·10⁻⁶ F = 10⁻⁴ F</div>
+<div class="step"><span class="k">Fórmula:</span> f<sub>0</sub> = 1/(2·π·√(L·C)) = 1/(2·π·√(0,1·10⁻⁴)) = 1/(2·π·0,003162) → <span class="res">f₀ = 50,33 Hz</span></div>
+<div class="step"><span class="k">Interpretació:</span> a 50,33 Hz, X<sub>L</sub> = X<sub>C</sub> = 31,62 Ω i la impedància és només R.</div>
+</div>
+
+<div class="card"><h3 style="margin-top:0">Exemple 3. Compensació del factor de potència <span class="lvl p">nivell PAU</span></h3>
+<p>Una instal·lació de 230 V i 50 Hz consumeix P = 3550 W amb cos φ = 0,82 inductiu. Calcula el condensador que cal connectar en paral·lel per tenir cos φ = 1 i com canvia la intensitat de línia.</p>
+<div class="step"><span class="k">Angle inicial:</span> φ<sub>1</sub> = arccos 0,82 = 34,92° → tan φ<sub>1</sub> = 0,6980</div>
+<div class="step"><span class="k">Reactiva a compensar:</span> Q<sub>C</sub> = P·tan φ<sub>1</sub> = 3550·0,6980 → <span class="res">Q<sub>C</sub> = 2478 var</span></div>
+<div class="step"><span class="k">Condensador:</span> C = Q<sub>C</sub>/(2·π·f·U²) = 2478/(2·π·50·230²) → <span class="res">C = 149,1 µF</span></div>
+<div class="step"><span class="k">Intensitat abans:</span> I<sub>1</sub> = P/(U·cos φ<sub>1</sub>) = 3550/(230·0,82) → <span class="res">I₁ = 18,82 A</span></div>
+<div class="step"><span class="k">Intensitat després:</span> I<sub>2</sub> = P/U = 3550/230 → <span class="res">I₂ = 15,43 A</span> (la xarxa dona la mateixa P amb menys corrent)</div>
+</div>
+</section>
+
+<!-- ===================== 4. EXERCICIS ===================== -->
+<section class="blk" id="exercicis"><h2>4. Exercicis tipus PAU</h2>
+<div class="note">Exercicis inventats amb l'estil i la puntuació de la PAU (2,5 punts cadascun), seguint els exemples de corrent altern de la coordinació de la PAU. Uns 20-25 min per exercici.</div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 1. Càrrega inductiva i compensació <span class="lvl p">nivell PAU</span></h3>
+<p>Una càrrega formada per una resistència R = 30 Ω en sèrie amb una bobina L = 127,3 mH es connecta a la xarxa de 230 V i 50 Hz.</p>
+<ol class="ap" type="a">
+<li>Calculeu la reactància de la bobina i la impedància de la càrrega. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu la intensitat i el factor de potència. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu les potències activa, reactiva i aparent. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu la capacitat del condensador que cal connectar en paral·lel amb la càrrega perquè el factor de potència sigui 1. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu la intensitat que dona la xarxa un cop connectat el condensador. <span class="pts">[0,5 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> X<sub>L</sub> = 2·π·50·0,1273 → <span class="res">X<sub>L</sub> = 39,99 Ω</span> · Z = √(30² + 39,99²) → <span class="res">Z = 49,99 Ω</span></div>
+<div class="step"><span class="k">b)</span> I = 230/49,99 → <span class="res">I = 4,601 A</span> · cos φ = R/Z = 30/49,99 → <span class="res">cos φ = 0,6001</span> (inductiu, φ = 53,12°)</div>
+<div class="step"><span class="k">c)</span> P = R·I² = 30·4,601² → <span class="res">P = 635,0 W</span> · Q = X<sub>L</sub>·I² = 39,99·4,601² → <span class="res">Q = 846,4 var</span> · S = U·I = 230·4,601 → <span class="res">S = 1058 VA</span></div>
+<div class="step"><span class="k">d)</span> Per a cos φ = 1, Q<sub>C</sub> = Q = 846,4 var · C = Q<sub>C</sub>/(2·π·f·U²) = 846,4/(2·π·50·230²) → <span class="res">C = 50,93 µF</span></div>
+<div class="step"><span class="k">e)</span> Ara S = P: I = P/U = 635,0/230 → <span class="res">I = 2,761 A</span> (abans 4,601 A)</div>
+</div></details>
+</div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 2. Circuit RLC sèrie amb wattímetre <span class="lvl p">nivell PAU</span></h3>
+<p>Un circuit sèrie format per R = 20 Ω, L = 0,2 H i C = 80 µF s'alimenta amb una font de 100 V i 50 Hz. Un wattímetre mesura la potència que consumeix el circuit.</p>
+<ol class="ap" type="a">
+<li>Calculeu les reactàncies de la bobina i del condensador i la impedància del circuit. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu la intensitat i la lectura del wattímetre. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu el factor de potència i indiqueu si el circuit és inductiu o capacitiu. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu la freqüència a la qual el circuit entraria en ressonància. <span class="pts">[0,5 punts]</span></li>
+<li>A la freqüència de ressonància, calculeu la intensitat i la lectura del wattímetre. <span class="pts">[0,5 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> X<sub>L</sub> = 2·π·50·0,2 → <span class="res">62,83 Ω</span> · X<sub>C</sub> = 1/(2·π·50·80·10⁻⁶) → <span class="res">39,79 Ω</span> · Z = √(20² + (62,83 − 39,79)²) = √(20² + 23,04²) → <span class="res">Z = 30,51 Ω</span></div>
+<div class="step"><span class="k">b)</span> I = 100/30,51 → <span class="res">I = 3,277 A</span> · Wattímetre: P = R·I² = 20·3,277² → <span class="res">P = 214,8 W</span></div>
+<div class="step"><span class="k">c)</span> cos φ = R/Z = 20/30,51 → <span class="res">cos φ = 0,6555</span>. Com que X<sub>L</sub> &gt; X<sub>C</sub>, el circuit és <b>inductiu</b> (φ = 49,04°).</div>
+<div class="step"><span class="k">d)</span> f<sub>0</sub> = 1/(2·π·√(0,2·80·10⁻⁶)) → <span class="res">f₀ = 39,79 Hz</span></div>
+<div class="step"><span class="k">e)</span> En ressonància Z = R: I = 100/20 → <span class="res">I = 5 A</span> · P = 20·5² → <span class="res">P = 500 W</span></div>
+</div></details>
+</div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 3. Receptors en paral·lel <span class="lvl p">nivell PAU</span></h3>
+<p>A una tensió de 230 V i 50 Hz es connecten en paral·lel una resistència R = 46 Ω, una bobina ideal L = 0,2 H i un condensador C = 40 µF.</p>
+<ol class="ap" type="a">
+<li>Calculeu la intensitat de cada branca. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu la intensitat total que dona la font. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu les potències activa, reactiva i aparent. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu el factor de potència i indiqueu-ne el caràcter. <span class="pts">[0,5 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> I<sub>R</sub> = 230/46 → <span class="res">5 A</span> · X<sub>L</sub> = 62,83 Ω → I<sub>L</sub> = 230/62,83 → <span class="res">3,661 A</span> · X<sub>C</sub> = 79,58 Ω → I<sub>C</sub> = 230/79,58 → <span class="res">2,890 A</span></div>
+<div class="step"><span class="k">b)</span> I = √(5² + (3,661 − 2,890)²) = √(5² + 0,7703²) → <span class="res">I = 5,059 A</span></div>
+<div class="step"><span class="k">c)</span> P = U·I<sub>R</sub> = 230·5 → <span class="res">P = 1150 W</span> · Q = U·(I<sub>L</sub> − I<sub>C</sub>) = 230·0,7703 → <span class="res">Q = 177,2 var</span> · S = U·I = 230·5,059 → <span class="res">S = 1164 VA</span></div>
+<div class="step"><span class="k">d)</span> cos φ = I<sub>R</sub>/I = 5/5,059 → <span class="res">cos φ = 0,9883</span>, inductiu (I<sub>L</sub> &gt; I<sub>C</sub>)</div>
+</div></details>
+</div>
+</section>
+
+<!-- ===================== 5. GENERADOR ===================== -->
+<section class="blk" id="generador"><h2>5. Generador d'exercicis</h2>
+<div class="card noprint" style="border-color:#215f89"><b>Tens un exercici de la llibreta o d'un examen?</b> Posa'n les dades al <a href="simuladors/rlc.html">simulador RLC</a>: et dona la resolució pas a pas, el diagrama de fasors, el triangle de potències i un enunciat tipus PAU.</div>
+<div class="card noprint">
+<p style="margin-top:0">Cada clic genera un exercici nou. Escriu els resultats (amb coma o punt) i prem <b>Comprova</b>. S'accepta un error del 1 %.</p>
+<div id="genBtns"></div>
+</div>
+<div id="genOut"></div>
+<div class="card noprint"><b>Fitxa per imprimir:</b> un exercici de cada tipus amb la solució al final. <button class="btn sec" id="btnFitxa">Genera la fitxa</button> <button class="btn sec" id="btnPrint">Imprimeix / desa en PDF</button></div>
+<div id="fitxaOut"></div>
+</section>
+
+<!-- ===================== 6. TEST ===================== -->
+<section class="blk" id="test"><h2>6. Test tipus PAU</h2>
+<div class="card noprint">
+<p style="margin-top:0">Com a la PAU: 8 preguntes, en contestes <b>només 5</b>. Encert +0,5 · error −0,16 · en blanc 0.</p>
+<button class="btn" id="btnTest">Nou test</button>
+</div>
+<div id="testOut"></div>
+</section>
+
+<!-- ===================== 7. SIMULADORS ===================== -->
+<section class="blk" id="simuladors"><h2>7. Simuladors</h2>
+<div class="grid">
+  <a class="tile" href="simuladors/rlc.html"><h3>Circuit RLC (sèrie i paral·lel)</h3><p>Canvia R, L, C, U i f. Ones de tensió i corrent, diagrama de fasors, triangle de potències, ressonància, resolució pas a pas i vista 3D.</p><span class="lvl p">nivell PAU</span></a>
+</div>
+</section>
+
+<footer>Tecnologia i Enginyeria II · 2n BAT · INS Montserrat Roig. Exercicis tipus PAU inventats per practicar.</footer>
+</main>
+<script src="assets/ca.js"></script>
+</body>
+</html>

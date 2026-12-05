@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador RLC · Corrent altern</title>
+<link rel="stylesheet" href="../assets/estil.css">
+<style>
+.tg{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:.93rem;cursor:pointer}
+.tg[aria-pressed="true"]{background:#215f89;border-color:#215f89;color:#fff}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.row2{grid-template-columns:minmax(0,1fr)}}
+.sl{display:grid;grid-template-columns:44px minmax(0,1fr) 92px 34px;align-items:center;gap:8px;margin:6px 0}
+.sl label{font-weight:600}.sl input[type=range]{width:100%;accent-color:#215f89}
+.sl input[type=number]{font:inherit;font-size:16px;width:100%;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sl span{color:var(--mute);font-size:.9rem}
+.meters{display:flex;gap:10px;flex-wrap:wrap}
+.meter{flex:1;min-width:120px;background:#1c2430;color:#7CFFB2;border-radius:10px;padding:8px 12px;font:600 1.35rem/1.2 ui-monospace,Consolas,monospace}
+.meter small{display:block;color:#b9c3d1;font:600 .8rem system-ui,sans-serif}
+svg{display:block;width:100%;height:auto;color:var(--ink)}
+.pas{border-left:3px solid #215f89;padding:4px 12px;margin:12px 0;background:var(--bg);border-radius:0 8px 8px 0}
+.pas .pt{font-weight:700}.pas .why{color:var(--mute);font-size:.93rem}.pas .lb{color:var(--mute);font-size:.9rem}
+td,th{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="top noprint"><div class="in">
+  <a class="brand" href="../index.html">Tecnologia i Enginyeria II · 2n BAT</a>
+  <nav><a href="../index.html">Inici</a><a href="../cc.html">Corrent continu</a><a href="../ca.html">Corrent altern</a><a href="../simuladors.html" aria-current="page">Simuladors</a><a href="../pau.html">PAU</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb noprint"><a href="../index.html">Inici</a> / <a href="../simuladors.html">Simuladors</a> / Circuit RLC</p>
+<div class="hero"><h1>Simulador de circuits RLC</h1>
+<p>Corrent altern monofàsic. Tria sèrie o paral·lel, posa els valors del teu exercici (o mou els controls) i mira les ones, els fasors, el triangle de potències i la resolució pas a pas. L = 0 vol dir sense bobina; C = 0, sense condensador.</p></div>
+
+<section class="card noprint">
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="tg" id="mS" aria-pressed="true">Sèrie</button><button class="tg" id="mP" aria-pressed="false">Paral·lel</button>
+ <span style="flex:1"></span><button class="tg" id="vEsq" aria-pressed="true">Esquema</button><button class="tg" id="v3d" aria-pressed="false">Vista 3D</button></div>
+ <svg id="sch" viewBox="0 0 760 300" role="img" aria-label="Esquema del circuit RLC" style="margin-top:8px"></svg>
+ <div id="v3w" hidden><div id="v3c" style="height:420px;border-radius:10px;overflow:hidden;background:var(--soft);touch-action:none;margin-top:8px"></div><p id="v3msg" style="margin:6px 0 0;color:var(--bad);font-size:.9rem"></p></div>
+ <p style="margin:6px 0 0;color:var(--mute);font-size:.86rem">Punts grocs: els electrons van i tornen (corrent altern). Com més amplitud, més intensitat. En paral·lel, cada branca oscil·la desfasada.</p>
+</section>
+
+<div class="row2">
+<section class="card noprint"><h2 style="margin-top:0;font-size:1.05rem">Valors</h2>
+ <div id="sl"></div>
+ <div style="margin-top:8px" id="pre"></div>
+</section>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Lectures</h2>
+ <div class="meters"><div class="meter"><small>Voltímetre (font)</small><span id="mV"></span></div><div class="meter"><small>Amperímetre (total)</small><span id="mA"></span></div><div class="meter"><small>Wattímetre</small><span id="mW"></span></div></div>
+ <div id="tab" class="tablewrap" style="margin-top:8px"></div>
+</section>
+</div>
+
+<div class="row2">
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Tensió i corrent en el temps</h2><svg id="wave" viewBox="0 0 400 200" role="img" aria-label="Ones de tensió i corrent"></svg>
+<p style="margin:4px 0 0;color:var(--mute);font-size:.86rem"><b style="color:#c0392b">u(t)</b> tensió de la font · <b style="color:#215f89">i(t)</b> corrent total. Si el corrent arriba al màxim després de la tensió, va endarrerit (inductiu).</p></section>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Fasors i triangle de potències</h2><svg id="fas" viewBox="0 0 400 200" role="img" aria-label="Diagrama de fasors i triangle de potències"></svg></section>
+</div>
+
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Enunciat tipus PAU</h2><div id="enun"></div>
+<div class="noprint"><button class="btn sec" id="bCopy">Copia l'enunciat</button><button class="btn sec" id="bLink">Copia l'enllaç d'aquest exercici</button><button class="btn sec" id="bPrint">Imprimeix / desa en PDF</button></div><p id="msg" style="color:var(--mute);font-size:.88rem;margin:4px 0 0"></p></section>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Resolució pas a pas</h2><details class="sol" id="solBox"><summary>Mostra la resolució</summary><div id="sol"></div></details></section>
+<footer class="noprint">Simulador del bloc de <a href="../ca.html">corrent altern</a>. Càlculs amb mòduls i valors eficaços, com a la PAU.</footer>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',TAU=2*Math.PI;
+function f4(x){if(!isFinite(x))return '—';if(Math.abs(x)<1e-9)return '0';let d=Math.max(0,3-Math.floor(Math.log10(Math.abs(x))));d=Math.min(d,6);let s=x.toFixed(d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s.replace('.',',').replace('-','−')}
+const nn=x=>String(x).replace('.',',');const RES=v=>'<span class="res">'+v+'</span>';
+const deg=x=>x*180/Math.PI;
+let mode='s';const P={U:100,f:50,R:20,L:200,C:80};
+const DEF=[['U','U','V',1,400,1],['f','f','Hz',1,200,1],['R','R','Ω',1,300,1],['L','L','mH',0,1000,1],['C','C','µF',0,500,1]];
+const PRE={s:[['Exercici 2 de la web',{U:100,f:50,R:20,L:200,C:80}],['Exercici 1 (RL)',{U:230,f:50,R:30,L:127.3,C:0}],['RC',{U:230,f:50,R:50,L:0,C:47}],['Ressonància',{U:100,f:50,R:20,L:200,C:50.66}]],
+ p:[['Exercici 3 de la web',{U:230,f:50,R:46,L:200,C:40}],['Ressonància',{U:230,f:50,R:46,L:200,C:50.66}],['Només R i L',{U:230,f:50,R:46,L:200,C:0}]]};
+function el(n,a,p,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e}
+
+/* ---------- càlcul ---------- */
+function solve(){const w=TAU*P.f,L=P.L/1000,C=P.C*1e-6,XL=w*L,XC=C>0?1/(w*C):0,R=P.R,U=P.U;
+ const f0=(L>0&&C>0)?1/(TAU*Math.sqrt(L*C)):NaN;
+ if(mode==='s'){const X=XL-XC,Z=Math.hypot(R,X),I=U/Z,phi=Math.atan2(X,R);
+  return {XL,XC,X,Z,I,phi,UR:R*I,UL:XL*I,UC:XC*I,P:R*I*I,Q:X*I*I,S:U*I,f0,br:{I:[I,-phi]}}}
+ const IR=U/R,IL=XL>0?U/XL:0,IC=C>0?U/XC:0,Iy=IL-IC,I=Math.hypot(IR,Iy),phi=Math.atan2(Iy,IR);
+ return {XL,XC,IR,IL,IC,I,phi,Z:U/I,P:U*IR,Q:U*Iy,S:U*I,f0,br:{I:[I,-phi],IR:[IR,0],IL:[IL,-Math.PI/2],IC:[IC,Math.PI/2],ILC:[Math.abs(Iy),Iy>=0?-Math.PI/2:Math.PI/2],IC2:[IC,Math.PI/2]}}}
+
+/* ---------- esquema 2D ---------- */
+const sch=$('sch');let SEGS=[],DOTS=[],S0=null,t0=performance.now();
+const XS=70,YT=50,YB=250,YM=150;
+function seg(a,b,k){return{a,b,k}}
+function drawR(x,y,h){el('rect',{x:h?x-34:x-11,y:h?y-11:y-34,width:h?68:22,height:h?22:68,fill:'var(--card)',stroke:'currentColor','stroke-width':3,rx:2},sch)}
+function drawL(x,y,h){const g=el('g',{fill:'var(--card)',stroke:'currentColor','stroke-width':3},sch);el('rect',{x:h?x-36:x-14,y:h?y-14:y-36,width:h?72:28,height:h?28:72,stroke:'none'},g);
+ let d='';for(let i=0;i<4;i++){const c=-27+i*18;d+=h?'M'+(x+c)+','+y+' a9,9 0 0,1 18,0 ':'M'+x+','+(y+c)+' a9,9 0 0,0 0,18 '}el('path',{d,fill:'none'},g)}
+function drawC(x,y,h){el('rect',{x:h?x-10:x-22,y:h?y-22:y-10,width:h?20:44,height:h?44:20,fill:'var(--card)'},sch);
+ if(h){el('line',{x1:x-6,x2:x-6,y1:y-18,y2:y+18,stroke:'currentColor','stroke-width':4},sch);el('line',{x1:x+6,x2:x+6,y1:y-18,y2:y+18,stroke:'currentColor','stroke-width':4},sch)}
+ else{el('line',{x1:x-18,x2:x+18,y1:y-6,y2:y-6,stroke:'currentColor','stroke-width':4},sch);el('line',{x1:x-18,x2:x+18,y1:y+6,y2:y+6,stroke:'currentColor','stroke-width':4},sch)}}
+function drawSrc(){el('circle',{cx:XS,cy:YM,r:22,fill:'var(--card)',stroke:'currentColor','stroke-width':3},sch);el('path',{d:'M'+(XS-12)+','+YM+' q6,-12 12,0 t12,0',fill:'none',stroke:'currentColor','stroke-width':2.5},sch)}
+function meter(x,y,t){el('circle',{cx:x,cy:y,r:15,fill:'var(--card)',stroke:'currentColor','stroke-width':2.5},sch);el('text',{x,y:y+6,'text-anchor':'middle',fill:'currentColor','font-size':16,'font-weight':700},sch,t)}
+function lab(x,y,t,a){el('text',{x,y,'text-anchor':a||'middle',fill:'currentColor','font-size':16,'font-weight':600},sch,t)}
+function build(){sch.innerHTML='';SEGS=[];const W=el('g',{stroke:'currentColor','stroke-width':3,fill:'none'},sch);
+ const add=(a,b,k)=>{SEGS.push(seg(a,b,k));el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},W)};
+ const hasL=P.L>0,hasC=P.C>0;
+ if(mode==='s'){const XR=690;add([XS,YB],[XS,YT],'I');add([XS,YT],[XR,YT],'I');add([XR,YT],[XR,YB],'I');add([XR,YB],[XS,YB],'I');
+  var DG=el('g',{},sch);drawSrc();meter(160,YT,'A');
+  el('rect',{x:220,y:YT-14,width:44,height:28,fill:'var(--card)',stroke:'currentColor','stroke-width':2.5},sch);el('text',{x:242,y:YT+6,'text-anchor':'middle',fill:'currentColor','font-size':15,'font-weight':700},sch,'W');
+  drawR(350,YT,1);lab(350,YT-20,'R = '+nn(P.R)+' Ω');
+  if(hasL){drawL(480,YT,1);lab(480,YT-22,'L = '+nn(P.L)+' mH')}else lab(480,YT-12,'(sense L)');
+  if(hasC){drawC(XR,YM,0);lab(XR+28,YM+6,'C = '+nn(P.C)+' µF','start')}else lab(XR+12,YM+6,'(sense C)','start');
+ } else {const xb=[300,470,640];add([XS,YB],[XS,YT],'I');add([XS,YT],[xb[0],YT],'I');add([xb[0],YB],[XS,YB],'I');
+  add([xb[0],YT],[xb[0],YB],'IR');
+  const last=hasC?2:(hasL?1:0);
+  if(last>=1){add([xb[0],YT],[xb[1],YT],'ILC');add([xb[1],YB],[xb[0],YB],'ILC')}
+  if(hasL)add([xb[1],YT],[xb[1],YB],'IL');
+  if(hasC){add([xb[1],YT],[xb[2],YT],'IC2');add([xb[2],YB],[xb[1],YB],'IC2');add([xb[2],YT],[xb[2],YB],'IC')}
+  var DG=el('g',{},sch);drawSrc();meter(160,YT,'A');
+  el('rect',{x:205,y:YT-14,width:40,height:28,fill:'var(--card)',stroke:'currentColor','stroke-width':2.5},sch);el('text',{x:225,y:YT+6,'text-anchor':'middle',fill:'currentColor','font-size':15,'font-weight':700},sch,'W');
+  drawR(xb[0],YM,0);lab(xb[0]+20,YM+6,'R = '+nn(P.R)+' Ω','start');
+  if(hasL){drawL(xb[1],YM,0);lab(xb[1]+22,YM+6,'L = '+nn(P.L)+' mH','start')}
+  if(hasC){drawC(xb[2],YM,0);lab(xb[2]+28,YM+6,'C = '+nn(P.C)+' µF','start')}
+  [[xb[0],YT],[xb[0],YB]].concat(last>=1?[[xb[1],YT],[xb[1],YB]]:[]).forEach(p=>el('circle',{cx:p[0],cy:p[1],r:5,fill:'currentColor'},sch));
+ }
+ lab(XS-30,YM+6,'U = '+nn(P.U)+' V · '+nn(P.f)+' Hz','end');
+ DOTS=[];SEGS.forEach((s,i)=>{const L=Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1]),n=Math.max(2,Math.round(L/30));for(let j=0;j<n;j++)DOTS.push({i,o:j/n,L,c:el('circle',{r:4.4,fill:'#f5a524',stroke:'var(--card)','stroke-width':1.2},DG)})});
+ if(V3.ready)V3.rebuild()}
+sch.setAttribute('viewBox','-150 0 970 300');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tick(t){const S=S0;if(S){const ts=reduce?0:(t-t0)/1000,Om=TAU*0.5,maxI=Math.max(1e-9,S.I,...Object.values(S.br).map(b=>b[0]));
+  DOTS.forEach(d=>{const s=SEGS[d.i],b=S.br[s.k]||[0,0],amp=28*b[0]/maxI,off=amp*Math.sin(Om*ts+b[1]);let u=((d.o+off/d.L)%1+1)%1;
+   d.c.setAttribute('cx',s.a[0]+(s.b[0]-s.a[0])*u);d.c.setAttribute('cy',s.a[1]+(s.b[1]-s.a[1])*u)});
+  drawWaveCursor(ts);if(V3.on&&V3.ready)V3.render(ts)}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* ---------- ones ---------- */
+const wv=$('wave');let wvCur=null;
+function drawWave(S){wv.innerHTML='';const X0=30,X1=390,Y0=100,A=70;
+ el('line',{x1:X0,x2:X1,y1:Y0,y2:Y0,stroke:'var(--line)'},wv);el('line',{x1:X0,x2:X0,y1:20,y2:180,stroke:'var(--line)'},wv);
+ const Imax=S.I,Umax=P.U,ku=A/Umax,ki=A/Math.max(Imax,1e-9)*0.75;let du='',di='';
+ for(let k=0;k<=200;k++){const th=k/200*4*Math.PI,x=X0+(X1-X0)*k/200;du+=(k?'L':'M')+x.toFixed(1)+','+(Y0-A*Math.sin(th)).toFixed(1);di+=(k?'L':'M')+x.toFixed(1)+','+(Y0-A*0.75*Math.sin(th-S.phi)).toFixed(1)}
+ el('path',{d:du,fill:'none',stroke:'#c0392b','stroke-width':2.4},wv);el('path',{d:di,fill:'none',stroke:'#215f89','stroke-width':2.4},wv);
+ el('text',{x:X1,y:16,'text-anchor':'end',fill:'var(--mute)','font-size':12},wv,'φ = '+f4(deg(S.phi))+'° · '+(Math.abs(S.phi)<1e-3?'en fase':S.phi>0?'i endarrerit':'i avançat'));
+ el('text',{x:X0+4,y:194,fill:'var(--mute)','font-size':12},wv,'2 períodes (T = '+f4(1000/P.f)+' ms)');
+ wvCur=el('line',{x1:X0,x2:X0,y1:24,y2:176,stroke:'var(--mute)','stroke-dasharray':'3 3'},wv)}
+function drawWaveCursor(ts){if(!wvCur)return;const fr=((0.5*ts)%2)/2,x=30+360*fr;wvCur.setAttribute('x1',x);wvCur.setAttribute('x2',x)}
+
+/* ---------- fasors i triangle ---------- */
+function arrow(g,x1,y1,x2,y2,col,t,anch){const a=Math.atan2(y2-y1,x2-x1),h=8;if(Math.hypot(x2-x1,y2-y1)<2)return;
+ el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':2.6},g);el('path',{d:'M'+x2+','+y2+' L'+(x2-h*Math.cos(a-0.4))+','+(y2-h*Math.sin(a-0.4))+' L'+(x2-h*Math.cos(a+0.4))+','+(y2-h*Math.sin(a+0.4))+' Z',fill:col},g);
+ if(t)el('text',{x:x2+(anch==='end'?-4:4),y:y2-4,'text-anchor':anch||'start',fill:col,'font-size':12,'font-weight':700},g,t)}
+function drawFas(S){const g=$('fas');g.innerHTML='';
+ el('text',{x:8,y:14,fill:'var(--mute)','font-size':12},g,mode==='s'?'Fasors (sèrie): referència I':'Fasors (paral·lel): referència U');
+ const ox=30,oy=100;
+ const lbl=(x,y,t,c,an)=>el('text',{x,y,'text-anchor':an||'start',fill:c,'font-size':12,'font-weight':700},g,t);
+ if(mode==='s'){const k=Math.min(150/Math.max(S.UR,1e-9),80/Math.max(S.UL,S.UC,Math.abs(S.UL-S.UC),1e-9)),x=ox+S.UR*k,yL=oy-S.UL*k,yT=oy-(S.UL-S.UC)*k;
+  arrow(g,ox,oy,x,oy,'#1a8a4a');lbl((ox+x)/2,oy+14,'U_R','#1a8a4a','middle');
+  if(S.UL>0){arrow(g,x,oy,x,yL,'#9a6a00');lbl(x-5,(oy+yL)/2,'U_L','#9a6a00','end')}
+  if(S.UC>0){arrow(g,x+(S.UL>0?14:0),yL,x+(S.UL>0?14:0),yT,'#7b3fb5');lbl(x+20,(yL+yT)/2,'U_C','#7b3fb5')}
+  arrow(g,ox,oy,x,yT,'#c0392b');lbl((ox+x)/2-8,(oy+yT)/2,'U','#c0392b','end');
+  arrow(g,ox,oy+70,ox+60,oy+70,'#215f89');lbl(ox+66,oy+74,'I (referència)','#215f89')}
+ else{const k=Math.min(150/Math.max(S.IR,1e-9),80/Math.max(S.IL,S.IC,Math.abs(S.IL-S.IC),1e-9)),x=ox+S.IR*k,yL=oy+S.IL*k,yT=oy+(S.IL-S.IC)*k;
+  arrow(g,ox,oy,x,oy,'#1a8a4a');lbl((ox+x)/2,oy-6,'I_R','#1a8a4a','middle');
+  if(S.IL>0){arrow(g,x,oy,x,yL,'#9a6a00');lbl(x-5,(oy+yL)/2,'I_L','#9a6a00','end')}
+  if(S.IC>0){arrow(g,x+(S.IL>0?14:0),yL,x+(S.IL>0?14:0),yT,'#7b3fb5');lbl(x+20,(yL+yT)/2,'I_C','#7b3fb5')}
+  arrow(g,ox,oy,x,yT,'#215f89');lbl((ox+x)/2-6,(oy+yT)/2+12,'I','#215f89','end');
+  arrow(g,ox,oy-70,ox+60,oy-70,'#c0392b');lbl(ox+66,oy-66,'U (referència)','#c0392b')}
+ // triangle de potències
+ const bx=225,by=110,m=Math.max(S.P,Math.abs(S.Q),1e-9),k=90/m,px=S.P*k,qy=S.Q*k;
+ el('text',{x:bx,y:14,fill:'var(--mute)','font-size':12},g,'Triangle de potències');
+ el('path',{d:'M'+bx+','+by+' H'+(bx+px)+' V'+(by-qy*0.7)+' Z',fill:'rgba(33,95,137,.12)',stroke:'currentColor','stroke-width':2},g);
+ el('text',{x:bx+px/2,y:by+16,'text-anchor':'middle',fill:'currentColor','font-size':11},g,'P = '+f4(S.P)+' W');
+ el('text',{x:bx+px+4,y:by-qy*0.35,fill:'currentColor','font-size':11},g,'Q = '+f4(Math.abs(S.Q))+' var');
+ el('text',{x:bx+px/2-8,y:by-qy*0.35-(S.Q>=0?8:-14),'text-anchor':'end',fill:'currentColor','font-size':11},g,'S = '+f4(S.S)+' VA');
+ el('text',{x:bx,y:190,fill:'var(--mute)','font-size':12},g,'cos φ = '+f4(Math.cos(S.phi))+(Math.abs(S.Q)<1e-6?' (resistiu)':S.Q>0?' inductiu':' capacitiu'))}
+
+/* ---------- resolució ---------- */
+function steps(S){let n=0,h='';const PS=(t,why,f,sb,res)=>{h+='<div class="pas"><div class="pt">Pas '+(++n)+'. '+t+'</div>'+(why?'<div class="why">'+why+'</div>':'')+(f?'<div><span class="lb">Fórmula:</span> '+f+'</div>':'')+(sb?'<div><span class="lb">Substituïm:</span> '+sb+'</div>':'')+(res?'<div><span class="lb">Resultat:</span> '+RES(res)+'</div>':'')+'</div>'};
+ const L=P.L/1000,C=P.C*1e-6;
+ if(P.L>0)PS('Reactància de la bobina','Passem L a henry: '+nn(P.L)+' mH = '+f4(L)+' H.','X<sub>L</sub> = 2·π·f·L','X<sub>L</sub> = 2·π·'+nn(P.f)+'·'+f4(L),'X<sub>L</sub> = '+f4(S.XL)+' Ω');
+ if(P.C>0)PS('Reactància del condensador','Passem C a farad: '+nn(P.C)+' µF = '+nn(P.C)+'·10⁻⁶ F.','X<sub>C</sub> = 1 / (2·π·f·C)','X<sub>C</sub> = 1 / (2·π·'+nn(P.f)+'·'+nn(P.C)+'·10⁻⁶)','X<sub>C</sub> = '+f4(S.XC)+' Ω');
+ if(mode==='s'){
+  PS('Impedància','En sèrie, la reactància neta és X<sub>L</sub> − X<sub>C</sub> i es combina amb R per Pitàgores (no se sumen directament).','Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)','Z = √('+nn(P.R)+'² + ('+f4(S.XL)+' − '+f4(S.XC)+')²) = √('+f4(P.R*P.R)+' + '+f4(S.X*S.X)+')','Z = '+f4(S.Z)+' Ω');
+  PS('Intensitat','Llei d\'Ohm en corrent altern.','I = U / Z','I = '+nn(P.U)+' / '+f4(S.Z),'I = '+f4(S.I)+' A');
+  PS('Tensió de cada element','Per tots passa la mateixa I.','U<sub>R</sub> = R·I ; U<sub>L</sub> = X<sub>L</sub>·I ; U<sub>C</sub> = X<sub>C</sub>·I','U<sub>R</sub> = '+nn(P.R)+'·'+f4(S.I)+(P.L>0?' · U<sub>L</sub> = '+f4(S.XL)+'·'+f4(S.I):'')+(P.C>0?' · U<sub>C</sub> = '+f4(S.XC)+'·'+f4(S.I):''),'U<sub>R</sub> = '+f4(S.UR)+' V'+(P.L>0?' · U<sub>L</sub> = '+f4(S.UL)+' V':'')+(P.C>0?' · U<sub>C</sub> = '+f4(S.UC)+' V':''));
+  PS('Comprovació de tensions','Les tensions estan desfasades: se sumen amb Pitàgores, no directament.','U = √(U<sub>R</sub>² + (U<sub>L</sub> − U<sub>C</sub>)²)','√('+f4(S.UR)+'² + ('+f4(S.UL)+' − '+f4(S.UC)+')²)',f4(Math.hypot(S.UR,S.UL-S.UC))+' V = U ✔');
+  PS('Factor de potència','','cos φ = R / Z','cos φ = '+nn(P.R)+' / '+f4(S.Z),'cos φ = '+f4(Math.cos(S.phi))+' · φ = '+f4(deg(S.phi))+'° ('+(Math.abs(S.phi)<1e-6?'resistiu':S.phi>0?'inductiu':'capacitiu')+')');
+  PS('Potències','La P la consumeix només la resistència; la Q, la bobina i el condensador (amb signes contraris).','P = R·I² ; Q = (X<sub>L</sub> − X<sub>C</sub>)·I² ; S = U·I','P = '+nn(P.R)+'·'+f4(S.I)+'² · Q = '+f4(S.X)+'·'+f4(S.I)+'² · S = '+nn(P.U)+'·'+f4(S.I),'P = '+f4(S.P)+' W · Q = '+f4(S.Q)+' var · S = '+f4(S.S)+' VA');
+  if(isFinite(S.f0))PS('Freqüència de ressonància','A f<sub>0</sub>, X<sub>L</sub> = X<sub>C</sub>, Z = R i la intensitat és màxima.','f<sub>0</sub> = 1 / (2·π·√(L·C))','f<sub>0</sub> = 1 / (2·π·√('+f4(L)+'·'+nn(P.C)+'·10⁻⁶))','f₀ = '+f4(S.f0)+' Hz · I<sub>màx</sub> = U/R = '+f4(P.U/P.R)+' A');
+ } else {
+  PS('Intensitat de cada branca','En paral·lel tots els elements tenen la tensió U. Ohm a cada branca.','I<sub>R</sub> = U/R'+(P.L>0?' ; I<sub>L</sub> = U/X<sub>L</sub>':'')+(P.C>0?' ; I<sub>C</sub> = U/X<sub>C</sub>':''),'I<sub>R</sub> = '+nn(P.U)+'/'+nn(P.R)+(P.L>0?' · I<sub>L</sub> = '+nn(P.U)+'/'+f4(S.XL):'')+(P.C>0?' · I<sub>C</sub> = '+nn(P.U)+'/'+f4(S.XC):''),'I<sub>R</sub> = '+f4(S.IR)+' A'+(P.L>0?' · I<sub>L</sub> = '+f4(S.IL)+' A':'')+(P.C>0?' · I<sub>C</sub> = '+f4(S.IC)+' A':''));
+  PS('Intensitat total','I<sub>R</sub> està en fase amb U; I<sub>L</sub> i I<sub>C</sub> estan a 90° i en sentits oposats. Se sumen amb Pitàgores.','I = √(I<sub>R</sub>² + (I<sub>L</sub> − I<sub>C</sub>)²)','I = √('+f4(S.IR)+'² + ('+f4(S.IL)+' − '+f4(S.IC)+')²)','I = '+f4(S.I)+' A');
+  PS('Factor de potència','','cos φ = I<sub>R</sub> / I','cos φ = '+f4(S.IR)+' / '+f4(S.I),'cos φ = '+f4(Math.cos(S.phi))+' ('+(Math.abs(S.Q)<1e-6?'resistiu':S.Q>0?'inductiu':'capacitiu')+')');
+  PS('Potències','','P = U·I<sub>R</sub> ; Q = U·(I<sub>L</sub> − I<sub>C</sub>) ; S = U·I','P = '+nn(P.U)+'·'+f4(S.IR)+' · Q = '+nn(P.U)+'·'+f4(S.IL-S.IC)+' · S = '+nn(P.U)+'·'+f4(S.I),'P = '+f4(S.P)+' W · Q = '+f4(S.Q)+' var · S = '+f4(S.S)+' VA');
+  PS('Impedància equivalent','','Z = U / I','Z = '+nn(P.U)+' / '+f4(S.I),'Z = '+f4(S.Z)+' Ω');
+  if(isFinite(S.f0))PS('Freqüència de ressonància','A f<sub>0</sub>, I<sub>L</sub> = I<sub>C</sub> i la intensitat total és mínima (= I<sub>R</sub>).','f<sub>0</sub> = 1 / (2·π·√(L·C))','f<sub>0</sub> = 1 / (2·π·√('+f4(L)+'·'+nn(P.C)+'·10⁻⁶))','f₀ = '+f4(S.f0)+' Hz');
+ }
+ if(S.Q>1e-6){const Cq=S.Q/(TAU*P.f*P.U*P.U);PS('Compensació a cos φ = 1','Per anul·lar la Q inductiva, es connecta un condensador en paral·lel amb la font que aporti Q<sub>C</sub> = Q.','C = Q / (2·π·f·U²)','C = '+f4(S.Q)+' / (2·π·'+nn(P.f)+'·'+nn(P.U)+'²)','C = '+f4(Cq*1e6)+' µF · nova I = P/U = '+f4(S.P/P.U)+' A')}
+ return h}
+function enun(S){const els=[];if(true)els.push('una resistència R = '+nn(P.R)+' Ω');if(P.L>0)els.push('una bobina L = '+nn(P.L)+' mH');if(P.C>0)els.push('un condensador C = '+nn(P.C)+' µF');
+ const list=els.length>1?els.slice(0,-1).join(', ')+' i '+els.at(-1):els[0];
+ let ap;
+ if(mode==='s')ap=[['Calculeu '+(P.L>0&&P.C>0?'les reactàncies':'la reactància')+' i la impedància del circuit.',0.5],['Calculeu la intensitat i la lectura del wattímetre.',0.5],['Calculeu el factor de potència i indiqueu si el circuit és inductiu o capacitiu.',0.5],['Calculeu les potències reactiva i aparent.',0.5],[isFinite(S.f0)?'Calculeu la freqüència de ressonància i la intensitat a aquesta freqüència.':(S.Q>0?'Calculeu el condensador que caldria connectar en paral·lel per tenir cos φ = 1.':'Calculeu la tensió en borns de cada element.'),0.5]];
+ else ap=[['Calculeu la intensitat de cada branca.',0.75],['Calculeu la intensitat total que dona la font (lectura de l\'amperímetre).',0.5],['Calculeu les potències activa, reactiva i aparent, i la lectura del wattímetre.',0.75],['Calculeu el factor de potència i indiqueu-ne el caràcter.',0.5]];
+ return '<p>Un circuit '+(mode==='s'?'sèrie':'paral·lel')+' format per '+list+' s\'alimenta amb una font de corrent altern de '+nn(P.U)+' V i '+nn(P.f)+' Hz. Un amperímetre i un wattímetre ideals mesuren la intensitat i la potència que dona la font.</p><ol class="ap" type="a">'+ap.map(a=>'<li>'+a[0]+' <span class="pts">['+nn(a[1])+' punts]</span></li>').join('')+'</ol>'}
+
+/* ---------- interfície ---------- */
+const ins={};
+DEF.forEach(d=>{const w=document.createElement('div');w.className='sl';w.innerHTML='<label for="r_'+d[0]+'">'+d[1]+'</label><input type="range" id="r_'+d[0]+'" min="'+d[3]+'" max="'+d[4]+'" step="'+d[5]+'"><input type="number" id="n_'+d[0]+'" min="'+d[3]+'" step="any" inputmode="decimal"><span>'+d[2]+'</span>';$('sl').appendChild(w);
+ const r=w.querySelector('input[type=range]'),nm=w.querySelector('input[type=number]');ins[d[0]]=[r,nm];
+ r.oninput=()=>{P[d[0]]=+r.value;nm.value=r.value;upd()};nm.onchange=()=>{const v=parseFloat(String(nm.value).replace(',','.'));if(isFinite(v)&&v>=d[3]){P[d[0]]=v;r.value=v;upd()}}});
+function sync(){DEF.forEach(d=>{ins[d[0]][0].value=P[d[0]];ins[d[0]][1].value=P[d[0]]})}
+function pres(){$('pre').innerHTML='';PRE[mode].forEach(p=>{const b=document.createElement('button');b.className='btn sec';b.textContent=p[0];b.onclick=()=>{Object.assign(P,p[1]);sync();upd()};$('pre').appendChild(b)})}
+function setMode(m){mode=m;$('mS').setAttribute('aria-pressed',m==='s');$('mP').setAttribute('aria-pressed',m==='p');Object.assign(P,PRE[m][0][1]);sync();pres();upd()}
+$('mS').onclick=()=>setMode('s');$('mP').onclick=()=>setMode('p');
+let lastKey='';
+function upd(){const S=solve();S0=S;const key=mode+P.L+'_'+P.C;if(key!==lastKey){build();lastKey=key}else{build()}
+ $('mV').textContent=f4(P.U)+' V';$('mA').textContent=f4(S.I)+' A';$('mW').textContent=f4(S.P)+' W';
+ const rows=[['X<sub>L</sub>',P.L>0?f4(S.XL)+' Ω':'—'],['X<sub>C</sub>',P.C>0?f4(S.XC)+' Ω':'—'],['Z',f4(S.Z)+' Ω'],['I',f4(S.I)+' A'],['cos φ',f4(Math.cos(S.phi))+(Math.abs(S.Q)<1e-6?'':S.Q>0?' ind.':' cap.')],['φ',f4(deg(S.phi))+'°'],['P',f4(S.P)+' W'],['Q',f4(S.Q)+' var'],['S',f4(S.S)+' VA'],['f₀',isFinite(S.f0)?f4(S.f0)+' Hz':'—']];
+ if(mode==='p')rows.splice(3,0,['I<sub>R</sub> · I<sub>L</sub> · I<sub>C</sub>',f4(S.IR)+' · '+f4(S.IL)+' · '+f4(S.IC)+' A']);
+ else rows.splice(4,0,['U<sub>R</sub> · U<sub>L</sub> · U<sub>C</sub>',f4(S.UR)+' · '+f4(S.UL)+' · '+f4(S.UC)+' V']);
+ $('tab').innerHTML='<table class="ftab">'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table>';
+ drawWave(S);drawFas(S);$('sol').innerHTML=steps(S);$('enun').innerHTML=enun(S)}
+$('bCopy').onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText($('enun').innerText).then(()=>$('msg').textContent='Enunciat copiat.')};
+$('bLink').onclick=()=>{const url=location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify({m:mode,p:P}));try{history.replaceState(null,'',url)}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>$('msg').textContent='Enllaç copiat. Qui l\'obri veurà aquest mateix exercici.',()=>$('msg').textContent=url);else $('msg').textContent=url};
+$('bPrint').onclick=()=>{$('solBox').open=true;window.print()};
+
+/* ---------- 3D ---------- */
+const V3={ready:false,on:false},CDN='https://cdn.jsdelivr.net/npm/three@0.128.0/';
+function load(src,ok,bad){const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)}
+function ensure(cb){const m=$('v3msg');if(window.THREE&&THREE.OrbitControls){cb();return}m.textContent='Carregant el motor 3D…';const bad=()=>{m.textContent='No s\'ha pogut carregar el motor 3D (cal connexió a internet).'};load(CDN+'build/three.min.js',()=>load(CDN+'examples/js/controls/OrbitControls.js',()=>{m.textContent='';cb()},bad),bad)}
+function init3d(){const T=THREE,host=$('v3c'),w=host.clientWidth||600,h=host.clientHeight||420;
+ const rd=new T.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.setSize(w,h);rd.shadowMap.enabled=true;host.appendChild(rd.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,w/h,.1,100);cam.position.set(0,7.4,8.4);const ctl=new T.OrbitControls(cam,rd.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.47;
+ sc.add(new T.AmbientLight(0xffffff,.7));const dl=new T.DirectionalLight(0xffffff,.75);dl.position.set(5,10,6);dl.castShadow=true;sc.add(dl);
+ const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o||{}));
+ const bd=new T.Mesh(new T.BoxGeometry(15,.4,6.6),M(0xb08a5a,{roughness:.85}));bd.position.y=-.2;bd.receiveShadow=true;sc.add(bd);
+ const mt=new T.Mesh(new T.BoxGeometry(14.2,.04,5.8),M(0x2f6b4f,{roughness:.9}));mt.position.y=.02;sc.add(mt);
+ const YW=.26,wm=M(0xcfd5dc,{metalness:.6,roughness:.35}),W3=(x,y)=>new T.Vector3((x-380)/50,YW,(y-150)/50);
+ let grp=new T.Group(),d3=[];sc.add(grp);const dm=new T.MeshBasicMaterial({color:0xf5a524});
+ function cyl(a,b,r,m){const d=new T.Vector3().subVectors(b,a),L=d.length(),c=new T.Mesh(new T.CylinderGeometry(r,r,L,14),m);c.position.copy(a).add(b).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());c.castShadow=true;grp.add(c)}
+ function comp(type,x,y,horiz){const g=new T.Group();
+  if(type==='R'){const b=new T.Mesh(new T.CylinderGeometry(.24,.24,1.4,20),M(0xdcc9a0));g.add(b);[0x7a3e12,0x111111,0xd23b2b,0xd4af37].forEach((c,k)=>{const bb=new T.Mesh(new T.CylinderGeometry(.252,.252,.08,20),M(c));bb.position.y=-.45+k*.22;g.add(bb)})}
+  if(type==='L'){const pts=[];for(let i=0;i<=200;i++){const t=i/200;pts.push(new T.Vector3(.3*Math.cos(t*TAU*7),-.7+1.4*t,.3*Math.sin(t*TAU*7)))}g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),300,.05,8),M(0xb87333,{metalness:.7,roughness:.3})));
+   g.add(new T.Mesh(new T.CylinderGeometry(.2,.2,1.5,16),M(0x555b66)))}
+  if(type==='C'){const b=new T.Mesh(new T.CylinderGeometry(.32,.32,.9,24),M(0x1f4fa0));g.add(b);const tp=new T.Mesh(new T.CylinderGeometry(.33,.33,.05,24),M(0xcfd5dc,{metalness:.6}));tp.position.y=.46;g.add(tp)}
+  if(type==='S'){const b=new T.Mesh(new T.BoxGeometry(1.1,.6,1.1),M(0x2b3440));g.add(b);const cv=document.createElement('canvas');cv.width=128;cv.height=128;const c=cv.getContext('2d');c.fillStyle='#2b3440';c.fillRect(0,0,128,128);c.strokeStyle='#7CFFB2';c.lineWidth=8;c.beginPath();for(let i=0;i<=40;i++){const x=14+i*2.5,y=64-26*Math.sin(i/40*TAU);i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+   const top=new T.Mesh(new T.PlaneGeometry(.9,.9),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv)}));top.rotation.x=-Math.PI/2;top.position.y=.31;g.add(top);g.position.copy(W3(x,y));g.position.y=.3;grp.add(g);return}
+  if(horiz)g.rotation.z=Math.PI/2;else g.rotation.x=Math.PI/2;g.position.copy(W3(x,y));grp.add(g)}
+ V3.rebuild=()=>{sc.remove(grp);grp=new T.Group();sc.add(grp);d3=[];
+  SEGS.forEach(s=>cyl(W3(...s.a),W3(...s.b),.06,wm));comp('S',XS,YM);
+  if(mode==='s'){comp('R',350,YT,1);if(P.L>0)comp('L',480,YT,1);if(P.C>0)comp('C',690,YM,0)}else{comp('R',300,YM,0);if(P.L>0)comp('L',470,YM,0);if(P.C>0)comp('C',640,YM,0)}
+  SEGS.forEach((s,i)=>{const L=Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1]),n=Math.max(2,Math.round(L/30));for(let j=0;j<n;j++){const m=new T.Mesh(new T.SphereGeometry(.085,10,8),dm);grp.add(m);d3.push({i,o:j/n,L,m})}})};
+ V3.render=ts=>{const S=S0,Om=TAU*0.5,maxI=Math.max(1e-9,S.I,...Object.values(S.br).map(b=>b[0]));
+  d3.forEach(d=>{const s=SEGS[d.i];if(!s)return;const b=S.br[s.k]||[0,0],off=28*b[0]/maxI*Math.sin(Om*ts+b[1]),u=((d.o+off/d.L)%1+1)%1;d.m.position.copy(W3(s.a[0]+(s.b[0]-s.a[0])*u,s.a[1]+(s.b[1]-s.a[1])*u))});ctl.update();rd.render(sc,cam)};
+ V3.resize=()=>{const a=host.clientWidth,b=host.clientHeight;if(!a||!b)return;rd.setSize(a,b);cam.aspect=a/b;cam.updateProjectionMatrix();const k=Math.max(1,1.8/cam.aspect);if(!V3.moved)cam.position.set(0,7.4*k,8.4*k)};
+ rd.domElement.addEventListener('pointerdown',()=>{V3.moved=true});addEventListener('resize',V3.resize);V3.ready=true;V3.rebuild()}
+function view(v){const is3=v==='3d';$('vEsq').setAttribute('aria-pressed',!is3);$('v3d').setAttribute('aria-pressed',is3);sch.style.display=is3?'none':'block';$('v3w').hidden=!is3;
+ if(!is3){V3.on=false;return}ensure(()=>{if(!V3.ready)init3d();V3.on=true;V3.resize()})}
+$('vEsq').onclick=()=>view('esq');$('v3d').onclick=()=>view('3d');
+
+let startMode='s';try{if(location.hash.length>1){const d=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(d.m==='s'||d.m==='p'){startMode=d.m;mode=d.m;Object.assign(P,d.p);sync();pres();upd()}}}catch(e){}
+if(!S0)setMode(startMode);
+}
+</script>
+</body>
+</html>
