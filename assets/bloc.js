@@ -34,10 +34,13 @@ document.addEventListener('DOMContentLoaded',function(){
  function newTest(){var qs=shuffle(B.test.slice()).slice(0,8).map(function(q){return {q:q[0],o:shuffle(q[1].map(function(t,i){return {t:t,c:i===q[2]}}))}});cur=qs;
   var h='';qs.forEach(function(q,i){h+='<div class="q"><b>'+(i+1)+'.</b> '+q.q;q.o.forEach(function(o,j){h+='<label><input type="radio" name="tq'+i+'" value="'+j+'"> '+String.fromCharCode(97+j)+') '+o.t+'</label>'});h+='<div id="tf'+i+'"></div></div>'});
   h+='<button class="btn" id="btnCorr">Corregeix</button><div id="tRes" class="card" hidden></div>';$('testOut').innerHTML=h;$('btnCorr').onclick=corr}
- function corr(){var count=0,c=0,w=0;cur.forEach(function(q,i){var s=document.querySelector('input[name=tq'+i+']:checked'),fb=$('tf'+i),right=q.o.findIndex(function(o){return o.c});
-   var txt='Correcta: '+String.fromCharCode(97+right)+') '+q.o[right].t;if(!s){fb.innerHTML='<small style="color:var(--mute)">En blanc · '+txt+'</small>';return}
+function markQ(i,q,s){document.querySelectorAll('input[name=tq'+i+']').forEach(function(inp,j){var l=inp.parentNode,old=l.querySelector('.mk');if(old)old.remove();l.classList.remove('opt-ok','opt-bad');
+ var t=null;if(q.o[j].c){l.classList.add('opt-ok');t=(s&&+s.value===j)?'✔':''}else if(s&&+s.value===j){l.classList.add('opt-bad');t='✘'}
+ if(t){var m=document.createElement('span');m.className='mk';m.textContent=' '+t;l.appendChild(m)}})}
+ function corr(){var count=0,c=0,w=0;cur.forEach(function(q,i){var s=document.querySelector('input[name=tq'+i+']:checked'),fb=$('tf'+i),right=q.o.findIndex(function(o){return o.c});markQ(i,q,s);
+   var txt='Correcta: '+String.fromCharCode(97+right)+') '+q.o[right].t;if(!s){fb.innerHTML='<small style="color:var(--mute)">En blanc · la correcta és la marcada en verd</small>';return}
    count++;var counted=count<=5,good=q.o[+s.value].c;if(counted){if(good)c++;else w++}
-   fb.innerHTML=(good?'<span class="ok">✔ Correcta</span>':'<span class="bad">✘ '+txt+'</span>')+(counted?'':' <small>(no compta: ja n\'havies contestat 5)</small>')});
+   fb.innerHTML=(good?'<span class="ok">✔ Correcta</span>':'<span class="bad">✘ Incorrecta</span> · <small>la correcta és la marcada en verd</small>')+(counted?'':' <small>(no compta: ja n\'havies contestat 5)</small>')});
   var nota=Math.max(0,c*0.5-w*0.16),r=$('tRes');r.hidden=false;
   r.innerHTML='<b>Puntuació: '+U.f4(nota)+' / 2,5 punts</b> · encerts comptats: '+c+' · errors comptats: '+w+(count>5?'<br><small>Has contestat '+count+' preguntes: a la PAU només es corregeixen les 5 primeres.</small>':'')+(count<5?'<br><small>Només has contestat '+count+' de les 5 que pots contestar.</small>':'')}
  if($('btnTest')){$('btnTest').onclick=newTest;newTest()}
