@@ -298,7 +298,7 @@ function build(o){
    PS('Aïllem I₃ de l\'equació del nus','Així el sistema passa a tenir només dues incògnites (I₁ i I₂).','','I₃ = '+exI3,'');
    const sub=(row,name)=>{const a=row[0],b=row[1],c=row[2],A=a+c*p,B=b+c*q;
     const orig=fmtEq(row).replace(/(.*) = (.*)/,'$2 = $1');
-    const withS=f4(row[3])+' = '+(a?f4(a)+'·I₁ ':'')+(b?(b<0?'− ':(a?'+ ':''))+f4(Math.abs(b))+'·I₂ ':'')+(c<0?'− ':'+ ')+f4(Math.abs(c))+'·('+exI3+')';
+    const withS=f4(row[3])+' = '+(a?(a<0?'−':'')+f4(Math.abs(a))+'·I₁ ':'')+(b?(b<0?(a?'− ':'−'):(a?'+ ':''))+f4(Math.abs(b))+'·I₂ ':'')+(c<0?'− ':'+ ')+f4(Math.abs(c))+'·('+exI3+')';
     const exp=f4(row[3])+' = '+[[a,'I₁'],[b,'I₂'],[c*p,'I₁'],[c*q,'I₂']].filter(t=>Math.abs(t[0])>1e-12).map((t,i)=>(t[0]<0?(i?' − ':'−'):(i?' + ':''))+f4(Math.abs(t[0]))+'·'+t[1]).join('');
     const fin=f4(row[3])+' = '+(A<0?'−':'')+f4(Math.abs(A))+'·I₁'+(B<0?' − ':' + ')+f4(Math.abs(B))+'·I₂';
     PS('Substituïm I₃ a la '+name,'Posem l\'expressió de I₃ entre parèntesis, multipliquem i agrupem els termes de I₁ i de I₂.',orig,withS+'<br>'+exp,fin);return [A,B,row[3]]};
@@ -307,7 +307,7 @@ function build(o){
    const kI=e1[2]/e1[0],kc=e1[1]/e1[0];
    PS('Aïllem I₁ de la primera equació','Passem el terme de I₂ a l\'altre costat i dividim pel coeficient de I₁.',f4(e1[2])+' = '+f4(e1[0])+'·I₁ '+(e1[1]<0?'− ':'+ ')+f4(Math.abs(e1[1]))+'·I₂','I₁ = ('+f4(e1[2])+' '+(e1[1]<0?'+ ':'− ')+f4(Math.abs(e1[1]))+'·I₂) / '+f4(e1[0]),'I₁ = '+f4(kI)+(kc<0?' + ':' − ')+f4(Math.abs(kc))+'·I₂');
    const A2=e2[1]-e2[0]*kc,B2=e2[2]-e2[0]*kI,y=B2/A2,x=kI-kc*y;
-   PS('Substituïm I₁ a la segona equació','Ara només queda I₂.',f4(e2[2])+' = '+f4(e2[0])+'·I₁ '+(e2[1]<0?'− ':'+ ')+f4(Math.abs(e2[1]))+'·I₂',f4(e2[2])+' = '+f4(e2[0])+'·('+f4(kI)+(kc<0?' + ':' − ')+f4(Math.abs(kc))+'·I₂) '+(e2[1]<0?'− ':'+ ')+f4(Math.abs(e2[1]))+'·I₂<br>'+f4(e2[2])+' = '+f4(e2[0]*kI)+(-e2[0]*kc<0?' − ':' + ')+f4(Math.abs(e2[0]*kc))+'·I₂ '+(e2[1]<0?'− ':'+ ')+f4(Math.abs(e2[1]))+'·I₂<br>'+f4(e2[2])+' − ('+f4(e2[0]*kI)+') = '+f4(A2)+'·I₂ → I₂ = '+f4(B2)+' / '+f4(A2),'I₂ = '+f4(y)+' A');
+   PS('Substituïm I₁ a la segona equació','Ara només queda I₂.',f4(e2[2])+' = '+f4(e2[0])+'·I₁ '+(e2[1]<0?'− ':'+ ')+f4(Math.abs(e2[1]))+'·I₂',f4(e2[2])+' = '+f4(e2[0])+'·('+f4(kI)+(kc<0?' + ':' − ')+f4(Math.abs(kc))+'·I₂) '+(e2[1]<0?'− ':'+ ')+f4(Math.abs(e2[1]))+'·I₂<br>'+f4(e2[2])+' = '+f4(e2[0]*kI)+(-e2[0]*kc<0?' − ':' + ')+f4(Math.abs(e2[0]*kc))+'·I₂ '+(e2[1]<0?'− ':'+ ')+f4(Math.abs(e2[1]))+'·I₂<br>'+f4(e2[2])+' − ('+f4(e2[0]*kI)+') = '+f4(A2)+'·I₂ → '+f4(B2)+' = '+f4(A2)+'·I₂ → I₂ = '+f4(B2)+' / '+f4(A2),'I₂ = '+f4(y)+' A');
    PS('Calculem I₁','Substituïm I₂ a l\'expressió de I₁.','I₁ = '+f4(kI)+(kc<0?' + ':' − ')+f4(Math.abs(kc))+'·I₂','I₁ = '+f4(kI)+(kc<0?' + ':' − ')+f4(Math.abs(kc))+'·('+f4(y)+')','I₁ = '+f4(x)+' A');
    PS('Calculem I₃','Fem servir l\'equació del nus.','I₃ = '+exI3,'I₃ = '+(p>0?'':'−')+'('+f4(x)+')'+(q>0?' + ':' − ')+'('+f4(y)+')','I₃ = '+f4(p*x+q*y)+' A');
   }
