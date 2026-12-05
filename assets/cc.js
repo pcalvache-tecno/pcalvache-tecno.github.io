@@ -1,0 +1,126 @@
+/* Corrent continu: generador d'exercicis i test tipus PAU */
+(function(){
+'use strict';
+function $(id){return document.getElementById(id)}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+// format: 4 xifres significatives, coma decimal
+function f4(x){if(!isFinite(x))return '—';if(x===0)return '0';var d=Math.max(0,3-Math.floor(Math.log10(Math.abs(x))));d=Math.min(d,6);var s=x.toFixed(d);if(s.indexOf('.')>=0)s=s.replace(/0+$/,'').replace(/\.$/,'');return s.replace('.',',')}
+function n(x){return String(x).replace('.',',')}
+var uid=0;
+
+/* ---------- tipus d'exercici ---------- */
+var TYPES={
+ mixt:{nom:'Circuit mixt',nivell:'p',gen:function(){
+   var R1=rnd([2,3,4,5,6,8,10,12,15]),R2=rnd([6,8,10,12,15,20,30]),R3=rnd([3,4,5,6,10,12,15,20]);
+   var U=rnd([12,24,30,36,42,48,60]);
+   var Rp=1/(1/R2+1/R3),Req=R1+Rp,I=U/Req,Up=Rp*I,I2=Up/R2,I3=Up/R3,P=U*I;
+   return {tit:'Circuit mixt',
+    enun:'Una font de <b>'+U+' V</b> alimenta una resistència R<sub>1</sub> = '+R1+' Ω en sèrie amb un paral·lel format per R<sub>2</sub> = '+R2+' Ω i R<sub>3</sub> = '+R3+' Ω.',
+    ans:[['R<sub>eq</sub>','Ω',Req],['I total','A',I],['U del paral·lel','V',Up],['I<sub>2</sub>','A',I2],['I<sub>3</sub>','A',I3],['P de la font','W',P]],
+    sol:['1/R<sub>p</sub> = 1/'+R2+' + 1/'+R3+' = '+f4(1/R2+1/R3)+' Ω⁻¹ → R<sub>p</sub> = '+f4(Rp)+' Ω',
+     'R<sub>eq</sub> = '+R1+' + '+f4(Rp)+' = <span class="res">'+f4(Req)+' Ω</span>',
+     'I = U/R<sub>eq</sub> = '+U+' / '+f4(Req)+' = <span class="res">'+f4(I)+' A</span>',
+     'U<sub>p</sub> = R<sub>p</sub>·I = '+f4(Rp)+' · '+f4(I)+' = <span class="res">'+f4(Up)+' V</span>',
+     'I<sub>2</sub> = '+f4(Up)+' / '+R2+' = <span class="res">'+f4(I2)+' A</span> · I<sub>3</sub> = '+f4(Up)+' / '+R3+' = <span class="res">'+f4(I3)+' A</span>',
+     'P = U·I = '+U+' · '+f4(I)+' = <span class="res">'+f4(P)+' W</span>']};
+ }},
+ cable:{nom:'Línia i resistivitat',nivell:'p',gen:function(){
+   var m=rnd([['coure',0.0171],['alumini',0.0282]]),d=rnd([15,20,25,30,40,50,60]),S=rnd([1.5,2.5,4,6]),R=rnd([10,15,20,25,30,40]),U=230;
+   var L=2*d,RL=m[1]*L/S,I=U/(R+RL),Ur=R*I,dU=RL*I,Pr=R*I*I,PL=RL*I*I,eta=Pr/(Pr+PL)*100;
+   return {tit:'Línia d\'alimentació',
+    enun:'Un receptor resistiu de <b>'+R+' Ω</b> està a <b>'+d+' m</b> d\'un quadre de 230 V. S\'alimenta amb una mànega de dos conductors de '+m[0]+' (ρ = '+n(m[1])+' Ω·mm²/m) de <b>'+n(S)+' mm²</b>.',
+    ans:[['R de la línia','Ω',RL],['I','A',I],['U al receptor','V',Ur],['Pèrdues a la línia','W',PL],['Rendiment','%',eta]],
+    sol:['L = 2 · '+d+' = '+L+' m (anada i tornada)',
+     'R<sub>L</sub> = ρ·L/S = '+n(m[1])+' · '+L+' / '+n(S)+' = <span class="res">'+f4(RL)+' Ω</span>',
+     'I = U/(R + R<sub>L</sub>) = 230 / '+f4(R+RL)+' = <span class="res">'+f4(I)+' A</span>',
+     'U<sub>receptor</sub> = R·I = '+R+' · '+f4(I)+' = <span class="res">'+f4(Ur)+' V</span> (caiguda a la línia: '+f4(dU)+' V)',
+     'P<sub>L</sub> = R<sub>L</sub>·I² = '+f4(RL)+' · '+f4(I)+'² = <span class="res">'+f4(PL)+' W</span>',
+     'η = P<sub>receptor</sub> / P<sub>total</sub> = '+f4(Pr)+' / '+f4(Pr+PL)+' = <span class="res">'+f4(eta)+' %</span>']};
+ }},
+ energia:{nom:'Potència, energia i cost',nivell:'b',gen:function(){
+   var ap=rnd([['Una estufa',2000],['Un forn',2500],['Un assecador de cabells',1800],['Una planxa',2200],['Un escalfador',1500]]);
+   var h=rnd([0.5,1,1.5,2,3]),dies=rnd([20,30,60,90]),preu=rnd([0.14,0.16,0.18,0.20,0.22]),U=230;
+   var P=ap[1],I=P/U,R=U*U/P,E=P/1000*h*dies,EJ=E*3.6e6,cost=E*preu;
+   return {tit:'Potència, energia i cost',
+    enun:ap[0]+' de <b>'+P+' W</b> es connecta a 230 V i funciona <b>'+n(h)+' h al dia</b> durant <b>'+dies+' dies</b>. El preu de l\'energia és '+n(preu)+' €/kWh.',
+    ans:[['I','A',I],['R','Ω',R],['Energia','kWh',E],['Energia','MJ',EJ/1e6],['Cost','€',cost]],
+    sol:['I = P/U = '+P+' / 230 = <span class="res">'+f4(I)+' A</span>',
+     'R = U²/P = 230² / '+P+' = <span class="res">'+f4(R)+' Ω</span>',
+     'E = P·t = '+n(P/1000)+' kW · ('+n(h)+' · '+dies+') h = <span class="res">'+f4(E)+' kWh</span>',
+     'E = '+f4(E)+' · 3,6 MJ = <span class="res">'+f4(EJ/1e6)+' MJ</span>',
+     'cost = '+f4(E)+' · '+n(preu)+' = <span class="res">'+f4(cost)+' €</span>']};
+ }},
+ generador:{nom:'Generador real',nivell:'b',gen:function(){
+   var e=rnd([4.5,6,9,12,24]),r=rnd([0.2,0.4,0.5,1,1.5]),R=rnd([2,3,4.5,5,8,10]);
+   var I=e/(R+r),U=e-r*I,eta=U/e*100,Pr=r*I*I;
+   return {tit:'Generador real',
+    enun:'Un generador de fem <b>ε = '+n(e)+' V</b> i resistència interna <b>r = '+n(r)+' Ω</b> alimenta una resistència <b>R = '+n(R)+' Ω</b>.',
+    ans:[['I','A',I],['U als borns','V',U],['Rendiment','%',eta],['P perduda a r','W',Pr]],
+    sol:['I = ε/(R + r) = '+n(e)+' / '+f4(R+r)+' = <span class="res">'+f4(I)+' A</span>',
+     'U = ε − r·I = '+n(e)+' − '+n(r)+' · '+f4(I)+' = <span class="res">'+f4(U)+' V</span>',
+     'η = U/ε = '+f4(U)+' / '+n(e)+' = <span class="res">'+f4(eta)+' %</span>',
+     'P<sub>r</sub> = r·I² = '+n(r)+' · '+f4(I)+'² = <span class="res">'+f4(Pr)+' W</span>']};
+ }}
+};
+var LV={b:['b','bàsic'],p:['p','nivell PAU'],s:['s','per sobre de PAU']};
+
+function card(t,ex,interactive){var id='g'+(++uid),lv=LV[t.nivell];
+ var h='<div class="card"><h3 style="margin-top:0">'+ex.tit+' <span class="lvl '+lv[0]+'">'+lv[1]+'</span></h3><p>'+ex.enun+'</p><p style="margin:0 0 6px">Calcula:</p>';
+ if(interactive){h+='<div class="tablewrap"><table class="ftab">';
+  ex.ans.forEach(function(a,i){h+='<tr><td>'+a[0]+'</td><td><input class="inp" inputmode="decimal" id="'+id+'_'+i+'" autocomplete="off"> '+a[1]+'</td><td id="'+id+'_m'+i+'"></td></tr>'});
+  h+='</table></div><button class="btn" data-chk="'+id+'">Comprova</button>';
+ } else {h+='<ol class="ap" type="a">';ex.ans.forEach(function(a){h+='<li>'+a[0]+' ('+a[1]+')</li>'});h+='</ol>'}
+ h+='<details class="sol"><summary>Solució pas a pas</summary><div>'+ex.sol.map(function(s){return '<div class="step">'+s+'</div>'}).join('')+'</div></details></div>';
+ return {html:h,id:id};
+}
+function check(id,ex){var ok=0;ex.ans.forEach(function(a,i){var v=$(id+'_'+i).value.replace(',','.').replace('−','-').trim(),m=$(id+'_m'+i);
+  if(v===''){m.innerHTML='';return}var x=parseFloat(v);
+  if(!isNaN(x)&&Math.abs(x-a[2])<=Math.max(Math.abs(a[2])*0.01,0.005)){ok++;m.innerHTML='<span class="ok">✔</span>'}else m.innerHTML='<span class="bad">✘</span>'});
+ return ok}
+
+var gb=$('genBtns'),go=$('genOut');
+if(gb){Object.keys(TYPES).forEach(function(k){var b=document.createElement('button');b.className='btn';b.textContent=TYPES[k].nom;
+  b.onclick=function(){var t=TYPES[k],ex=t.gen(),c=card(t,ex,true);go.innerHTML=c.html;
+   go.querySelector('[data-chk]').onclick=function(){check(c.id,ex)};go.scrollIntoView({behavior:'smooth',block:'start'})};gb.appendChild(b)});
+ $('btnFitxa').onclick=function(){var h='<div class="card"><h3 style="margin-top:0">Fitxa d\'exercicis · Corrent continu</h3><p style="margin:0">Tecnologia i Enginyeria II · 2n BAT · INS Montserrat Roig</p></div>';
+  Object.keys(TYPES).forEach(function(k){h+=card(TYPES[k],TYPES[k].gen(),false).html});$('fitxaOut').innerHTML=h};
+ $('btnPrint').onclick=function(){$('fitxaOut').querySelectorAll('details').forEach(function(d){d.open=true});window.print()};
+}
+
+/* ---------- test ---------- */
+var BANK=[
+ ['Dues resistències iguals de valor R connectades en paral·lel equivalen a:',['R/2','2R','R','R²'],0],
+ ['Si dupliquem la longitud d\'un fil i també en dupliquem la secció, la resistència:',['Es manté igual','Es duplica','Es redueix a la meitat','Es multiplica per 4'],0],
+ ['Un amperímetre ideal es connecta:',['En sèrie i té resistència nul·la','En paral·lel i té resistència nul·la','En sèrie i té resistència infinita','En paral·lel i té resistència infinita'],0],
+ ['Un voltímetre ideal es connecta:',['En paral·lel i té resistència infinita','En sèrie i té resistència infinita','En paral·lel i té resistència nul·la','En sèrie i té resistència nul·la'],0],
+ ['1 kWh equival a:',['3,6 MJ','3,6 kJ','1000 J','36 MJ'],0],
+ ['Una làmpada de 60 W a 230 V es connecta a 115 V. Suposant R constant, la potència que consumeix és:',['15 W','30 W','60 W','120 W'],0],
+ ['En un circuit sèrie de resistències diferents, la que dissipa més potència és:',['La de més resistència','La de menys resistència','Totes dissipen el mateix','La primera que troba el corrent'],0],
+ ['En un circuit de resistències diferents en paral·lel, la que dissipa més potència és:',['La de menys resistència','La de més resistència','Totes dissipen el mateix','Depèn de l\'ordre'],0],
+ ['La unitat de la resistivitat en el SI és:',['Ω·m','Ω/m','Ω·m²','Ω'],0],
+ ['Si tripliquem la tensió aplicada a una resistència, la potència que dissipa:',['Es multiplica per 9','Es multiplica per 3','Es manté','Es divideix per 3'],0],
+ ['La resistència equivalent de 6 Ω i 3 Ω en paral·lel és:',['2 Ω','9 Ω','4,5 Ω','18 Ω'],0],
+ ['Un fil de coure (ρ = 0,0171 Ω·mm²/m) de 100 m i 1 mm² té una resistència de:',['1,71 Ω','0,171 Ω','17,1 Ω','0,0171 Ω'],0],
+ ['Un aparell de 2 kW que funciona 30 min consumeix:',['1 kWh','60 kWh','2 kWh','0,5 kWh'],0],
+ ['Si la intensitat que passa per una resistència es duplica, la calor per efecte Joule en el mateix temps:',['Es multiplica per 4','Es duplica','Es manté','Es redueix a la meitat'],0],
+ ['Si a un circuit hi afegim una resistència en paral·lel, la resistència equivalent:',['Disminueix','Augmenta','No canvia','Es duplica'],0],
+ ['Per una resistència de 47 Ω amb una tensió de 9,4 V hi passa una intensitat de:',['0,2 A','5 A','441,8 A','2 A'],0],
+ ['Dues resistències de 10 Ω i 40 Ω en sèrie connectades a 100 V. La tensió de la de 40 Ω és:',['80 V','20 V','50 V','100 V'],0],
+ ['Un generador real (ε = 12 V, r = 1 Ω) en circuit obert té als borns una tensió de:',['12 V','11 V','0 V','13 V'],0]
+];
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var cur=null;
+function newTest(){var qs=shuffle(BANK.slice()).slice(0,8).map(function(q){var o=q[1].map(function(t,i){return {t:t,c:i===q[2]}});return {q:q[0],o:shuffle(o)}});cur=qs;
+ var h='';qs.forEach(function(q,i){h+='<div class="q"><b>'+(i+1)+'.</b> '+q.q;q.o.forEach(function(o,j){h+='<label><input type="radio" name="tq'+i+'" value="'+j+'"> '+String.fromCharCode(97+j)+') '+o.t+'</label>'});h+='<div id="tf'+i+'"></div></div>'});
+ h+='<button class="btn" id="btnCorr">Corregeix</button><div id="tRes" class="card" hidden></div>';$('testOut').innerHTML=h;$('btnCorr').onclick=corr}
+function corr(){var count=0,c=0,w=0;cur.forEach(function(q,i){var s=document.querySelector('input[name=tq'+i+']:checked'),fb=$('tf'+i),right=q.o.findIndex(function(o){return o.c});
+  var txt='Correcta: '+String.fromCharCode(97+right)+') '+q.o[right].t;
+  if(!s){fb.innerHTML='<small style="color:var(--mute)">En blanc · '+txt+'</small>';return}
+  count++;var counted=count<=5,good=q.o[+s.value].c;
+  if(counted){if(good)c++;else w++}
+  fb.innerHTML=(good?'<span class="ok">✔ Correcta</span>':'<span class="bad">✘ '+txt+'</span>')+(counted?'':' <small>(no compta: ja n\'havies contestat 5)</small>')});
+ var nota=Math.max(0,c*0.5-w*0.16),r=$('tRes');r.hidden=false;
+ r.innerHTML='<b>Puntuació: '+f4(nota)+' / 2,5 punts</b> · encerts comptats: '+c+' · errors comptats: '+w+(count>5?'<br><small>Has contestat '+count+' preguntes: a la PAU només es corregeixen les 5 primeres.</small>':'')+(count<5?'<br><small>Només has contestat '+count+' de les 5 que pots contestar.</small>':'')}
+if($('btnTest')){$('btnTest').onclick=newTest;newTest()}
+})();

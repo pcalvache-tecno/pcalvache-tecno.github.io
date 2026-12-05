@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de les lleis de Kirchhoff</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#5d6877;--line:#d9dee6;--acc:#215f89;--wire:#37414f;--gen:#1a8a4a;--rec:#c2410c;--ok:#1a8a4a;--bad:#c62828;--dot:#f5a524;--soft:#eef3fb}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e8ecf1;--mute:#98a3b3;--line:#2c3542;--acc:#6fb3e0;--wire:#b9c3d1;--gen:#4cc88a;--rec:#ff9a62;--ok:#4cc88a;--bad:#ff7b72;--dot:#ffc24d;--soft:#202938}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bar{background:#215f89;color:#fff}
+.bar div{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.bar a{color:#fff;text-decoration:none;font-size:.95rem}.bar a:first-child{font-weight:700;margin-right:auto}.bar a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="bar"><div><a href="../index.html">Tecnologia i Enginyeria II · 2n BAT</a><a href="../index.html">Inici</a><a href="../cc.html">Corrent continu</a><a href="../simuladors.html">Simuladors</a><a href="../pau.html">PAU</a></div></div>
+<style>
+header{padding:20px 20px 8px;max-width:1100px;margin:0 auto}
+header h1{margin:0;font-size:1.5rem}
+header p{margin:4px 0 0;color:var(--mute);font-size:.95rem}
+.tabs{display:flex;gap:8px;max-width:1100px;margin:10px auto 0;padding:0 20px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:1100px;margin:12px auto 40px;padding:0 20px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h2{margin:0 0 8px;font-size:1.05rem}
+svg#c{width:100%;height:auto;display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.row2{grid-template-columns:1fr}}
+</style>
+<header>
+  <h1>Simulador de les lleis de Kirchhoff</h1>
+  <p>Circuit de dues malles i dues fonts. Canvia els valors i observa com canvien les intensitats, les equacions i les potències. 2n BAT · Tecnologia i Enginyeria II · INS Montserrat Roig</p>
+  <p style="margin-top:6px;font-size:.88rem">Nivell: per sobre de PAU (Kirchhoff no ha sortit a la PAU real).</p>
+</header>
+<div class="tabs">
+  <button class="tab" id="tExplora" aria-pressed="true">Explora</button>
+  <button class="tab" id="tRepte" aria-pressed="false">Repte: calcula-ho tu</button>
+</div>
+<main>
+  <section class="card">
+    <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap"><button class="tab" id="vEsq" aria-pressed="true">Esquema</button><button class="tab" id="v3d" aria-pressed="false">Vista 3D</button></div>
+    <svg id="c" viewBox="0 40 760 345" role="img" aria-label="Circuit amb dues fonts i tres resistències"></svg>
+    <div id="v3w" hidden><div id="v3c" style="height:440px;border-radius:10px;overflow:hidden;background:var(--soft);touch-action:none"></div><p id="v3msg" style="margin:6px 0 0;color:var(--bad);font-size:.9rem"></p>
+    <p style="margin:6px 0 0;color:var(--mute);font-size:.88rem">Arrossega per girar la taula, roda o pessiga per apropar-te. Les fletxes blaves són els sentits que triem; les esferes grogues, el corrent real (si va al revés, la intensitat és negativa). Resistències amb les seves bandes de color, piles amb el pol + en vermell.</p></div>
+    <p id="legend2d" style="margin:6px 0 0;color:var(--mute);font-size:.88rem">Fletxes discontínues: sentits que triem (I₁ i I₂ pugen per les fonts, I₃ baixa per R₃). Punts grocs: sentit real del corrent; com més ràpids, més intensitat. Si una intensitat surt negativa, el sentit real és el contrari del dibuixat.</p>
+  </section>
+  <div class="row2">
+    <section class="card" id="ctrl">
+      <h2 id="ctrlT">Valors del circuit</h2>
+      <div id="sliders"></div>
+      <div id="presets" style="margin-top:8px"></div>
+    </section>
+    <section class="card" id="resCard">
+      <h2>Intensitats</h2>
+      <div id="res"></div>
+      <div id="chal" hidden></div>
+    </section>
+  </div>
+  <section class="card" id="eqCard">
+    <h2>Lleis de Kirchhoff amb els teus valors</h2>
+    <div id="eq"></div>
+  </section>
+  <section class="card" id="pwCard">
+    <h2>Potències i balanç</h2>
+    <div id="pw"></div>
+    <p style="margin:8px 0 0;color:var(--mute);font-size:.9rem">La potència d'una font és ε · I, amb la intensitat de <i>la seva</i> branca. R₃ és una branca diferent: el seu consum (R₃·I₃²) no entra a les fonts, entra al balanç total.</p>
+  </section>
+</main>
+<style>
+.sl{display:grid;grid-template-columns:62px 1fr 74px;align-items:center;gap:10px;margin:6px 0}
+.sl label{font-weight:600}
+.sl input[type=range]{width:100%;accent-color:var(--acc)}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:6px 10px;border-radius:8px;font:inherit;font-size:.9rem;cursor:pointer;margin:2px 4px 2px 0}
+.btn:hover{border-color:var(--acc)}
+table{border-collapse:collapse;width:100%}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--mute);font-size:.85rem}
+.eqrow{padding:8px 0;border-bottom:1px solid var(--line)}
+.eqrow:last-child{border:none}
+.eqn{font-weight:600}
+.sub{color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.gen{color:var(--gen);font-weight:600}.rec{color:var(--rec);font-weight:600}
+.inp{display:grid;grid-template-columns:40px 1fr 90px;gap:8px;align-items:center;margin:6px 0}
+.inp input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+</style>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+var P={e1:14,e2:4,r1:4,r2:2,r3:6};
+var DEF=[
+ {k:'e1',l:'ε₁',u:'V',min:0,max:24,step:1},
+ {k:'e2',l:'ε₂',u:'V',min:0,max:24,step:1},
+ {k:'r1',l:'R₁',u:'Ω',min:1,max:20,step:1},
+ {k:'r2',l:'R₂',u:'Ω',min:1,max:20,step:1},
+ {k:'r3',l:'R₃',u:'Ω',min:1,max:20,step:1}];
+var PRE=[
+ ['Exercici 4 de la web (14 V, 4 V)',[14,4,4,2,6]],
+ ['Dues fonts iguals',[12,12,3,3,6]],
+ ['Una font domina',[24,3,2,4,5]],
+ ['Receptor (ε₂ gran)',[6,18,4,2,3]]];
+var CH=[[14,4,4,2,6],[14,16,2,8,2],[16,14,2,8,1],[10,14,4,8,3],[18,16,2,6,2],[22,6,2,2,6],[8,14,2,2,10],[6,14,1,1,2],[4,22,5,2,7]];
+var V3={ready:false,on:false,loading:false};var mode='explora', chIdx=0, revealed=false;
+
+function fmt(x,d){d=d==null?2:d;if(Math.abs(x)<0.5*Math.pow(10,-d))x=0;var s=x.toFixed(d);if(s.indexOf('.')>=0)s=s.replace(/0+$/,'').replace(/\.$/,'');return s.replace('.',',').replace('-','−')}
+function solve(p){var det=(p.r1+p.r3)*(p.r2+p.r3)-p.r3*p.r3;
+ var i1=(p.e1*(p.r2+p.r3)-p.r3*p.e2)/det, i2=((p.r1+p.r3)*p.e2-p.r3*p.e1)/det;
+ return {i1:i1,i2:i2,i3:i1+i2}}
+function el(n,a,parent,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e}
+
+/* ---------- circuit drawing ---------- */
+var svg=document.getElementById('c');
+var X1=130,X2=380,X3=630,YT=70,YB=350;
+el('defs',{},svg).innerHTML='<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--acc)"/></marker>';
+var wires=el('g',{stroke:'var(--wire)','stroke-width':3,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},svg);
+el('path',{d:'M'+X1+','+YB+' H'+X3+' M'+X1+','+YT+' H'+X3+' M'+X1+','+YB+' V'+YT+' M'+X2+','+YT+' V'+YB+' M'+X3+','+YB+' V'+YT},wires);
+function resistor(x,y,h,label){
+ var g=el('g',{},svg);var y0=y-h/2;
+ el('rect',{x:x-16,y:y0,width:32,height:h,fill:'var(--card)',stroke:'none'},g);
+ var n=6,st=h/n,d='M'+x+','+y0;for(var i=0;i<n;i++){d+=' L'+(x+(i%2?-12:12))+','+(y0+st*(i+.5))}d+=' L'+x+','+(y0+h);
+ el('path',{d:d,stroke:'var(--wire)','stroke-width':3,fill:'none','stroke-linejoin':'round'},g);
+ return el('text',{x:x+22,y:y+5,fill:'var(--ink)','font-size':15,'font-weight':600},g,label)}
+function battery(x,y){ var g=el('g',{},svg);
+ el('rect',{x:x-24,y:y-14,width:48,height:28,fill:'var(--card)'},g);
+ el('line',{x1:x-20,x2:x+20,y1:y-6,y2:y-6,stroke:'var(--wire)','stroke-width':3},g);
+ el('line',{x1:x-11,x2:x+11,y1:y+6,y2:y+6,stroke:'var(--wire)','stroke-width':6},g);
+ el('text',{x:x+27,y:y-8,fill:'var(--gen)','font-size':16,'font-weight':700},g,'+');
+ el('text',{x:x+27,y:y+16,fill:'var(--rec)','font-size':16,'font-weight':700},g,'−');}
+var tR1=resistor(X1,170,70,''),tR2=resistor(X3,170,70,''),tR3=resistor(X2,210,90,'');
+battery(X1,275);battery(X3,275);
+function lab(x,y,anchor){return el('text',{x:x,y:y,fill:'var(--ink)','font-size':15,'font-weight':600,'text-anchor':anchor||'start'},svg,'')}
+var lE1=lab(X1-34,282,'end'),lE2=lab(X3+66,282,'start'),lR1=lab(X1-34,175,'end'),lR2=lab(X3+66,175,'start'),lR3=lab(X2+30,195,'start');
+tR1.setAttribute('display','none');tR2.setAttribute('display','none');tR3.setAttribute('display','none');
+el('text',{x:X2-8,y:YT-12,'text-anchor':'end',fill:'var(--ink)','font-size':15,'font-weight':700},svg,'A');
+el('text',{x:X2-8,y:YB+24,'text-anchor':'end',fill:'var(--ink)','font-size':15,'font-weight':700},svg,'B');
+[[X2,YT],[X2,YB]].forEach(function(p){el('circle',{cx:p[0],cy:p[1],r:6,fill:'var(--wire)'},svg)});
+function arrow(x1,y1,x2,y2){el('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:'var(--acc)','stroke-width':2.4,'stroke-dasharray':'6 4','marker-end':'url(#ah)'},svg)}
+arrow(X1+26,230,X1+26,120);arrow(X3-26,230,X3-26,120);arrow(X2+26,120,X2+26,300);
+var lI1=lab(X1+34,125,'start'),lI2=lab(X3-34,125,'end'),lI3=lab(X2+34,290,'start');
+var lU=lab(X2+34,100,'start');lU.setAttribute('fill','var(--mute)');
+var PATHS=[
+ [[X2,YB],[X1,YB],[X1,YT],[X2,YT]],
+ [[X2,YB],[X3,YB],[X3,YT],[X2,YT]],
+ [[X2,YT],[X2,YB]]];
+function plen(pts){var L=0,segs=[];for(var i=1;i<pts.length;i++){var d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);segs.push(d);L+=d}return{L:L,segs:segs,pts:pts}}
+var PL=PATHS.map(plen);
+function at(pl,s){s=((s%pl.L)+pl.L)%pl.L;for(var i=0;i<pl.segs.length;i++){if(s<=pl.segs[i]){var a=pl.pts[i],b=pl.pts[i+1],t=s/pl.segs[i];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}s-=pl.segs[i]}return pl.pts[0]}
+var dots=PL.map(function(pl){var n=Math.round(pl.L/34),arr=[];for(var i=0;i<n;i++){arr.push({o:i*pl.L/n,c:el('circle',{r:4.4,fill:'var(--dot)',stroke:'var(--card)','stroke-width':1.2},svg)})}return arr});
+var cur={i1:0,i2:0,i3:0},phase=[0,0,0],last=0;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(){PL.forEach(function(pl,k){var I=[cur.i1,cur.i2,cur.i3][k];dots[k].forEach(function(d){
+ var p=at(pl,d.o+phase[k]);d.c.setAttribute('cx',p[0]);d.c.setAttribute('cy',p[1]);d.c.setAttribute('opacity',Math.abs(I)<0.005?0.25:1)})})}
+function tick(t){var dt=Math.min(0.05,(t-last)/1000||0);last=t;
+ if(!reduce){var k=[cur.i1,cur.i2,cur.i3];for(var j=0;j<3;j++)phase[j]+=k[j]*26*dt}
+ draw();if(V3.on&&V3.ready)V3.render();requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* ---------- panels ---------- */
+var slEl=document.getElementById('sliders'),outs={},ins={};
+DEF.forEach(function(d){var w=document.createElement('div');w.className='sl';
+ w.innerHTML='<label for="s_'+d.k+'">'+d.l+'</label><input type="range" id="s_'+d.k+'" min="'+d.min+'" max="'+d.max+'" step="'+d.step+'" value="'+P[d.k]+'"><output id="o_'+d.k+'"></output>';
+ slEl.appendChild(w);ins[d.k]=w.querySelector('input');outs[d.k]=w.querySelector('output');
+ ins[d.k].addEventListener('input',function(){P[d.k]=+this.value;revealed=false;update()})});
+var preEl=document.getElementById('presets');
+function buildPresets(){preEl.innerHTML='';
+ if(mode==='explora'){PRE.forEach(function(p){var b=document.createElement('button');b.className='btn';b.textContent=p[0];b.onclick=function(){setP(p[1])};preEl.appendChild(b)})}
+ else{var b=document.createElement('button');b.className='btn';b.textContent='Nou repte';b.onclick=function(){var n;do{n=Math.floor(Math.random()*CH.length)}while(n===chIdx&&CH.length>1);chIdx=n;newChal()};preEl.appendChild(b)}}
+function setP(a){['e1','e2','r1','r2','r3'].forEach(function(k,i){P[k]=a[i];ins[k].value=a[i]});update()}
+function setLock(on){DEF.forEach(function(d){ins[d.k].disabled=on})}
+
+var resEl=document.getElementById('res'),chalEl=document.getElementById('chal'),eqEl=document.getElementById('eq'),pwEl=document.getElementById('pw');
+function dirTxt(i){return Math.abs(i)<0.005?'no hi circula corrent':(i>0?'el dibuixat':'contrari al dibuixat')}
+function renderRes(S){var h='<table><tr><th>Intensitat</th><th>Valor</th><th>Sentit real</th></tr>';
+ [['I₁',S.i1],['I₂',S.i2],['I₃',S.i3]].forEach(function(r){h+='<tr><td><b>'+r[0]+'</b></td><td><b>'+fmt(r[1])+' A</b></td><td>'+dirTxt(r[1])+'</td></tr>'});
+ h+='</table><div class="sub" style="margin-top:8px">Tensió entre A i B: U<sub>AB</sub> = R₃·I₃ = '+fmt(P.r3*S.i3)+' V</div>';resEl.innerHTML=h}
+function ck(ok){return ok?'<span class="ok">✔</span>':'<span class="bad">✘</span>'}
+function renderEq(S){var A=S.i1+S.i2,m1=P.r1*S.i1+P.r3*S.i3,m2=P.r2*S.i2+P.r3*S.i3;
+ var rows=[
+ ['Nus A (1a llei): I₁ + I₂ = I₃','('+fmt(S.i1)+') + ('+fmt(S.i2)+') = '+fmt(A)+' &nbsp;→ I₃ = '+fmt(S.i3),Math.abs(A-S.i3)<1e-6],
+ ['Malla 1 (2a llei): ε₁ = R₁·I₁ + R₃·I₃',P.e1+' = '+P.r1+'·('+fmt(S.i1)+') + '+P.r3+'·('+fmt(S.i3)+') = '+fmt(m1)+' V',Math.abs(m1-P.e1)<1e-6],
+ ['Malla 2 (2a llei): ε₂ = R₂·I₂ + R₃·I₃',P.e2+' = '+P.r2+'·('+fmt(S.i2)+') + '+P.r3+'·('+fmt(S.i3)+') = '+fmt(m2)+' V',Math.abs(m2-P.e2)<1e-6]];
+ var h='';rows.forEach(function(r){h+='<div class="eqrow"><div class="eqn">'+r[0]+'</div><div class="sub">'+r[1]+' '+ck(r[2])+'</div></div>'});
+ h+='<div class="sub" style="margin-top:8px">Aquestes tres equacions, amb tres incògnites (I₁, I₂, I₃), són el sistema que cal resoldre.</div>';eqEl.innerHTML=h}
+function role(p){return Math.abs(p)<0.005?'<span>no intervé</span>':(p>0?'<span class="gen">generador (entrega energia)</span>':'<span class="rec">receptor (absorbeix energia)</span>')}
+function renderPw(S){var pe1=P.e1*S.i1,pe2=P.e2*S.i2,p1=P.r1*S.i1*S.i1,p2=P.r2*S.i2*S.i2,p3=P.r3*S.i3*S.i3,sf=pe1+pe2,sr=p1+p2+p3;
+ var h='<table><tr><th>Element</th><th>Càlcul</th><th>Potència</th><th></th></tr>'+
+ '<tr><td>Font ε₁</td><td>'+P.e1+' · ('+fmt(S.i1)+')</td><td><b>'+fmt(pe1)+' W</b></td><td>'+role(pe1)+'</td></tr>'+
+ '<tr><td>Font ε₂</td><td>'+P.e2+' · ('+fmt(S.i2)+')</td><td><b>'+fmt(pe2)+' W</b></td><td>'+role(pe2)+'</td></tr>'+
+ '<tr><td>R₁</td><td>'+P.r1+' · ('+fmt(S.i1)+')²</td><td>'+fmt(p1)+' W</td><td>consum</td></tr>'+
+ '<tr><td>R₂</td><td>'+P.r2+' · ('+fmt(S.i2)+')²</td><td>'+fmt(p2)+' W</td><td>consum</td></tr>'+
+ '<tr><td>R₃</td><td>'+P.r3+' · ('+fmt(S.i3)+')²</td><td>'+fmt(p3)+' W</td><td>consum</td></tr></table>'+
+ '<div class="eqrow" style="border:none"><div class="eqn">Balanç: P(ε₁) + P(ε₂) = P(R₁) + P(R₂) + P(R₃)</div><div class="sub">'+fmt(pe1)+' + ('+fmt(pe2)+') = '+fmt(sf)+' W &nbsp;|&nbsp; '+fmt(p1)+' + '+fmt(p2)+' + '+fmt(p3)+' = '+fmt(sr)+' W '+ck(Math.abs(sf-sr)<1e-6)+'</div></div>';
+ pwEl.innerHTML=h}
+
+function newChal(){var a=CH[chIdx];setP(a);revealed=false;buildChalUI()}
+function buildChalUI(){var h='<p style="margin:0 0 6px">Calcula amb Kirchhoff (nus A i malles 1 i 2) i escriu les intensitats en ampere. Pots fer servir els sentits dibuixats; si el resultat és negatiu, posa el signe menys.</p>';
+ ['I₁','I₂','I₃'].forEach(function(n,i){h+='<div class="inp"><b>'+n+'</b><input type="text" inputmode="decimal" id="g'+(i+1)+'" placeholder="A" autocomplete="off"><span id="m'+(i+1)+'"></span></div>'});
+ h+='<button class="btn" id="bChk">Comprova</button><button class="btn" id="bSol">Mostra la solució</button><div id="chMsg" class="sub" style="margin-top:6px"></div>';
+ chalEl.innerHTML=h;
+ document.getElementById('bChk').onclick=check;document.getElementById('bSol').onclick=function(){revealed=true;update()}}
+function check(){var S=solve(P),ok=0;[S.i1,S.i2,S.i3].forEach(function(v,i){var inp=document.getElementById('g'+(i+1)),m=document.getElementById('m'+(i+1));
+ var x=parseFloat(String(inp.value).replace(',','.').replace('−','-'));
+ if(isNaN(x)){m.innerHTML='';return}
+ if(Math.abs(x-v)<=0.06){ok++;m.innerHTML='<span class="ok">✔ correcte</span>'}else{m.innerHTML='<span class="bad">✘ revisa-ho</span>'}});
+ document.getElementById('chMsg').textContent=ok===3?'Molt bé! Les tres intensitats són correctes. Mira les potències per comprovar-ho amb el balanç.':'Pista: planteja primer I₃ = I₁ + I₂ i substitueix a les dues equacions de malla.'}
+
+function setMode(m){mode=m;revealed=false;
+ document.getElementById('tExplora').setAttribute('aria-pressed',m==='explora');document.getElementById('tRepte').setAttribute('aria-pressed',m==='repte');
+ if(m==='repte'){setLock(true);chalEl.hidden=false;document.getElementById('ctrlT').textContent='Dades del repte';newChal()}
+ else{setLock(false);chalEl.hidden=true;document.getElementById('ctrlT').textContent='Valors del circuit'}
+ buildPresets();update()}
+document.getElementById('tExplora').onclick=function(){setMode('explora')};
+document.getElementById('tRepte').onclick=function(){setMode('repte')};
+
+function update(){
+ DEF.forEach(function(d){outs[d.k].textContent=P[d.k]+' '+d.u});
+ var S=solve(P);cur=S;
+ lE1.textContent='ε₁ = '+P.e1+' V';lE2.textContent='ε₂ = '+P.e2+' V';lR1.textContent='R₁ = '+P.r1+' Ω';lR2.textContent='R₂ = '+P.r2+' Ω';lR3.textContent='R₃ = '+P.r3+' Ω';
+ var hide=(mode==='repte'&&!revealed);
+ lI1.textContent='I₁'+(hide?'':' = '+fmt(S.i1)+' A');lI2.textContent='I₂'+(hide?'':' = '+fmt(S.i2)+' A');lI3.textContent='I₃'+(hide?'':' = '+fmt(S.i3)+' A');
+ lU.textContent=hide?'':'U_AB = '+fmt(P.r3*S.i3)+' V';
+ if(hide){cur={i1:0,i2:0,i3:0};resEl.innerHTML='<div class="sub">Calcula les intensitats i comprova-ho. Si t\'atasques, mostra la solució.</div>';eqEl.innerHTML='<div class="sub">Plantejament: <b>nus A</b>: I₁ + I₂ = I₃ · <b>malla 1</b>: ε₁ = R₁·I₁ + R₃·I₃ · <b>malla 2</b>: ε₂ = R₂·I₂ + R₃·I₃. Les equacions amb els teus valors apareixen en mostrar la solució.</div>';pwEl.innerHTML='<div class="sub">Les potències apareixeran en mostrar la solució.</div>'}
+ else{renderRes(S);renderEq(S);renderPw(S)}
+ if(V3.ready)V3.sync();
+}
+
+/* ---------- vista 3D (three.js, es carrega només en obrir-la) ---------- */
+var CDN='https://cdn.jsdelivr.net/npm/three@0.128.0/';
+function loadScript(src,ok,bad){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)}
+function ensure3d(cb){var msg=document.getElementById('v3msg');
+ if(window.THREE&&THREE.OrbitControls){cb();return}
+ if(V3.loading)return;V3.loading=true;msg.textContent='Carregant el motor 3D…';
+ function bad(){V3.loading=false;msg.textContent='No s\'ha pogut carregar el motor 3D (cal connexió a internet). Pots continuar amb la vista d\'esquema.'}
+ loadScript(CDN+'build/three.min.js',function(){loadScript(CDN+'examples/js/controls/OrbitControls.js',function(){V3.loading=false;msg.textContent='';cb()},bad)},bad)}
+function init3d(){
+ var T=THREE,host=document.getElementById('v3c'),W=host.clientWidth||600,H=host.clientHeight||430;
+ var rd=new T.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(window.devicePixelRatio||1,2));rd.setSize(W,H);rd.shadowMap.enabled=true;host.appendChild(rd.domElement);
+ var sc=new T.Scene(),cam=new T.PerspectiveCamera(42,W/H,0.1,100);cam.position.set(0,7.2,8.6);
+ var ctl=new T.OrbitControls(cam,rd.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.47;ctl.minDistance=5;ctl.maxDistance=22;
+ sc.add(new T.AmbientLight(0xffffff,0.7));var dl=new T.DirectionalLight(0xffffff,0.75);dl.position.set(5,10,6);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);
+ var sh=dl.shadow.camera;sh.left=-9;sh.right=9;sh.top=7;sh.bottom=-7;sc.add(dl);
+ function W3(p){return new T.Vector3((p[0]-380)/50,0,(p[1]-210)/50)}
+ function M(c,o){return new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o||{}))}
+ var bd=new T.Mesh(new T.BoxGeometry(13.4,.4,8.4),M(0xb08a5a,{roughness:.85}));bd.position.y=-.2;bd.receiveShadow=true;sc.add(bd);
+ var mat=new T.Mesh(new T.BoxGeometry(12.6,.04,7.6),M(0x2f6b4f,{roughness:.9}));mat.position.y=.02;mat.receiveShadow=true;sc.add(mat);
+ var YW=.26,wm=M(0xcfd5dc,{metalness:.6,roughness:.35});
+ function cyl(a,b,r,m){var d=new T.Vector3().subVectors(b,a),L=d.length(),c=new T.Mesh(new T.CylinderGeometry(r,r,L,14),m);c.position.copy(a).add(b).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());c.castShadow=true;sc.add(c);return c}
+ function wp(x,y){var v=W3([x,y]);v.y=YW;return v}
+ var corners=[[X1,YB],[X1,YT],[X3,YT],[X3,YB],[X1,YB]];
+ for(var i=1;i<corners.length;i++)cyl(wp(corners[i-1][0],corners[i-1][1]),wp(corners[i][0],corners[i][1]),.07,wm);
+ cyl(wp(X2,YT),wp(X2,YB),.07,wm);
+ [[X1,YB],[X1,YT],[X3,YT],[X3,YB]].forEach(function(p){var s=new T.Mesh(new T.SphereGeometry(.09,12,10),wm);s.position.copy(wp(p[0],p[1]));sc.add(s)});
+ [[X2,YT],[X2,YB]].forEach(function(p){var s=new T.Mesh(new T.SphereGeometry(.17,16,12),M(0x37414f));s.position.copy(wp(p[0],p[1]));s.castShadow=true;sc.add(s)});
+ var bandC=[0x7a3e12,0x111111,0xd23b2b,0xd4af37];
+ function resistor(x,y,len){var g=new T.Group(),body=new T.Mesh(new T.CylinderGeometry(.24,.24,len,20),M(0xdcc9a0));body.castShadow=true;g.add(body);
+  for(var k=0;k<4;k++){var b=new T.Mesh(new T.CylinderGeometry(.252,.252,.09,20),M(bandC[k]));b.position.y=-len*.32+k*len*.16;g.add(b)}
+  g.rotation.x=Math.PI/2;g.position.copy(W3([x,y]));g.position.y=YW;sc.add(g)}
+ resistor(X1,170,1.4);resistor(X3,170,1.4);resistor(X2,210,1.8);
+ function battery(x,y){var g=new T.Group(),b=new T.Mesh(new T.CylinderGeometry(.34,.34,1.1,24),M(0x1d4e89));b.castShadow=true;g.add(b);
+  var plus=new T.Mesh(new T.CylinderGeometry(.35,.35,.28,24),M(0xd23b2b));plus.position.y=-.5;g.add(plus);
+  var nub=new T.Mesh(new T.CylinderGeometry(.12,.12,.16,16),wm);nub.position.y=-.64;g.add(nub);
+  var minus=new T.Mesh(new T.CylinderGeometry(.35,.35,.08,24),M(0x222831));minus.position.y=.55;g.add(minus);
+  g.rotation.x=Math.PI/2;g.position.copy(W3([x,y]));g.position.y=YW+.08;sc.add(g)}
+ battery(X1,275);battery(X3,275);
+ function cone(x,y,dir){var c=new T.Mesh(new T.ConeGeometry(.16,.5,16),M(0x215f89,{emissive:0x153a55}));c.rotation.x=dir*Math.PI/2;c.position.copy(W3([x,y]));c.position.y=.95;sc.add(c);
+  var s=new T.Mesh(new T.CylinderGeometry(.04,.04,.7,8),M(0x215f89));s.rotation.x=Math.PI/2;s.position.copy(c.position);s.position.z-=dir*.55;sc.add(s)}
+ cone(X1+30,150,-1);cone(X3-30,150,-1);cone(X2+34,250,1);
+ function label(){var cv=document.createElement('canvas');cv.width=320;cv.height=96;var tx=new T.CanvasTexture(cv),sp=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,depthTest:false}));sp.scale.set(2.0,.6,1);sp.renderOrder=5;sc.add(sp);
+  sp.userData={cv:cv,tx:tx,t:null,col:'#1c2430'};return sp}
+ function setL(sp,t,col){if(sp.userData.t===t+col)return;sp.userData.t=t+col;var c=sp.userData.cv.getContext('2d');c.clearRect(0,0,320,96);
+  if(!t){sp.userData.tx.needsUpdate=true;return}
+  c.fillStyle='rgba(255,255,255,.92)';c.strokeStyle=col;c.lineWidth=3;var r=14,w=312,h=72,x=4,y=12;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fill();c.stroke();
+  c.fillStyle=col;c.font='700 38px system-ui,Segoe UI,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,160,50);sp.userData.tx.needsUpdate=true}
+ var L={e1:label(),e2:label(),r1:label(),r2:label(),r3:label(),i1:label(),i2:label(),i3:label(),u:label()};
+ function put(sp,p,y){var v=W3(p);sp.position.set(v.x,y,v.z)}
+ put(L.e1,[X1-50,285],.9);put(L.e2,[X3+50,285],.9);put(L.r1,[X1-75,170],.9);put(L.r2,[X3+75,170],.9);put(L.r3,[X2+80,185],.9);
+ put(L.i1,[X1+88,150],.9);put(L.i2,[X3-88,150],.9);put(L.i3,[X2+88,265],.9);put(L.u,[X2-90,110],.9);
+ var dm=new T.MeshBasicMaterial({color:0xf5a524}),d3=PL.map(function(pl,k){var n=Math.round(pl.L/34),a=[];for(var i=0;i<n;i++){var m=new T.Mesh(new T.SphereGeometry(.105,10,8),dm);sc.add(m);a.push({o:i*pl.L/n,m:m})}return a});
+ V3.sync=function(){setL(L.e1,lE1.textContent,'#1a8a4a');setL(L.e2,lE2.textContent,'#1a8a4a');setL(L.r1,lR1.textContent,'#1c2430');setL(L.r2,lR2.textContent,'#1c2430');setL(L.r3,lR3.textContent,'#1c2430');
+  setL(L.i1,lI1.textContent,'#215f89');setL(L.i2,lI2.textContent,'#215f89');setL(L.i3,lI3.textContent,'#215f89');setL(L.u,lU.textContent,'#5d6877')};
+ V3.render=function(){PL.forEach(function(pl,k){d3[k].forEach(function(d){var p=at(pl,d.o+phase[k]),v=W3(p);d.m.position.set(v.x,YW,v.z)})});ctl.update();rd.render(sc,cam)};
+ V3.resize=function(){var w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ window.addEventListener('resize',V3.resize);
+ V3.ready=true;V3.sync()}
+function showView(v){var is3=v==='3d';
+ document.getElementById('vEsq').setAttribute('aria-pressed',!is3);document.getElementById('v3d').setAttribute('aria-pressed',is3);
+ document.getElementById('c').style.display=is3?'none':'block';document.getElementById('v3w').hidden=!is3;
+ document.getElementById('legend2d').hidden=is3;
+ if(!is3){V3.on=false;return}
+ ensure3d(function(){if(!V3.ready)init3d();V3.on=true;V3.resize();V3.sync()})}
+document.getElementById('vEsq').onclick=function(){showView('esq')};
+document.getElementById('v3d').onclick=function(){showView('3d')};
+
+update();buildPresets();
+})();
+</script>
+</body>
+</html>
