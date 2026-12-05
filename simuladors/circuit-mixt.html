@@ -9,12 +9,12 @@
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:820px){.row2{grid-template-columns:1fr}}
 .sl{display:grid;grid-template-columns:52px 1fr 70px;align-items:center;gap:10px;margin:6px 0}
-.sl label{font-weight:600}.sl input{width:100%;accent-color:#222222}.sl output{text-align:right;font-variant-numeric:tabular-nums}
+.sl label{font-weight:600}.sl input{width:100%;accent-color:var(--acc)}.sl output{text-align:right;font-variant-numeric:tabular-nums}
 .tg{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font:inherit;cursor:pointer}
-.tg[aria-pressed="true"]{background:#222222;border-color:#222222;color:#ffffff}
+.tg[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .meters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-.meter{flex:1;min-width:130px;background:#232323;color:#f2f2f2;border-radius:10px;padding:10px 12px;font:600 1.5rem/1.2 ui-monospace,Consolas,monospace}
-.meter small{display:block;color:#c2c2c2;font:600 .8rem system-ui,sans-serif}
+.meter{flex:1;min-width:130px;background:#111;color:#f2f2f2;border-radius:10px;padding:10px 12px;font:600 1.5rem/1.2 ui-monospace,Consolas,monospace}
+.meter small{display:block;color:#bbb;font:600 .8rem system-ui,sans-serif}
 svg#c{width:100%;height:auto;display:block}
 td,th{font-variant-numeric:tabular-nums}
 </style>
@@ -33,8 +33,8 @@ td,th{font-variant-numeric:tabular-nums}
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="tg" id="vEsq" aria-pressed="true">Esquema</button><button class="tg" id="v3d" aria-pressed="false">Vista 3D</button></div>
   <svg id="c" viewBox="-30 20 790 340" role="img" aria-label="Circuit mixt"></svg>
   <div id="v3w" hidden><div id="v3c" style="height:440px;border-radius:10px;overflow:hidden;background:var(--soft);touch-action:none"></div><p id="v3msg" style="margin:6px 0 0;color:var(--bad);font-size:.9rem"></p>
-  <p style="margin:6px 0 0;color:var(--mute);font-size:.88rem">Arrossega per girar, roda o pessiga per apropar-te. Les esferes grises són el corrent (sentit convencional); com més ràpides, més intensitat.</p></div>
-  <p id="leg2d" style="margin:6px 0 0;color:var(--mute);font-size:.88rem">Punts grisos: corrent en sentit convencional (del + al − per fora de la font). Com més ràpids, més intensitat.</p>
+  <p style="margin:6px 0 0;color:var(--mute);font-size:.88rem">Arrossega per girar, roda o pessiga per apropar-te. Les esferes grogues són el corrent (sentit convencional); com més ràpides, més intensitat.</p></div>
+  <p id="leg2d" style="margin:6px 0 0;color:var(--mute);font-size:.88rem">Punts grocs: corrent en sentit convencional (del + al − per fora de la font). Com més ràpids, més intensitat.</p>
 </section>
 
 <div class="row2">
@@ -83,15 +83,15 @@ el('path',{d:'M'+XN+','+(YR-62)+' H395 V'+(YR-17)+' M395,'+(YR+17)+' V'+(YR+62)+
 el('circle',{cx:395,cy:YR,r:17,fill:'var(--card)',stroke:'currentColor','stroke-width':2.4},svg);
 el('text',{x:395,y:YR+6,'text-anchor':'middle',fill:'currentColor','font-size':17,'font-weight':700},svg,'V');
 [[XN,YT],[XN,YB],[XN,YR-62],[XN,YR+62]].forEach(function(p,i){el('circle',{cx:p[0],cy:p[1],r:i<2?6:4,fill:'currentColor'},svg)});
-var tI=el('text',{x:XA,y:YT+40,'text-anchor':'middle',fill:'#222222','font-size':14,'font-weight':700},svg,'');
-var tI2=el('text',{x:XN+20,y:YR+60,fill:'#222222','font-size':14,'font-weight':700},svg,'');
-var tI3=el('text',{x:X3+20,y:YR+60,fill:'#222222','font-size':14,'font-weight':700},svg,'');
+var tI=el('text',{x:XA,y:YT+40,'text-anchor':'middle',fill:'#215f89','font-size':14,'font-weight':700},svg,'');
+var tI2=el('text',{x:XN+20,y:YR+60,fill:'#215f89','font-size':14,'font-weight':700},svg,'');
+var tI3=el('text',{x:X3+20,y:YR+60,fill:'#215f89','font-size':14,'font-weight':700},svg,'');
 // recorreguts del corrent
 var PATHS=[[[XN,YB],[XS,YB],[XS,YT],[XN,YT]],[[XN,YT],[XN,YB]],[[XN,YT],[X3,YT],[X3,YB],[XN,YB]]];
 function plen(p){var L=0,s=[];for(var i=1;i<p.length;i++){var d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);s.push(d);L+=d}return{L:L,s:s,p:p}}
 var PL=PATHS.map(plen);
 function at(pl,x){x=((x%pl.L)+pl.L)%pl.L;for(var i=0;i<pl.s.length;i++){if(x<=pl.s[i]){var a=pl.p[i],b=pl.p[i+1],t=x/pl.s[i];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}x-=pl.s[i]}return pl.p[0]}
-var dots=PL.map(function(pl){var n=Math.round(pl.L/34),a=[];for(var i=0;i<n;i++)a.push({o:i*pl.L/n,c:el('circle',{r:4.5,fill:'#8a8a8a',stroke:'var(--card)','stroke-width':1.2},DG)});return a});
+var dots=PL.map(function(pl){var n=Math.round(pl.L/34),a=[];for(var i=0;i<n;i++)a.push({o:i*pl.L/n,c:el('circle',{r:4.5,fill:'#f5a524',stroke:'var(--card)','stroke-width':1.2},DG)});return a});
 var cur=[0,0,0],ph=[0,0,0],last=0,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,V3={ready:false,on:false};
 function tick(t){var dt=Math.min(.05,(t-last)/1000||0);last=t;if(!reduce)for(var j=0;j<3;j++)ph[j]+=cur[j]*22*dt;
  PL.forEach(function(pl,k){dots[k].forEach(function(d){var p=at(pl,d.o+ph[k]);d.c.setAttribute('cx',p[0]);d.c.setAttribute('cy',p[1]);d.c.setAttribute('opacity',Math.abs(cur[k])<.005?.2:1)})});
@@ -139,23 +139,23 @@ function init3d(){var T=THREE,host=document.getElementById('v3c'),w=host.clientW
  sc.add(new T.AmbientLight(0xffffff,.7));var dl=new T.DirectionalLight(0xffffff,.75);dl.position.set(5,10,6);dl.castShadow=true;var sh=dl.shadow.camera;sh.left=-9;sh.right=9;sh.top=7;sh.bottom=-7;sc.add(dl);
  function W3(p){return new T.Vector3((p[0]-370)/50,0,(p[1]-190)/50)}
  function M(c,o){return new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o||{}))}
- var bd=new T.Mesh(new T.BoxGeometry(13.6,.4,7.8),M(0xcfcfcf,{roughness:.85}));bd.position.y=-.2;bd.receiveShadow=true;sc.add(bd);
- var mt=new T.Mesh(new T.BoxGeometry(12.8,.04,7),M(0xeeeeee,{roughness:.9}));mt.position.y=.02;mt.receiveShadow=true;sc.add(mt);
- var YW=.26,wm=M(0xd4d4d4,{metalness:.6,roughness:.35});
+ var bd=new T.Mesh(new T.BoxGeometry(13.6,.4,7.8),M(0xb08a5a,{roughness:.85}));bd.position.y=-.2;bd.receiveShadow=true;sc.add(bd);
+ var mt=new T.Mesh(new T.BoxGeometry(12.8,.04,7),M(0x2f6b4f,{roughness:.9}));mt.position.y=.02;mt.receiveShadow=true;sc.add(mt);
+ var YW=.26,wm=M(0xcfd5dc,{metalness:.6,roughness:.35});
  function wp(x,y){var v=W3([x,y]);v.y=YW;return v}
  function cyl(a,b,r,m){var d=new T.Vector3().subVectors(b,a),L=d.length(),c=new T.Mesh(new T.CylinderGeometry(r,r,L,14),m);c.position.copy(a).add(b).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());c.castShadow=true;sc.add(c);return c}
  [[XS,YB,XS,YT],[XS,YT,X3,YT],[X3,YT,X3,YB],[X3,YB,XS,YB],[XN,YT,XN,YB]].forEach(function(s){cyl(wp(s[0],s[1]),wp(s[2],s[3]),.07,wm)});
- var vw=M(0x595959);[[XN,YR-62,395,YR-62],[395,YR-62,395,YR],[395,YR,395,YR+62],[395,YR+62,XN,YR+62]].forEach(function(s){cyl(wp(s[0],s[1]),wp(s[2],s[3]),.04,vw)});
- var bandC=[0x484848,0x111111,0xf2f2f2,0xaeaeae];
- function res(x,y,len,horiz){var g=new T.Group(),b=new T.Mesh(new T.CylinderGeometry(.24,.24,len,20),M(0xcacaca));b.castShadow=true;g.add(b);
+ var vw=M(0xc2410c);[[XN,YR-62,395,YR-62],[395,YR-62,395,YR],[395,YR,395,YR+62],[395,YR+62,XN,YR+62]].forEach(function(s){cyl(wp(s[0],s[1]),wp(s[2],s[3]),.04,vw)});
+ var bandC=[0x7a3e12,0x111111,0xd23b2b,0xd4af37];
+ function res(x,y,len,horiz){var g=new T.Group(),b=new T.Mesh(new T.CylinderGeometry(.24,.24,len,20),M(0xdcc9a0));b.castShadow=true;g.add(b);
   for(var k=0;k<4;k++){var bb=new T.Mesh(new T.CylinderGeometry(.252,.252,.09,20),M(bandC[k]));bb.position.y=-len*.32+k*len*.16;g.add(bb)}
   if(horiz)g.rotation.z=Math.PI/2;else g.rotation.x=Math.PI/2;g.position.copy(wp(x,y));sc.add(g);return g}
  res(XR1,YT,1.5,true);res(XN,YR,1.5,false);var g3=res(X3,YR,1.5,false);
- var bat=new T.Group(),bb=new T.Mesh(new T.CylinderGeometry(.36,.36,1.2,24),M(0x484848));bb.castShadow=true;bat.add(bb);
- var pl=new T.Mesh(new T.CylinderGeometry(.37,.37,.28,24),M(0xf2f2f2));pl.position.y=-.55;bat.add(pl);
+ var bat=new T.Group(),bb=new T.Mesh(new T.CylinderGeometry(.36,.36,1.2,24),M(0x1d4e89));bb.castShadow=true;bat.add(bb);
+ var pl=new T.Mesh(new T.CylinderGeometry(.37,.37,.28,24),M(0xd23b2b));pl.position.y=-.55;bat.add(pl);
  bat.rotation.x=Math.PI/2;bat.position.copy(wp(XS,YR));bat.position.y=YW+.1;sc.add(bat);
- function meter(x,y,col){var g=new T.Group(),b=new T.Mesh(new T.BoxGeometry(.9,.35,.7),M(0x353535));b.castShadow=true;g.add(b);var s=new T.Mesh(new T.BoxGeometry(.6,.02,.3),M(col,{emissive:col,emissiveIntensity:.4}));s.position.set(0,.18,-.08);g.add(s);g.position.copy(wp(x,y));g.position.y=.3;sc.add(g)}
- meter(XA,YT,0x727272);meter(395,YR,0x595959);
+ function meter(x,y,col){var g=new T.Group(),b=new T.Mesh(new T.BoxGeometry(.9,.35,.7),M(0x30363f));b.castShadow=true;g.add(b);var s=new T.Mesh(new T.BoxGeometry(.6,.02,.3),M(col,{emissive:col,emissiveIntensity:.4}));s.position.set(0,.18,-.08);g.add(s);g.position.copy(wp(x,y));g.position.y=.3;sc.add(g)}
+ meter(XA,YT,0x2a8a5a);meter(395,YR,0xc2410c);
  function label(){var cv=document.createElement('canvas');cv.width=320;cv.height=96;var tx=new T.CanvasTexture(cv),sp=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,depthTest:false}));sp.scale.set(2,.6,1);sp.renderOrder=5;sc.add(sp);sp.userData={cv:cv,tx:tx,t:''};return sp}
  function setL(sp,t,col){if(sp.userData.t===t+col)return;sp.userData.t=t+col;var c=sp.userData.cv.getContext('2d');c.clearRect(0,0,320,96);
   c.fillStyle='rgba(255,255,255,.93)';c.strokeStyle=col;c.lineWidth=3;c.beginPath();if(c.roundRect)c.roundRect(4,12,312,72,14);else c.rect(4,12,312,72);c.fill();c.stroke();
@@ -163,9 +163,9 @@ function init3d(){var T=THREE,host=document.getElementById('v3c'),w=host.clientW
  var L={u:label(),r1:label(),r2:label(),r3:label(),a:label(),v:label()};
  function put(sp,p,y){var v=W3(p);sp.position.set(v.x,y,v.z)}
  put(L.u,[XS-10,YR+70],1);put(L.r1,[XR1,YT-45],1);put(L.r2,[XN+70,YR+30],1);put(L.r3,[X3+65,YR+30],1);put(L.a,[XA,YT+50],1.2);put(L.v,[395-80,YR],1.2);
- var dm=new T.MeshBasicMaterial({color:0x333333}),d3=PL.map(function(pl){var n=Math.round(pl.L/34),a=[];for(var i=0;i<n;i++){var m=new T.Mesh(new T.SphereGeometry(.1,10,8),dm);sc.add(m);a.push({o:i*pl.L/n,m:m})}return a});
- V3.sync=function(){var S=solve();setL(L.u,'U = '+P.u+' V','#6e6e6e');setL(L.r1,'R₁ = '+P.r1+' Ω','#232323');setL(L.r2,'R₂ = '+P.r2+' Ω','#232323');setL(L.r3,fos?'R₃ fosa':'R₃ = '+P.r3+' Ω',fos?'#4a4a4a':'#232323');
-  setL(L.a,'A: '+f4(S.I)+' A','#222222');setL(L.v,'V: '+f4(S.Up)+' V','#595959');g3.children[0].material.color.setHex(fos?0x3a3a3a:0xcacaca)};
+ var dm=new T.MeshBasicMaterial({color:0xf5a524}),d3=PL.map(function(pl){var n=Math.round(pl.L/34),a=[];for(var i=0;i<n;i++){var m=new T.Mesh(new T.SphereGeometry(.1,10,8),dm);sc.add(m);a.push({o:i*pl.L/n,m:m})}return a});
+ V3.sync=function(){var S=solve();setL(L.u,'U = '+P.u+' V','#1a8a4a');setL(L.r1,'R₁ = '+P.r1+' Ω','#1c2430');setL(L.r2,'R₂ = '+P.r2+' Ω','#1c2430');setL(L.r3,fos?'R₃ fosa':'R₃ = '+P.r3+' Ω',fos?'#c62828':'#1c2430');
+  setL(L.a,'A: '+f4(S.I)+' A','#215f89');setL(L.v,'V: '+f4(S.Up)+' V','#c2410c');g3.children[0].material.color.setHex(fos?0x553333:0xdcc9a0)};
  V3.render=function(){PL.forEach(function(pl,k){d3[k].forEach(function(d){var p=at(pl,d.o+ph[k]),v=W3(p);d.m.position.set(v.x,YW,v.z);d.m.visible=Math.abs(cur[k])>.005})});ctl.update();rd.render(sc,cam)};
  V3.resize=function(){var a=host.clientWidth,b=host.clientHeight;if(!a||!b)return;rd.setSize(a,b);cam.aspect=a/b;cam.updateProjectionMatrix()};
  addEventListener('resize',V3.resize);V3.ready=true;V3.sync()}
