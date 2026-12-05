@@ -38,6 +38,18 @@ var TYPES={
      'P<sub>L</sub> = R<sub>L</sub>·I² = '+f4(RL)+' · '+f4(I)+'² = <span class="res">'+f4(PL)+' W</span>',
      'η = P<sub>receptor</sub> / P<sub>total</sub> = '+f4(Pr)+' / '+f4(Pr+PL)+' = <span class="res">'+f4(eta)+' %</span>']};
  }},
+ seccio:{nom:'Secció del cable',nivell:'p',gen:function(){
+   var m=rnd([['coure',0.0171],['alumini',0.0282]]),P=rnd([1150,2300,3450,4600,5750]),U=230,d=rnd([15,20,25,30,40,50]),pc=rnd([1.5,2,3,5]);
+   var I=P/U,dU=pc*U/100,L=2*d,S=m[1]*L*I/dU,COM=[1.5,2.5,4,6,10,16,25,35,50],Sc=COM.find(function(x){return x>=S-1e-9})||S,RL=m[1]*L/Sc,dUr=RL*I;
+   return {tit:'Secció d\'una línia',
+    enun:'Un receptor de <b>'+P+' W</b> a 230 V és a <b>'+d+' m</b> del quadre. La línia és de dos conductors de '+m[0]+' (ρ = '+n(m[1])+' Ω·mm²/m) i la caiguda de tensió màxima admesa és del <b>'+n(pc)+' %</b>. Seccions comercials: 1,5 · 2,5 · 4 · 6 · 10 · 16 · 25 · 35 · 50 mm².',
+    ans:[['I del receptor','A',I],['ΔU màxima','V',dU],['Secció mínima','mm²',S],['Secció comercial','mm²',Sc],['Caiguda real amb la secció comercial','V',dUr]],
+    sol:['I = P/U = '+P+' / 230 = <span class="res">'+f4(I)+' A</span>',
+     'ΔU = '+n(pc)+' · 230 / 100 = <span class="res">'+f4(dU)+' V</span>',
+     'L = 2 · '+d+' = '+L+' m · S = ρ·L·I/ΔU = '+n(m[1])+' · '+L+' · '+f4(I)+' / '+f4(dU)+' = <span class="res">'+f4(S)+' mm²</span>',
+     'Secció comercial immediatament superior: <span class="res">'+n(Sc)+' mm²</span>',
+     'R<sub>L</sub> = '+n(m[1])+' · '+L+' / '+n(Sc)+' = '+f4(RL)+' Ω → ΔU = '+f4(RL)+' · '+f4(I)+' = <span class="res">'+f4(dUr)+' V</span> ('+f4(dUr/U*100)+' %)']};
+ }},
  energia:{nom:'Potència, energia i cost',nivell:'b',gen:function(){
    var ap=rnd([['Una estufa',2000],['Un forn',2500],['Un assecador de cabells',1800],['Una planxa',2200],['Un escalfador',1500]]);
    var h=rnd([0.5,1,1.5,2,3]),dies=rnd([20,30,60,90]),preu=rnd([0.14,0.16,0.18,0.20,0.22]),U=230;

@@ -54,6 +54,19 @@
 <div class="warn"><b>Compte amb les línies:</b> un aparell connectat amb una mànega de dos conductors a una distància d té una longitud de cable <b>L = 2·d</b> (anada i tornada).</div>
 </div>
 
+<h3>1.3b Càlcul de la secció d'un cable</h3>
+<div class="card">
+<p>Per triar el cable d'una línia es fixa la <b>caiguda de tensió màxima</b> admesa ΔU (sovint un % de la tensió). Com que la caiguda és <span class="f">ΔU = R<sub>L</sub>·I</span> i <span class="f">R<sub>L</sub> = ρ·L/S</span>:</p>
+<p style="text-align:center"><span class="f">S = ρ · L / R<sub>L</sub></span> &nbsp;&nbsp;→&nbsp;&nbsp; <span class="f">S = ρ · L · I / ΔU</span> &nbsp;&nbsp; amb <span class="f">L = 2·d</span></p>
+<ol>
+<li>Calcula la intensitat del receptor: <span class="f">I = P / U</span>.</li>
+<li>Calcula la caiguda màxima en volts: ΔU = % · U / 100.</li>
+<li>Calcula la secció mínima amb la fórmula.</li>
+<li>Tria la <b>secció comercial immediatament superior</b>: 1,5 · 2,5 · 4 · 6 · 10 · 16 · 25 mm².</li>
+</ol>
+<div class="note">Amb la secció comercial, la caiguda real és més petita que la màxima. Si te la demanen, recalcula R<sub>L</sub> amb la secció triada.</div>
+</div>
+
 <h3>1.4 Associació de resistències</h3>
 <div class="card">
 <p><b>Sèrie</b>: una darrere l'altra, per totes passa la <b>mateixa intensitat</b>. La tensió total es reparteix.</p>
@@ -114,6 +127,8 @@
 <tr><td>Intensitat</td><td class="f">I = Q / t</td><td>A = C/s</td></tr>
 <tr><td>Llei d'Ohm</td><td class="f">U = R · I</td><td>V = Ω · A</td></tr>
 <tr><td>Resistència d'un fil</td><td class="f">R = ρ · L / S</td><td>Ω; ρ en Ω·m (L en m, S en m²) o Ω·mm²/m (S en mm²)</td></tr>
+<tr><td>Secció d'una línia</td><td class="f">S = ρ·L·I / ΔU ; L = 2·d</td><td>mm² (ρ en Ω·mm²/m)</td></tr>
+<tr><td>Caiguda de tensió</td><td class="f">ΔU = R<sub>L</sub>·I ; ΔU(%) = ΔU/U·100</td><td>V ; %</td></tr>
 <tr><td>Sèrie</td><td class="f">R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub> + …</td><td>Ω</td></tr>
 <tr><td>Paral·lel</td><td class="f">1/R<sub>eq</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + …</td><td>Ω</td></tr>
 <tr><td>Potència</td><td class="f">P = U·I = R·I² = U²/R</td><td>W</td></tr>
@@ -130,12 +145,12 @@
 <!-- ===================== 3. EXEMPLES ===================== -->
 <section class="blk" id="exemples"><h2>3. Exemples resolts</h2>
 
-<div class="card"><h3 style="margin-top:0">Exemple 1. Resistència d'un fil de nicrom <span class="lvl b">bàsic</span></h3>
-<p>Una estufa té un fil de nicrom (ρ = 1,1·10<sup>−6</sup> Ω·m) de 2 m de llargada i 0,2 mm² de secció. Calcula'n la resistència.</p>
-<div class="step"><span class="k">Dades:</span> ρ = 1,1·10⁻⁶ Ω·m · L = 2 m · S = 0,2 mm² = 0,2·10⁻⁶ m²</div>
+<div class="card"><h3 style="margin-top:0">Exemple 1. Resistència d'un fil de constantà <span class="lvl b">bàsic</span></h3>
+<p>Una torradora té un fil de constantà (ρ = 0,49 Ω·mm²/m) de 5 m de llargada i 0,25 mm² de secció. Calcula'n la resistència.</p>
+<div class="step"><span class="k">Dades:</span> ρ = 0,49 Ω·mm²/m · L = 5 m · S = 0,25 mm² (amb aquesta unitat de ρ, S es deixa en mm²)</div>
 <div class="step"><span class="k">Fórmula:</span> <span class="f">R = ρ · L / S</span></div>
-<div class="step"><span class="k">Substitució:</span> R = 1,1·10⁻⁶ · 2 / 0,2·10⁻⁶</div>
-<div class="step"><span class="k">Resultat:</span> <span class="res">R = 11 Ω</span></div>
+<div class="step"><span class="k">Substitució:</span> R = 0,49 · 5 / 0,25</div>
+<div class="step"><span class="k">Resultat:</span> <span class="res">R = 9,8 Ω</span></div>
 </div>
 
 <div class="card"><h3 style="margin-top:0">Exemple 2. Circuit mixt <span class="lvl b">bàsic</span></h3>
@@ -156,7 +171,17 @@
 <div class="step"><span class="k">Cost:</span> 686,4 kWh · 0,16 €/kWh → <span class="res">cost = 109,8 €</span></div>
 </div>
 
-<div class="card"><h3 style="margin-top:0">Exemple 4. Generador real <span class="lvl b">vist a classe</span></h3>
+<div class="card"><h3 style="margin-top:0">Exemple 4. Secció d'un cable <span class="lvl p">nivell PAU</span></h3>
+<p>Un forn de 3450 W a 230 V és a 30 m del quadre. S'hi vol portar una línia de coure (ρ = 0,0171 Ω·mm²/m) amb una caiguda de tensió màxima del 3 %. Calcula la secció mínima i tria la secció comercial.</p>
+<div class="step"><span class="k">Intensitat:</span> I = P/U = 3450/230 → <span class="res">I = 15 A</span></div>
+<div class="step"><span class="k">Caiguda màxima:</span> ΔU = 3 · 230 / 100 → <span class="res">ΔU = 6,9 V</span></div>
+<div class="step"><span class="k">Longitud:</span> L = 2 · 30 = 60 m</div>
+<div class="step"><span class="k">Secció mínima:</span> S = ρ·L·I/ΔU = 0,0171 · 60 · 15 / 6,9 → <span class="res">S = 2,230 mm²</span></div>
+<div class="step"><span class="k">Secció comercial:</span> la immediatament superior → <span class="res">S = 2,5 mm²</span></div>
+<div class="step"><span class="k">Caiguda real:</span> R<sub>L</sub> = 0,0171 · 60 / 2,5 = 0,4104 Ω → ΔU = 0,4104 · 15 = 6,156 V = 2,677 % ✔ (menys del 3 %)</div>
+</div>
+
+<div class="card"><h3 style="margin-top:0">Exemple 5. Generador real <span class="lvl b">vist a classe</span></h3>
 <p>Una bateria de fem ε = 12 V i resistència interna r = 0,5 Ω alimenta una resistència R = 5,5 Ω. Calcula la intensitat, la tensió als borns i el rendiment de la bateria.</p>
 <div class="step"><span class="k">Intensitat:</span> I = ε / (R + r) = 12 / (5,5 + 0,5) → <span class="res">I = 2 A</span></div>
 <div class="step"><span class="k">Tensió als borns:</span> U = ε − r·I = 12 − 0,5 · 2 → <span class="res">U = 11 V</span></div>
@@ -221,7 +246,7 @@
 
 <!-- Ex 3 -->
 <div class="card"><h3 style="margin-top:0">Exercici 3. Circuit mixt amb aparells de mesura <span class="lvl p">nivell PAU</span></h3>
-<p>En el circuit de la figura, U = 42 V, R<sub>1</sub> = 3 Ω, R<sub>2</sub> = 12 Ω i R<sub>3</sub> = 6 Ω. L'amperímetre i el voltímetre són ideals.</p>
+<p>En el circuit de la figura, U = 40 V, R<sub>1</sub> = 4 Ω, R<sub>2</sub> = 20 Ω i R<sub>3</sub> = 30 Ω. L'amperímetre i el voltímetre són ideals.</p>
 <svg class="fig" viewBox="0 0 420 210" width="420" role="img" aria-label="Font U amb amperímetre i R1 en sèrie, seguits de R2 i R3 en paral·lel; voltímetre sobre R2">
  <g stroke="currentColor" stroke-width="2.2" fill="none">
   <path d="M40 30 V92 M40 112 V180 H360 V140 M360 90 V30 H40"/>
@@ -247,14 +272,14 @@
 <li>Calculeu la lectura de l'amperímetre. <span class="pts">[0,5 punts]</span></li>
 <li>Calculeu la lectura del voltímetre. <span class="pts">[0,5 punts]</span></li>
 <li>Calculeu la intensitat que passa per R<sub>2</sub> i per R<sub>3</sub>, i la potència que dona la font. <span class="pts">[0,5 punts]</span></li>
-<li>La resistència R<sub>3</sub> es fon i deixa el circuit obert. Calculeu les noves lectures de l'amperímetre i del voltímetre. <span class="pts">[0,5 punts]</span></li>
+<li>Per error, R<sub>3</sub> queda curtcircuitada amb un cable. Calculeu les noves lectures de l'amperímetre i del voltímetre. <span class="pts">[0,5 punts]</span></li>
 </ol>
 <details class="sol"><summary>Solució</summary><div>
-<div class="step"><span class="k">a)</span> 1/R<sub>p</sub> = 1/12 + 1/6 = 0,08333 + 0,1667 = 0,25 Ω⁻¹ → R<sub>p</sub> = 4 Ω · R<sub>eq</sub> = 3 + 4 → <span class="res">R<sub>eq</sub> = 7 Ω</span></div>
-<div class="step"><span class="k">b)</span> I = U / R<sub>eq</sub> = 42 / 7 → <span class="res">I<sub>A</sub> = 6 A</span></div>
-<div class="step"><span class="k">c)</span> El voltímetre mesura la tensió del paral·lel: U<sub>p</sub> = R<sub>p</sub> · I = 4 · 6 → <span class="res">U<sub>V</sub> = 24 V</span></div>
-<div class="step"><span class="k">d)</span> I<sub>2</sub> = 24/12 → <span class="res">I₂ = 2 A</span> · I<sub>3</sub> = 24/6 → <span class="res">I₃ = 4 A</span> (2 + 4 = 6 A ✔) · P = U · I = 42 · 6 → <span class="res">P = 252 W</span></div>
-<div class="step"><span class="k">e)</span> Sense R<sub>3</sub>: R<sub>eq</sub> = 3 + 12 = 15 Ω · I = 42/15 → <span class="res">I<sub>A</sub> = 2,8 A</span> · U<sub>V</sub> = 12 · 2,8 → <span class="res">U<sub>V</sub> = 33,6 V</span><br><small>Observa que la tensió de R<sub>2</sub> augmenta: ara R<sub>1</sub> s'emporta menys tensió perquè hi passa menys corrent.</small></div>
+<div class="step"><span class="k">a)</span> 1/R<sub>p</sub> = 1/20 + 1/30 = 0,05 + 0,03333 = 0,08333 Ω⁻¹ → R<sub>p</sub> = 12 Ω · R<sub>eq</sub> = 4 + 12 → <span class="res">R<sub>eq</sub> = 16 Ω</span></div>
+<div class="step"><span class="k">b)</span> I = U / R<sub>eq</sub> = 40 / 16 → <span class="res">I<sub>A</sub> = 2,5 A</span></div>
+<div class="step"><span class="k">c)</span> El voltímetre mesura la tensió del paral·lel: U<sub>p</sub> = R<sub>p</sub> · I = 12 · 2,5 → <span class="res">U<sub>V</sub> = 30 V</span></div>
+<div class="step"><span class="k">d)</span> I<sub>2</sub> = 30/20 → <span class="res">I₂ = 1,5 A</span> · I<sub>3</sub> = 30/30 → <span class="res">I₃ = 1 A</span> (1,5 + 1 = 2,5 A ✔) · P = U · I = 40 · 2,5 → <span class="res">P = 100 W</span></div>
+<div class="step"><span class="k">e)</span> Un curtcircuit té resistència nul·la: el paral·lel queda amb R<sub>p</sub> = 0 i tot el corrent passa pel cable. R<sub>eq</sub> = R<sub>1</sub> = 4 Ω · I = 40/4 → <span class="res">I<sub>A</sub> = 10 A</span> · U<sub>V</sub> = 0 → <span class="res">U<sub>V</sub> = 0 V</span><br><small>R<sub>2</sub> i R<sub>3</sub> deixen de funcionar i R<sub>1</sub> rep tota la tensió: P<sub>1</sub> = 4 · 10² = 400 W. Per això els curtcircuits són perillosos.</small></div>
 </div></details>
 </div>
 

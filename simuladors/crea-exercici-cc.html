@@ -84,9 +84,9 @@ const sub=(a,b)=>a+'<sub>'+b+'</sub>';
 const TYPES={
  serie:{nom:'Sèrie',lvl:'b',f:[['U','Tensió de la font U','V',24],['n','Nombre de resistències','',3,'sel2-4'],['R1','R₁','Ω',4],['R2','R₂','Ω',8],['R3','R₃','Ω',12],['R4','R₄','Ω',6]]},
  paral:{nom:'Paral·lel',lvl:'b',f:[['U','Tensió de la font U','V',24],['n','Nombre de resistències','',3,'sel2-4'],['R1','R₁','Ω',12],['R2','R₂','Ω',6],['R3','R₃','Ω',4],['R4','R₄','Ω',8]]},
- mixtA:{nom:'Mixt: R₁ + (R₂ ∥ R₃)',lvl:'p',f:[['U','Tensió de la font U','V',42],['R1','R₁ (sèrie)','Ω',3],['R2','R₂','Ω',12],['R3','R₃','Ω',6]]},
- mixtB:{nom:'Mixt: (R₁ + R₂) ∥ R₃',lvl:'p',f:[['U','Tensió de la font U','V',24],['R1','R₁','Ω',4],['R2','R₂','Ω',8],['R3','R₃','Ω',6]]},
- linia:{nom:'Línia amb cable',lvl:'p',f:[['U','Tensió del quadre U','V',230],['mat','Material del cable','',0,'mat'],['rho','Resistivitat ρ','Ω·mm²/m',0.0171],['d','Distància al receptor d','m',40],['S','Secció del conductor S','mm²',2.5],['rmode','El receptor es dona per','',0,'rmode'],['R','Resistència del receptor R','Ω',20],['Pn','Potència nominal del receptor','W',2000]]},
+ mixtA:{nom:'Mixt: R₁ + (R₂ ∥ R₃)',lvl:'p',f:[['U','Tensió de la font U','V',40],['R1','R₁ (sèrie)','Ω',4],['R2','R₂','Ω',20],['R3','R₃','Ω',30]]},
+ mixtB:{nom:'Mixt: (R₁ + R₂) ∥ R₃',lvl:'p',f:[['U','Tensió de la font U','V',24],['R1','R₁','Ω',5],['R2','R₂','Ω',10],['R3','R₃','Ω',10]]},
+ linia:{nom:'Línia amb cable',lvl:'p',f:[['U','Tensió del quadre U','V',230],['mat','Material del cable','',0,'mat'],['rho','Resistivitat ρ','Ω·mm²/m',0.0171],['d','Distància al receptor d','m',40],['S','Secció del conductor S','mm²',2.5],['rmode','El receptor es dona per','',0,'rmode'],['R','Resistència del receptor R','Ω',20],['Pn','Potència nominal del receptor','W',2000],['dUmax','Caiguda màxima per calcular la secció (0 = no)','%',0]]},
  kirch:{nom:'Dues fonts (Kirchhoff)',lvl:'s',f:[['E1','ε₁','V',14],['E2','ε₂','V',4],['R1','R₁','Ω',4],['R2','R₂','Ω',2],['R3','R₃ (branca central)','Ω',6]]}
 };
 const EXTRA=[['r','Resistència interna r (0 si és ideal)','Ω',0],['t','Temps de funcionament (0 = no ho calculis)','h',0],['preu','Preu de l\'energia','€/kWh',0.18]];
@@ -122,7 +122,7 @@ function read(){const T=TYPES[type],o={},bad=[];
   const v=num(k);o[k]=v;
   if(!isFinite(v))bad.push(a[1]);
   else if(/^(R\d?|S|d|rho|Pn)$/.test(k)&&v<=0)bad.push(a[1]+' (ha de ser positiu)');
-  else if((k==='r'||k==='t'||k==='U'||k==='preu'||k==='E1'||k==='E2')&&v<0)bad.push(a[1]+' (no pot ser negatiu)')});
+  else if((k==='dUmax'||k==='r'||k==='t'||k==='U'||k==='preu'||k==='E1'||k==='E2')&&v<0)bad.push(a[1]+' (no pot ser negatiu)')});
  if(type==='linia'&&o.mat!=='x')o.rho=+o.mat;
  return {o,bad}}
 
@@ -228,7 +228,10 @@ function build(o){
   const matTxt=o.mat==='0.0171'?'coure':o.mat==='0.0282'?'alumini':'un material';
   G.enun='Un receptor '+(o.rmode==='P'?'de '+nn(o.Pn)+' W a '+nn(U)+' V':'resistiu de '+f4(R)+' Ω')+' està situat a '+nn(d)+' m del quadre elèctric, que dona '+nn(U)+' V. S\'alimenta amb una mànega de dos conductors de '+matTxt+' (ρ = '+nn(rho)+' Ω·mm²/m) de '+nn(S)+' mm² de secció. Considereu la resistència del receptor constant.';
   G.ap=[(o.rmode==='P'?'Calculeu la resistència del receptor i la de la línia.':'Calculeu la resistència de la línia.'),'Calculeu la intensitat que circula pel circuit.','Calculeu la tensió en borns del receptor i la caiguda de tensió a la línia, en percentatge.','Calculeu la potència que consumeix el receptor i la que es perd a la línia.'];
-  G.last='Calculeu el rendiment de la línia.';G.lastSol='';G.Pf=Pr;G.noR=true}
+  G.last='Calculeu el rendiment de la línia.';G.lastSol='';G.Pf=Pr;G.noR=true;
+  if(o.dUmax>0){const In=o.rmode==='P'?o.Pn/U:U/R,dUm=o.dUmax*U/100,Smin=rho*L2*In/dUm,COM=[1.5,2.5,4,6,10,16,25,35,50,70,95],Sc=COM.find(x=>x>=Smin-1e-9)||Smin;
+   G.steps.push('<b>Secció per a una caiguda màxima del '+nn(o.dUmax)+' %:</b> I = '+(o.rmode==='P'?'P/U = '+nn(o.Pn)+' / '+nn(U):'U/R = '+nn(U)+' / '+f4(R))+' = '+f4(In)+' A · ΔU<sub>màx</sub> = '+f4(dUm)+' V · S = ρ·L·I/ΔU = '+nn(rho)+' · '+f4(L2)+' · '+f4(In)+' / '+f4(dUm)+' = '+RES(f4(Smin)+' mm²')+' → secció comercial '+RES(nn(Sc)+' mm²'));
+   G.ap.splice(0,0);G.extraAp='Calculeu la secció mínima del cable perquè la caiguda de tensió no superi el '+nn(o.dUmax)+' %, trieu la secció comercial (1,5 · 2,5 · 4 · 6 · 10 · 16 · 25 mm²) i digueu si la de '+nn(S)+' mm² és suficient.'}}
 
  else if(type==='kirch'){const X1=120,X2=380,X3=640,{E1,E2,R1,R2,R3}=o;
   const det=(R1+R3)*(R2+R3)-R3*R3,i1=(E1*(R2+R3)-R3*E2)/det,i2=((R1+R3)*E2-R3*E1)/det,i3=i1+i2;Object.assign(G.cur,{I1:i1,I2:i2,I3:i3});
@@ -254,6 +257,7 @@ function build(o){
  if(G.lastSol)G.steps.splice(G.energ?G.steps.length-1:G.steps.length,0,G.lastSol);
  if(G.last)G.ap.push(G.last);
  if(G.energ)G.ap.push(G.energ);
+ if(G.extraAp)G.ap.push(G.extraAp);
  return G}
 
 /* ---------- dibuix 2D ---------- */
@@ -292,7 +296,7 @@ requestAnimationFrame(tick);
 
 /* ---------- sortida ---------- */
 let Gc=null;
-function ptsFor(n){return n===3?[0.75,1,0.75]:n===4?[0.5,0.5,0.75,0.75]:n===6?[0.5,0.5,0.5,0.25,0.25,0.5]:Array(n).fill(2.5/n)}
+function ptsFor(n){return n===3?[0.75,1,0.75]:n===4?[0.5,0.5,0.75,0.75]:n===6?[0.5,0.5,0.5,0.25,0.25,0.5]:n===7?[0.25,0.5,0.5,0.25,0.25,0.25,0.5]:Array(n).fill(2.5/n)}
 function calc(){const {o,bad}=read();if(bad.length){$('err').textContent='Revisa: '+bad.join(', ')+'.';return}$('err').textContent='';
  V=o;const G=build(o);Gc=G;draw(G);
  const lv=LV[G.lvl];$('lvl').innerHTML='<span class="lvl '+lv[0]+'">'+lv[1]+'</span>';

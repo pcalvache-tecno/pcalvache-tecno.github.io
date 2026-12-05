@@ -41,7 +41,7 @@ td,th{font-variant-numeric:tabular-nums}
 <section class="card"><h2 style="margin-top:0;font-size:1.05rem">Valors del circuit</h2>
   <div id="sliders"></div>
   <label style="display:block;margin-top:8px"><input type="checkbox" id="fos"> R₃ fosa (circuit obert en aquella branca)</label>
-  <div style="margin-top:8px"><button class="btn sec" id="pEx">Exercici 3 de la web (42 V; 3, 12, 6 Ω)</button><button class="btn sec" id="pEx2">Exemple 2 (11 V; 10, 20, 30 Ω)</button></div>
+  <div style="margin-top:8px"><button class="btn sec" id="pEx">Exercici 3 de la web (40 V; 4, 20, 30 Ω)</button><button class="btn sec" id="pEx2">Exemple 2 (11 V; 10, 20, 30 Ω)</button></div>
 </section>
 <section class="card"><h2 style="margin-top:0;font-size:1.05rem">Lectures</h2>
   <div class="meters"><div class="meter"><small>Amperímetre</small><span id="mA"></span></div><div class="meter"><small>Voltímetre (R₂)</small><span id="mV"></span></div></div>
@@ -53,7 +53,7 @@ td,th{font-variant-numeric:tabular-nums}
 </main>
 <script>
 (function(){
-var NS='http://www.w3.org/2000/svg',P={u:42,r1:3,r2:12,r3:6},fos=false;
+var NS='http://www.w3.org/2000/svg',P={u:40,r1:4,r2:20,r3:30},fos=false;
 var DEF=[{k:'u',l:'U',u:'V',min:0,max:60,step:1},{k:'r1',l:'R₁',u:'Ω',min:1,max:30,step:1},{k:'r2',l:'R₂',u:'Ω',min:1,max:50,step:1},{k:'r3',l:'R₃',u:'Ω',min:1,max:50,step:1}];
 function f4(x){if(!isFinite(x))return '—';if(Math.abs(x)<1e-9)return '0';var d=Math.max(0,3-Math.floor(Math.log10(Math.abs(x))));d=Math.min(d,5);var s=x.toFixed(d);if(s.indexOf('.')>=0)s=s.replace(/0+$/,'').replace(/\.$/,'');return s.replace('.',',')}
 function solve(){var Rp=fos?P.r2:1/(1/P.r2+1/P.r3),Req=P.r1+Rp,I=P.u/Req,Up=Rp*I;return{Rp:Rp,Req:Req,I:I,Up:Up,U1:P.r1*I,I2:Up/P.r2,I3:fos?0:Up/P.r3}}
@@ -103,7 +103,7 @@ DEF.forEach(function(d){var w=document.createElement('div');w.className='sl';w.i
  sl.appendChild(w);ins[d.k]=w.querySelector('input');outs[d.k]=w.querySelector('output');ins[d.k].oninput=function(){P[d.k]=+this.value;upd()}});
 document.getElementById('fos').onchange=function(){fos=this.checked;upd()};
 function setP(a){['u','r1','r2','r3'].forEach(function(k,i){P[k]=a[i];ins[k].value=a[i]});upd()}
-document.getElementById('pEx').onclick=function(){setP([42,3,12,6])};
+document.getElementById('pEx').onclick=function(){setP([40,4,20,30])};
 document.getElementById('pEx2').onclick=function(){setP([11,10,20,30])};
 function upd(){DEF.forEach(function(d){outs[d.k].textContent=P[d.k]+' '+d.u});var S=solve();cur=[S.I,S.I2,S.I3];
  tU.textContent='U = '+P.u+' V';tR1.textContent='R₁ = '+P.r1+' Ω';tR2.textContent='R₂ = '+P.r2+' Ω';tR3.textContent='R₃ = '+P.r3+' Ω';
