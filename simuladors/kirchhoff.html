@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-app
 </style>
 </head>
 <body>
-<div class="bar"><div><a href="../index.html">Tecnologia i Enginyeria II · 2n BAT</a><a href="../index.html">Inici</a><a href="../pneumatica.html">Pneumàtica</a><a href="../termodinamica.html">Termodinàmica</a><a href="../cc.html">Corrent continu</a><a href="../ca.html">Corrent altern</a><a href="../simuladors.html">Simuladors</a><a href="../pau.html">PAU</a></div></div>
+<div class="bar"><div><a href="../index.html">Tecnologia i Enginyeria II · 2n BAT</a><a href="../index.html">Inici</a><a href="../simuladors.html">Simuladors</a><a href="../pau.html">PAU</a></div></div>
 <style>
 header{padding:20px 20px 8px;max-width:1100px;margin:0 auto}
 header h1{margin:0;font-size:1.5rem}
@@ -47,6 +47,7 @@ svg#c{width:100%;height:auto;display:block}
     <div id="v3w" hidden><div id="v3c" style="height:440px;border-radius:10px;overflow:hidden;background:var(--soft);touch-action:none"></div><p id="v3msg" style="margin:6px 0 0;color:var(--bad);font-size:.9rem"></p>
     <p style="margin:6px 0 0;color:var(--mute);font-size:.88rem">Arrossega per girar la taula, roda o pessiga per apropar-te. Les fletxes blaves són els sentits que triem; les esferes grogues, el corrent real (si va al revés, la intensitat és negativa). Resistències amb les seves bandes de color, piles amb el pol + en vermell.</p></div>
     <p id="legend2d" style="margin:6px 0 0;color:var(--mute);font-size:.88rem">Fletxes discontínues: sentits que triem (I₁ i I₂ pugen per les fonts, I₃ baixa per R₃). Punts grocs: sentit real del corrent; com més ràpids, més intensitat. Si una intensitat surt negativa, el sentit real és el contrari del dibuixat.</p>
+    <div class="note" style="margin-top:8px"><b>Compte: la fletxa de malla no és el corrent.</b> La fletxa morada és el sentit en què <b>recorres</b> la malla per escriure l'equació (el tries tu). Els <b>punts grocs</b> mostren el sentit <b>real</b> del corrent, que surt dels càlculs. Per exemple, si I₂ surt negativa, a la branca de la dreta el corrent real va al revés de la fletxa d'I₂, i a la malla 2 els punts poden girar en sentit horari encara que la recorris en sentit antihorari. El resultat és el mateix triïs el sentit que triïs.</div>
   </section>
   <div class="row2">
     <section class="card" id="ctrl">
@@ -281,7 +282,10 @@ function init3d(){
   var tube=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),60,.05,8,false),mm);sc.add(tube);
   var end=pts[pts.length-1],dir=new T.Vector3().subVectors(end,pts[pts.length-2]).normalize(),tip=new T.Mesh(new T.ConeGeometry(.22,.55,16),mm);
   tip.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir);tip.position.copy(end).add(dir.clone().multiplyScalar(.15));sc.add(tip);
-  var lb=label();var c=W3([x,y+62]);lb.position.set(c.x,.7,c.z);setL(lb,t,'#6a3d9a')}
+  var mid=pts[18],md=new T.Vector3().subVectors(pts[19],pts[17]).normalize(),t2=new T.Mesh(new T.ConeGeometry(.16,.4,14),mm);t2.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),md);t2.position.copy(mid);sc.add(t2);
+  var lb=label();var c=W3([x,y+80]);lb.position.set(c.x,.7,c.z);setL(lb,t,'#6a3d9a');
+  var crv=new T.CatmullRomCurve3(pts);for(var q=0;q<4;q++){var dd=new T.Mesh(new T.SphereGeometry(.08,10,8),M(0xb58ae0,{emissive:0x6a3d9a}));sc.add(dd);MD.push({m:dd,c:crv,o:q/4})}}
+ var MD=[];
  mesh3(255,215,true,'M1 horari ↻');mesh3(505,215,false,'M2 antihorari ↺');
  function label(){var cv=document.createElement('canvas');cv.width=320;cv.height=96;var tx=new T.CanvasTexture(cv),sp=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,depthTest:false}));sp.scale.set(2.0,.6,1);sp.renderOrder=5;sc.add(sp);
   sp.userData={cv:cv,tx:tx,t:null,col:'#1c2430'};return sp}
@@ -296,7 +300,7 @@ function init3d(){
  var dm=new T.MeshBasicMaterial({color:0xf5a524}),d3=PL.map(function(pl,k){var n=Math.round(pl.L/34),a=[];for(var i=0;i<n;i++){var m=new T.Mesh(new T.SphereGeometry(.105,10,8),dm);sc.add(m);a.push({o:i*pl.L/n,m:m})}return a});
  V3.sync=function(){setL(L.e1,lE1.textContent,'#1a8a4a');setL(L.e2,lE2.textContent,'#1a8a4a');setL(L.r1,lR1.textContent,'#1c2430');setL(L.r2,lR2.textContent,'#1c2430');setL(L.r3,lR3.textContent,'#1c2430');
   setL(L.i1,lI1.textContent,'#215f89');setL(L.i2,lI2.textContent,'#215f89');setL(L.i3,lI3.textContent,'#215f89');setL(L.u,lU.textContent,'#5d6877')};
- V3.render=function(){PL.forEach(function(pl,k){d3[k].forEach(function(d){var p=at(pl,d.o+phase[k]),v=W3(p);d.m.position.set(v.x,YW,v.z)})});ctl.update();rd.render(sc,cam)};
+ V3.render=function(){var tm=performance.now()/4000;MD.forEach(function(d){d.m.position.copy(d.c.getPoint((d.o+tm)%1))});PL.forEach(function(pl,k){d3[k].forEach(function(d){var p=at(pl,d.o+phase[k]),v=W3(p);d.m.position.set(v.x,YW,v.z)})});ctl.update();rd.render(sc,cam)};
  V3.resize=function(){var w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
  window.addEventListener('resize',V3.resize);
  V3.ready=true;V3.sync()}
