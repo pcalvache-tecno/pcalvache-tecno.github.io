@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crea el teu exercici · Corrent continu</title>
+<link rel="stylesheet" href="../assets/estil.css">
+<style>
+.row2{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.dades{max-width:640px}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.tg{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:.93rem;cursor:pointer}
+.tg[aria-pressed="true"]{background:#215f89;border-color:#215f89;color:#fff}
+.fld{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 54px;gap:8px;align-items:center;margin:6px 0}
+.fld input,.fld select{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.fld[hidden]{display:none}
+.fld span.u{color:var(--mute);font-size:.9rem}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:6px 12px 10px;margin:10px 0}
+legend{color:var(--mute);font-size:.88rem;padding:0 4px}
+svg#c{width:100%;max-width:780px;margin:0 auto;height:auto;display:block;color:var(--ink)}
+.err{color:var(--bad);font-weight:600;margin:6px 0}
+.enun{line-height:1.65}
+td,th{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="top noprint"><div class="in">
+  <a class="brand" href="../index.html">Tecnologia i Enginyeria II · 2n BAT</a>
+  <nav><a href="../index.html">Inici</a><a href="../cc.html">Corrent continu</a><a href="../simuladors.html" aria-current="page">Simuladors</a><a href="../pau.html">PAU</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb noprint"><a href="../index.html">Inici</a> / <a href="../simuladors.html">Simuladors</a> / Crea el teu exercici</p>
+<div class="hero"><h1>Crea el teu exercici de corrent continu</h1>
+<p>Tria el tipus de circuit, escriu les dades del teu enunciat (de la llibreta, d'un examen o inventades) i obtindràs l'esquema, la resolució pas a pas, un enunciat tipus PAU i la simulació.</p></div>
+
+<section class="card noprint">
+  <h2 style="margin-top:0;font-size:1.05rem">1. Tipus de circuit</h2>
+  <div class="types" id="types"></div>
+</section>
+
+<div class="row2">
+
+<section class="card">
+  <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="tg" id="vEsq" aria-pressed="true">Esquema</button><button class="tg" id="v3d" aria-pressed="false">Vista 3D</button></div>
+  <svg id="c" viewBox="-90 0 850 360" role="img" aria-label="Esquema del circuit"></svg>
+  <div id="v3w" hidden><div id="v3c" style="height:440px;border-radius:10px;overflow:hidden;background:var(--soft);touch-action:none"></div><p id="v3msg" style="margin:6px 0 0;color:var(--bad);font-size:.9rem"></p></div>
+  <p class="noprint" style="margin:6px 0 0;color:var(--mute);font-size:.86rem">Punts grocs: corrent en sentit convencional; com més ràpids, més intensitat.</p>
+</section>
+<section class="card noprint dades">
+  <h2 style="margin-top:0;font-size:1.05rem">2. Dades</h2>
+  <div id="form"></div>
+  <div id="err" class="err"></div>
+  <div style="margin-top:8px"><button class="btn" id="bCalc">Resol</button><button class="btn sec" id="bLink">Copia l'enllaç d'aquest exercici</button></div>
+  <p id="linkMsg" style="color:var(--mute);font-size:.88rem;margin:4px 0 0"></p>
+</section>
+</div>
+
+<section class="card" id="enunCard">
+  <h2 style="margin-top:0;font-size:1.05rem">3. Enunciat tipus PAU <span id="lvl"></span></h2>
+  <div id="enun" class="enun"></div>
+  <div class="noprint"><button class="btn sec" id="bCopy">Copia l'enunciat</button><button class="btn sec" id="bPrint">Imprimeix / desa en PDF</button></div>
+</section>
+<section class="card">
+  <h2 style="margin-top:0;font-size:1.05rem">4. Resolució pas a pas</h2>
+  <details class="sol" id="solBox"><summary>Mostra la resolució</summary><div id="sol"></div></details>
+</section>
+<section class="card">
+  <h2 style="margin-top:0;font-size:1.05rem">5. Resultats de cada element</h2>
+  <details class="sol" id="tabBox"><summary>Mostra la taula</summary><div id="tab" class="tablewrap"></div></details>
+</section>
+<p class="noprint" style="color:var(--mute);font-size:.88rem">Exercici generat automàticament a partir de les dades que has escrit. Revisa que les dades siguin realistes: la web calcula qualsevol valor, encara que no tingui sentit físic.</p>
+<footer class="noprint">Eina del bloc de <a href="../cc.html">corrent continu</a>. Fórmules i mètodes vistos a classe.</footer>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+function f4(x){if(!isFinite(x))return '—';if(Math.abs(x)<1e-9)return '0';let d=Math.max(0,3-Math.floor(Math.log10(Math.abs(x))));d=Math.min(d,6);let s=x.toFixed(d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s.replace('.',',').replace('-','−')}
+function nn(x){return String(x).replace('.',',')}
+const RES=v=>'<span class="res">'+v+'</span>';
+const sub=(a,b)=>a+'<sub>'+b+'</sub>';
+
+/* ---------- definició dels tipus ---------- */
+const TYPES={
+ serie:{nom:'Sèrie',lvl:'b',f:[['U','Tensió de la font U','V',24],['n','Nombre de resistències','',3,'sel2-4'],['R1','R₁','Ω',4],['R2','R₂','Ω',8],['R3','R₃','Ω',12],['R4','R₄','Ω',6]]},
+ paral:{nom:'Paral·lel',lvl:'b',f:[['U','Tensió de la font U','V',24],['n','Nombre de resistències','',3,'sel2-4'],['R1','R₁','Ω',12],['R2','R₂','Ω',6],['R3','R₃','Ω',4],['R4','R₄','Ω',8]]},
+ mixtA:{nom:'Mixt: R₁ + (R₂ ∥ R₃)',lvl:'p',f:[['U','Tensió de la font U','V',42],['R1','R₁ (sèrie)','Ω',3],['R2','R₂','Ω',12],['R3','R₃','Ω',6]]},
+ mixtB:{nom:'Mixt: (R₁ + R₂) ∥ R₃',lvl:'p',f:[['U','Tensió de la font U','V',24],['R1','R₁','Ω',4],['R2','R₂','Ω',8],['R3','R₃','Ω',6]]},
+ linia:{nom:'Línia amb cable',lvl:'p',f:[['U','Tensió del quadre U','V',230],['mat','Material del cable','',0,'mat'],['rho','Resistivitat ρ','Ω·mm²/m',0.0171],['d','Distància al receptor d','m',40],['S','Secció del conductor S','mm²',2.5],['rmode','El receptor es dona per','',0,'rmode'],['R','Resistència del receptor R','Ω',20],['Pn','Potència nominal del receptor','W',2000]]},
+ kirch:{nom:'Dues fonts (Kirchhoff)',lvl:'s',f:[['E1','ε₁','V',14],['E2','ε₂','V',4],['R1','R₁','Ω',4],['R2','R₂','Ω',2],['R3','R₃ (branca central)','Ω',6]]}
+};
+const EXTRA=[['r','Resistència interna r (0 si és ideal)','Ω',0],['t','Temps de funcionament (0 = no ho calculis)','h',0],['preu','Preu de l\'energia','€/kWh',0.18]];
+const LV={b:['b','bàsic'],p:['p','nivell PAU'],s:['s','per sobre de PAU']};
+let type='mixtA',V={};
+
+/* ---------- formulari ---------- */
+function field(k,lab,u,def,kind){
+ let inp;
+ if(kind==='sel2-4')inp='<select id="f_'+k+'"><option>2</option><option>3</option><option>4</option></select>';
+ else if(kind==='mat')inp='<select id="f_'+k+'"><option value="0.0171">Coure (0,0171)</option><option value="0.0282">Alumini (0,0282)</option><option value="x">Un altre (escriu ρ)</option></select>';
+ else if(kind==='rmode')inp='<select id="f_'+k+'"><option value="R">la seva resistència R</option><option value="P">la seva potència nominal a U</option></select>';
+ else inp='<input id="f_'+k+'" inputmode="decimal" autocomplete="off" value="'+nn(def)+'">';
+ return '<div class="fld" id="w_'+k+'"><label for="f_'+k+'">'+lab+'</label>'+inp+'<span class="u">'+u+'</span></div>'}
+function buildForm(keep){const T=TYPES[type];let h=T.f.map(a=>field(...a)).join('');
+ if(type!=='kirch')h+='<fieldset><legend>Opcions</legend>'+EXTRA.map(a=>field(...a)).join('')+'</fieldset>';
+ $('form').innerHTML=h;
+ T.f.forEach(a=>{if(a[4]==='sel2-4')$('f_'+a[0]).value=String(a[3])});
+ if(keep)Object.keys(keep).forEach(k=>{const e=$('f_'+k);if(e)e.value=keep[k]});
+ $('form').querySelectorAll('input,select').forEach(e=>{e.addEventListener('change',()=>{vis();calc()})});
+ vis()}
+function vis(){
+ if($('f_n')){const n=+$('f_n').value;for(let i=1;i<=4;i++){const w=$('w_R'+i);if(w)w.hidden=i>n}}
+ if($('f_mat')){$('w_rho').hidden=$('f_mat').value!=='x';const m=$('f_rmode').value;$('w_R').hidden=m!=='R';$('w_Pn').hidden=m!=='P';
+  const w=$('w_r');if(w)w.hidden=true}
+ if($('w_preu'))$('w_preu').hidden=!(num('t')>0)}
+function num(k){const e=$('f_'+k);if(!e)return NaN;return parseFloat(String(e.value).replace(',','.').replace('−','-'))}
+function read(){const T=TYPES[type],o={},bad=[];
+ T.f.concat(type==='kirch'?[]:EXTRA).forEach(a=>{const k=a[0],w=$('w_'+k);if(w&&w.hidden)return;
+  if(a[4]==='sel2-4'){o[k]=+$('f_'+k).value;return}
+  if(a[4]==='mat'){o.mat=$('f_mat').value;return}
+  if(a[4]==='rmode'){o.rmode=$('f_rmode').value;return}
+  const v=num(k);o[k]=v;
+  if(!isFinite(v))bad.push(a[1]);
+  else if(/^(R\d?|S|d|rho|Pn)$/.test(k)&&v<=0)bad.push(a[1]+' (ha de ser positiu)');
+  else if((k==='r'||k==='t'||k==='U'||k==='preu'||k==='E1'||k==='E2')&&v<0)bad.push(a[1]+' (no pot ser negatiu)')});
+ if(type==='linia'&&o.mat!=='x')o.rho=+o.mat;
+ return {o,bad}}
+
+/* ---------- geometria i resolució ---------- */
+function lin(a,b,n){if(n===1)return[(a+b)/2];return Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1))}
+const XS=80,YT=60,YB=300,YM=180;
+function srcComps(o,label){const c=[{t:'U',x:XS,y:o.r>0?220:YM,lab:label}];if(o.r>0)c.push({t:'R',x:XS,y:110,o:'v',s:1,lab:'r = '+nn(o.r)+' Ω'});return c}
+function seg(a,b,c){return{a,b,c}}
+function rlab(k,v){return sub('R',k)+' = '+nn(v)+' Ω'}
+function plainR(k,v){return 'R'+'₀₁₂₃₄'[k]+' = '+nn(v)+' Ω'}
+
+function build(o){
+ const G={segs:[],comps:[],cur:{},steps:[],rows:[],ap:[],enun:'',lvl:TYPES[type].lvl,src:0,Pf:0};
+ const r=o.r||0,U=o.U;
+ const genSteps=(Req,I)=>{ // passos comuns de font (amb o sense r)
+  if(r>0){G.steps.push('Amb resistència interna: I = ε / (R<sub>eq</sub> + r) = '+nn(U)+' / ('+f4(Req)+' + '+nn(r)+') = '+RES(f4(I)+' A'));
+   const Ub=U-r*I;G.steps.push('Tensió als borns: U<sub>b</sub> = ε − r·I = '+nn(U)+' − '+nn(r)+' · '+f4(I)+' = '+RES(f4(Ub)+' V'));
+   G.steps.push('Rendiment del generador: η = U<sub>b</sub>/ε = '+f4(Ub)+' / '+nn(U)+' = '+RES(f4(Ub/U*100)+' %'));return Ub}
+  G.steps.push('I = U / R<sub>eq</sub> = '+nn(U)+' / '+f4(Req)+' = '+RES(f4(I)+' A'));return U};
+ const fontRows=(I)=>{G.rows.push([r>0?'Font (ε)':'Font',nn(U)+' V',f4(I)+' A',f4(U*I)+' W (entrega)']);if(r>0)G.rows.push(['r interna',f4(r*I)+' V',f4(I)+' A',f4(r*I*I)+' W'])};
+ const L=s=>r>0?'ε = '+nn(U)+' V':'U = '+nn(U)+' V';
+ const dadesFont=r>0?'un generador de fem ε = '+nn(U)+' V i resistència interna r = '+nn(r)+' Ω':'una font de tensió de '+nn(U)+' V';
+ if(r>0&&G.lvl==='b')G.lvl='p';
+
+ if(type==='serie'){const n=o.n,R=[o.R1,o.R2,o.R3,o.R4].slice(0,n),xs=lin(220,560,n),xr=680;
+  G.segs.push(seg([XS,YB],[XS,YT],'I'),seg([XS,YT],[xr,YT],'I'),seg([xr,YT],[xr,YB],'I'),seg([xr,YB],[XS,YB],'I'));
+  G.comps.push(...srcComps(o,L()));R.forEach((v,i)=>G.comps.push({t:'R',x:xs[i],y:YT,o:'h',lab:plainR(i+1,v)}));
+  const Req=R.reduce((a,b)=>a+b,0),I=U/(Req+r);G.cur.I=I;
+  G.steps.push('En sèrie se sumen: R<sub>eq</sub> = '+R.map((v,i)=>sub('R',i+1)).join(' + ')+' = '+R.map(nn).join(' + ')+' = '+RES(f4(Req)+' Ω'));
+  genSteps(Req,I);
+  G.steps.push('Per totes passa la mateixa intensitat. Tensions: '+R.map((v,i)=>sub('U',i+1)+' = '+nn(v)+' · '+f4(I)+' = '+RES(f4(v*I)+' V')).join(' · '));
+  G.steps.push('Potències: '+R.map((v,i)=>sub('P',i+1)+' = R·I² = '+nn(v)+' · '+f4(I)+'² = '+f4(v*I*I)+' W').join(' · '));
+  R.forEach((v,i)=>G.rows.push(['R'+(i+1),f4(v*I)+' V',f4(I)+' A',f4(v*I*I)+' W']));fontRows(I);
+  const imax=R.indexOf(Math.max(...R));
+  G.enun='Un circuit està format per '+dadesFont+' i '+n+' resistències connectades en sèrie: '+R.map((v,i)=>rlab(i+1,v)).join(', ')+'.';
+  G.ap=['Calculeu la resistència equivalent del circuit.','Calculeu la intensitat que subministra la font.','Calculeu la tensió en borns de cada resistència.','Calculeu la potència que dissipa cada resistència i la que entrega la font.'];
+  G.last='Indiqueu quina resistència dissipa més potència i justifiqueu per què.';
+  G.lastSol='La de més resistència, R<sub>'+(imax+1)+'</sub>: en sèrie totes tenen la mateixa I i P = R·I², per tant dissipa més la més gran.';
+  G.Pf=U*I}
+
+ else if(type==='paral'){const n=o.n,R=[o.R1,o.R2,o.R3,o.R4].slice(0,n),xb=lin(260,680,n);
+  const Rp=1/R.reduce((a,v)=>a+1/v,0),I=U/(Rp+r),Ub=U-r*I,Ik=R.map(v=>Ub/v);G.cur.I=I;
+  G.segs.push(seg([XS,YB],[XS,YT],'I'),seg([XS,YT],[xb[0],YT],'I'),seg([xb[0],YB],[XS,YB],'I'));
+  for(let k=0;k<n;k++){G.cur['I'+(k+1)]=Ik[k];G.segs.push(seg([xb[k],YT],[xb[k],YB],'I'+(k+1)));
+   if(k<n-1){const key='S'+k;G.cur[key]=Ik.slice(k+1).reduce((a,b)=>a+b,0);G.segs.push(seg([xb[k],YT],[xb[k+1],YT],key),seg([xb[k+1],YB],[xb[k],YB],key))}
+   G.comps.push({t:'R',x:xb[k],y:YM,o:'v',lab:plainR(k+1,R[k])})}
+  G.comps.push(...srcComps(o,L()));
+  G.steps.push('En paral·lel: 1/R<sub>eq</sub> = '+R.map((v,i)=>'1/'+sub('R',i+1)).join(' + ')+' = '+R.map(v=>'1/'+nn(v)).join(' + ')+' = '+f4(1/Rp)+' Ω⁻¹ → '+RES('R<sub>eq</sub> = '+f4(Rp)+' Ω'));
+  genSteps(Rp,I);
+  G.steps.push('Totes tenen la mateixa tensió ('+f4(Ub)+' V). Intensitats: '+R.map((v,i)=>sub('I',i+1)+' = '+f4(Ub)+' / '+nn(v)+' = '+RES(f4(Ik[i])+' A')).join(' · '));
+  G.steps.push('Comprovació: '+Ik.map(f4).join(' + ')+' = '+f4(Ik.reduce((a,b)=>a+b,0))+' A = I ✔');
+  R.forEach((v,i)=>G.rows.push(['R'+(i+1),f4(Ub)+' V',f4(Ik[i])+' A',f4(Ub*Ik[i])+' W']));fontRows(I);
+  G.enun='Un circuit està format per '+dadesFont+' i '+n+' resistències connectades en paral·lel: '+R.map((v,i)=>rlab(i+1,v)).join(', ')+'.';
+  G.ap=['Calculeu la resistència equivalent del circuit.','Calculeu la intensitat total que subministra la font.','Calculeu la intensitat que circula per cada resistència.','Calculeu la potència que dissipa cada resistència i la que entrega la font.'];
+  const Rr=R.slice(0,n-1),Rp2=1/Rr.reduce((a,v)=>a+1/v,0),I2=U/(Rp2+r);
+  G.last='Si es desconnecta R<sub>'+n+'</sub>, calculeu la nova intensitat total.';
+  G.lastSol='Sense R<sub>'+n+'</sub>: R<sub>eq</sub> = '+f4(Rp2)+' Ω → I = '+nn(U)+' / '+f4(Rp2+r)+' = '+RES(f4(I2)+' A')+' (disminueix: hi ha un camí menys per al corrent).';
+  G.Pf=U*I}
+
+ else if(type==='mixtA'){const N=400,X3=620,{R1,R2,R3}=o;
+  const Rp=1/(1/R2+1/R3),Req=R1+Rp,I=U/(Req+r),Up=Rp*I,I2=Up/R2,I3=Up/R3;Object.assign(G.cur,{I,I2,I3});
+  G.segs.push(seg([XS,YB],[XS,YT],'I'),seg([XS,YT],[N,YT],'I'),seg([N,YT],[X3,YT],'I3'),seg([N,YT],[N,YB],'I2'),seg([X3,YT],[X3,YB],'I3'),seg([X3,YB],[N,YB],'I3'),seg([N,YB],[XS,YB],'I'));
+  G.comps.push(...srcComps(o,L()),{t:'R',x:240,y:YT,o:'h',lab:plainR(1,R1)},{t:'R',x:N,y:YM,o:'v',lab:plainR(2,R2)},{t:'R',x:X3,y:YM,o:'v',lab:plainR(3,R3)});G.nodes=[[N,YT],[N,YB]];
+  G.steps.push('Paral·lel: 1/R<sub>p</sub> = 1/'+nn(R2)+' + 1/'+nn(R3)+' = '+f4(1/R2+1/R3)+' Ω⁻¹ → R<sub>p</sub> = '+f4(Rp)+' Ω');
+  G.steps.push('Sèrie amb R₁: R<sub>eq</sub> = '+nn(R1)+' + '+f4(Rp)+' = '+RES(f4(Req)+' Ω'));
+  genSteps(Req,I);
+  G.steps.push('Tensió de R₁: U₁ = R₁·I = '+nn(R1)+' · '+f4(I)+' = '+f4(R1*I)+' V · Tensió del paral·lel: U<sub>p</sub> = R<sub>p</sub>·I = '+f4(Rp)+' · '+f4(I)+' = '+RES(f4(Up)+' V'));
+  G.steps.push('I₂ = '+f4(Up)+' / '+nn(R2)+' = '+RES(f4(I2)+' A')+' · I₃ = '+f4(Up)+' / '+nn(R3)+' = '+RES(f4(I3)+' A')+' · Comprovació: '+f4(I2)+' + '+f4(I3)+' = '+f4(I2+I3)+' A ✔');
+  G.rows.push(['R1',f4(R1*I)+' V',f4(I)+' A',f4(R1*I*I)+' W'],['R2',f4(Up)+' V',f4(I2)+' A',f4(Up*I2)+' W'],['R3',f4(Up)+' V',f4(I3)+' A',f4(Up*I3)+' W']);fontRows(I);
+  G.enun='En el circuit de la figura, '+dadesFont+' alimenta una resistència '+rlab(1,R1)+' connectada en sèrie amb el paral·lel de '+rlab(2,R2)+' i '+rlab(3,R3)+'.';
+  G.ap=['Calculeu la resistència equivalent del circuit.','Calculeu la intensitat que subministra la font.','Calculeu la tensió en borns del paral·lel.','Calculeu la intensitat que circula per R<sub>2</sub> i per R<sub>3</sub>.'];
+  G.last='Calculeu la potència que entrega la font i comproveu el balanç de potències.';
+  const pr=R1*I*I+Up*I2+Up*I3+r*I*I;G.lastSol='P = '+(r>0?'ε':'U')+'·I = '+nn(U)+' · '+f4(I)+' = '+RES(f4(U*I)+' W')+' · Suma de consums: '+f4(pr)+' W ✔';G.Pf=U*I}
+
+ else if(type==='mixtB'){const N=380,X3=620,{R1,R2,R3}=o;
+  const R12=R1+R2,Rp=1/(1/R12+1/R3),I=U/(Rp+r),Ub=U-r*I,I12=Ub/R12,I3=Ub/R3;Object.assign(G.cur,{I,I12,I3});
+  G.segs.push(seg([XS,YB],[XS,YT],'I'),seg([XS,YT],[N,YT],'I'),seg([N,YT],[X3,YT],'I3'),seg([N,YT],[N,YB],'I12'),seg([X3,YT],[X3,YB],'I3'),seg([X3,YB],[N,YB],'I3'),seg([N,YB],[XS,YB],'I'));
+  G.comps.push(...srcComps(o,L()),{t:'R',x:N,y:125,o:'v',lab:plainR(1,R1)},{t:'R',x:N,y:235,o:'v',lab:plainR(2,R2)},{t:'R',x:X3,y:YM,o:'v',lab:plainR(3,R3)});G.nodes=[[N,YT],[N,YB]];
+  G.steps.push('Branca 1 (sèrie): R<sub>12</sub> = '+nn(R1)+' + '+nn(R2)+' = '+f4(R12)+' Ω');
+  G.steps.push('Paral·lel amb R₃: 1/R<sub>eq</sub> = 1/'+f4(R12)+' + 1/'+nn(R3)+' = '+f4(1/R12+1/R3)+' Ω⁻¹ → '+RES('R<sub>eq</sub> = '+f4(Rp)+' Ω'));
+  genSteps(Rp,I);
+  G.steps.push('Les dues branques tenen '+f4(Ub)+' V: I<sub>12</sub> = '+f4(Ub)+' / '+f4(R12)+' = '+RES(f4(I12)+' A')+' · I₃ = '+f4(Ub)+' / '+nn(R3)+' = '+RES(f4(I3)+' A'));
+  G.steps.push('Tensions de la branca 1: U₁ = '+nn(R1)+' · '+f4(I12)+' = '+RES(f4(R1*I12)+' V')+' · U₂ = '+nn(R2)+' · '+f4(I12)+' = '+RES(f4(R2*I12)+' V'));
+  G.rows.push(['R1',f4(R1*I12)+' V',f4(I12)+' A',f4(R1*I12*I12)+' W'],['R2',f4(R2*I12)+' V',f4(I12)+' A',f4(R2*I12*I12)+' W'],['R3',f4(Ub)+' V',f4(I3)+' A',f4(Ub*I3)+' W']);fontRows(I);
+  G.enun='En el circuit de la figura, '+dadesFont+' alimenta dues branques en paral·lel: una amb '+rlab(1,R1)+' i '+rlab(2,R2)+' en sèrie, i l\'altra amb '+rlab(3,R3)+'.';
+  G.ap=['Calculeu la resistència equivalent del circuit.','Calculeu la intensitat total que subministra la font.','Calculeu la intensitat de cada branca.','Calculeu la tensió en borns de R<sub>1</sub> i de R<sub>2</sub>.'];
+  G.last='Calculeu la potència que entrega la font.';G.lastSol='P = '+nn(U)+' · '+f4(I)+' = '+RES(f4(U*I)+' W');G.Pf=U*I}
+
+ else if(type==='linia'){const XR=640,{d,S,rho}=o;let R=o.R;
+  if(o.rmode==='P')R=U*U/o.Pn;
+  const L2=2*d,RL=rho*L2/S,I=U/(RL+R),Ur=R*I,dU=RL*I,Pr=R*I*I,PL=RL*I*I,eta=Pr/(Pr+PL)*100;G.cur.I=I;
+  G.segs.push(seg([XS,YB],[XS,YT],'I'),seg([XS,YT],[XR,YT],'I'),seg([XR,YT],[XR,YB],'I'),seg([XR,YB],[XS,YB],'I'));
+  G.comps.push({t:'U',x:XS,y:YM,lab:'U = '+nn(U)+' V'},{t:'R',x:360,y:YT,o:'h',s:1,lab:'Rₗ/2 = '+f4(RL/2)+' Ω'},{t:'R',x:360,y:YB,o:'h',s:1,lab:'Rₗ/2'},{t:'R',x:XR,y:YM,o:'v',lab:'R = '+f4(R)+' Ω'});
+  G.dim='d = '+nn(d)+' m · S = '+nn(S)+' mm²';
+  if(o.rmode==='P')G.steps.push('Resistència del receptor: P = U²/R → R = U²/P = '+nn(U)+'² / '+nn(o.Pn)+' = '+RES(f4(R)+' Ω'));
+  G.steps.push('Longitud de cable (anada i tornada): L = 2·d = 2 · '+nn(d)+' = '+f4(L2)+' m');
+  G.steps.push('R<sub>L</sub> = ρ·L/S = '+nn(rho)+' · '+f4(L2)+' / '+nn(S)+' = '+RES(f4(RL)+' Ω'));
+  G.steps.push('I = U / (R + R<sub>L</sub>) = '+nn(U)+' / '+f4(R+RL)+' = '+RES(f4(I)+' A'));
+  G.steps.push('U<sub>receptor</sub> = R·I = '+f4(R)+' · '+f4(I)+' = '+RES(f4(Ur)+' V')+' · ΔU = R<sub>L</sub>·I = '+f4(dU)+' V = '+RES(f4(dU/U*100)+' %'));
+  G.steps.push('P<sub>receptor</sub> = R·I² = '+RES(f4(Pr)+' W')+' · P<sub>pèrdues</sub> = R<sub>L</sub>·I² = '+RES(f4(PL)+' W'));
+  G.steps.push('η = P<sub>receptor</sub> / (P<sub>receptor</sub> + P<sub>pèrdues</sub>) = '+f4(Pr)+' / '+f4(Pr+PL)+' = '+RES(f4(eta)+' %'));
+  G.rows.push(['Receptor',f4(Ur)+' V',f4(I)+' A',f4(Pr)+' W'],['Línia (R_L)',f4(dU)+' V',f4(I)+' A',f4(PL)+' W'],['Quadre',nn(U)+' V',f4(I)+' A',f4(U*I)+' W (entrega)']);
+  const matTxt=o.mat==='0.0171'?'coure':o.mat==='0.0282'?'alumini':'un material';
+  G.enun='Un receptor '+(o.rmode==='P'?'de '+nn(o.Pn)+' W a '+nn(U)+' V':'resistiu de '+f4(R)+' Ω')+' està situat a '+nn(d)+' m del quadre elèctric, que dona '+nn(U)+' V. S\'alimenta amb una mànega de dos conductors de '+matTxt+' (ρ = '+nn(rho)+' Ω·mm²/m) de '+nn(S)+' mm² de secció. Considereu la resistència del receptor constant.';
+  G.ap=[(o.rmode==='P'?'Calculeu la resistència del receptor i la de la línia.':'Calculeu la resistència de la línia.'),'Calculeu la intensitat que circula pel circuit.','Calculeu la tensió en borns del receptor i la caiguda de tensió a la línia, en percentatge.','Calculeu la potència que consumeix el receptor i la que es perd a la línia.'];
+  G.last='Calculeu el rendiment de la línia.';G.lastSol='';G.Pf=Pr;G.noR=true}
+
+ else if(type==='kirch'){const X1=120,X2=380,X3=640,{E1,E2,R1,R2,R3}=o;
+  const det=(R1+R3)*(R2+R3)-R3*R3,i1=(E1*(R2+R3)-R3*E2)/det,i2=((R1+R3)*E2-R3*E1)/det,i3=i1+i2;Object.assign(G.cur,{I1:i1,I2:i2,I3:i3});
+  G.segs.push(seg([X1,YB],[X1,YT],'I1'),seg([X1,YT],[X2,YT],'I1'),seg([X3,YB],[X3,YT],'I2'),seg([X3,YT],[X2,YT],'I2'),seg([X2,YT],[X2,YB],'I3'),seg([X2,YB],[X1,YB],'I1'),seg([X2,YB],[X3,YB],'I2'));
+  G.comps.push({t:'U',x:X1,y:240,lab:'ε₁ = '+nn(E1)+' V'},{t:'U',x:X3,y:240,lab:'ε₂ = '+nn(E2)+' V',right:1},{t:'R',x:X1,y:125,o:'v',lab:plainR(1,R1)},{t:'R',x:X3,y:125,o:'v',lab:plainR(2,R2),right:1},{t:'R',x:X2,y:YM,o:'v',lab:plainR(3,R3)});G.nodes=[[X2,YT],[X2,YB]];
+  G.steps.push('Sentits triats: I₁ i I₂ pugen per les fonts; I₃ baixa per R₃.');
+  G.steps.push('Nus superior: I₁ + I₂ = I₃');
+  G.steps.push('Malla 1: '+nn(E1)+' = '+nn(R1)+'·I₁ + '+nn(R3)+'·I₃ · Malla 2: '+nn(E2)+' = '+nn(R2)+'·I₂ + '+nn(R3)+'·I₃');
+  G.steps.push('Substituint I₃: '+nn(E1)+' = '+nn(R1+R3)+'·I₁ + '+nn(R3)+'·I₂ i '+nn(E2)+' = '+nn(R3)+'·I₁ + '+nn(R2+R3)+'·I₂');
+  G.steps.push('Resolent el sistema: '+RES('I₁ = '+f4(i1)+' A')+' '+RES('I₂ = '+f4(i2)+' A')+' '+RES('I₃ = '+f4(i3)+' A'));
+  [['I₁',i1],['I₂',i2],['I₃',i3]].forEach(a=>{if(a[1]<-1e-9)G.steps.push(a[0]+' és negativa: el sentit real és el contrari del triat.')});
+  const p1=E1*i1,p2=E2*i2,pr=R1*i1*i1+R2*i2*i2+R3*i3*i3;
+  G.steps.push('Potències de les fonts: P(ε₁) = '+f4(p1)+' W ('+(p1>=0?'generador':'receptor')+') · P(ε₂) = '+f4(p2)+' W ('+(p2>=0?'generador':'receptor')+') · Balanç: '+f4(p1+p2)+' W = '+f4(pr)+' W ✔');
+  G.rows.push(['R1',f4(R1*i1)+' V',f4(i1)+' A',f4(R1*i1*i1)+' W'],['R2',f4(R2*i2)+' V',f4(i2)+' A',f4(R2*i2*i2)+' W'],['R3',f4(R3*i3)+' V',f4(i3)+' A',f4(R3*i3*i3)+' W'],['ε₁',nn(E1)+' V',f4(i1)+' A',f4(p1)+' W'],['ε₂',nn(E2)+' V',f4(i2)+' A',f4(p2)+' W']);
+  G.enun='Un circuit de dues malles té, a la branca esquerra, una font ε₁ = '+nn(E1)+' V en sèrie amb '+rlab(1,R1)+'; a la branca dreta, una font ε₂ = '+nn(E2)+' V en sèrie amb '+rlab(2,R2)+', i a la branca central, '+rlab(3,R3)+'. Els pols positius de les dues fonts estan connectats al nus superior.';
+  G.ap=['Plantegeu l\'equació del nus superior i les equacions de les dues malles.','Calculeu I<sub>1</sub>, I<sub>2</sub> i I<sub>3</sub> i indiqueu-ne el sentit real.','Calculeu la potència de cada font, digueu si actua com a generador o com a receptor i comproveu el balanç.'];
+  G.pts=[0.75,1,0.75];G.Pf=0}
+
+ // energia i cost
+ if(type!=='kirch'&&o.t>0){const P=G.Pf,E=P/1000*o.t,cost=E*o.preu;
+  G.steps.push('Energia en '+nn(o.t)+' h: E = P·t = '+f4(P/1000)+' kW · '+nn(o.t)+' h = '+RES(f4(E)+' kWh')+' = '+f4(E*3.6)+' MJ · Cost = '+f4(E)+' · '+nn(o.preu)+' = '+RES(f4(cost)+' €'));
+  G.energ='Si el circuit funciona '+nn(o.t)+' h, calculeu l\'energia '+(type==='linia'?'que consumeix el receptor':'que entrega la font')+', en kWh, i el cost si el preu és '+nn(o.preu)+' €/kWh.'}
+ if(G.lastSol)G.steps.splice(G.energ?G.steps.length-1:G.steps.length,0,G.lastSol);
+ if(G.last)G.ap.push(G.last);
+ if(G.energ)G.ap.push(G.energ);
+ return G}
+
+/* ---------- dibuix 2D ---------- */
+const svg=$('c');let DOTS=[],SEGS=[],CUR={},ph=0;
+function el(n,a,p,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e}
+function draw(G){svg.innerHTML='';const W=el('g',{stroke:'currentColor','stroke-width':3,fill:'none','stroke-linecap':'round'},svg);
+ G.segs.forEach(s=>el('line',{x1:s.a[0],y1:s.a[1],x2:s.b[0],y2:s.b[1]},W));
+ const DG=el('g',{},svg);
+ (G.nodes||[]).forEach(p=>el('circle',{cx:p[0],cy:p[1],r:5.5,fill:'currentColor'},svg));
+ G.comps.forEach(c=>{
+  if(c.t==='U'){el('rect',{x:c.x-26,y:c.y-18,width:52,height:36,fill:'var(--card)'},svg);
+   el('line',{x1:c.x-22,x2:c.x+22,y1:c.y-7,y2:c.y-7,stroke:'currentColor','stroke-width':3},svg);
+   el('line',{x1:c.x-12,x2:c.x+12,y1:c.y+7,y2:c.y+7,stroke:'currentColor','stroke-width':7},svg);
+   el('text',{x:c.x+(c.right?-30:28),y:c.y-12,fill:'var(--ok)','font-size':17,'font-weight':700,'text-anchor':c.right?'end':'start'},svg,'+');
+   el('text',{x:c.right?c.x+32:c.x-32,y:c.y+6,'text-anchor':c.right?'start':'end',fill:'currentColor','font-size':19,'font-weight':600},svg,c.lab)}
+  else{const L=c.s?44:72,T=c.s?16:24;
+   if(c.o==='h'){el('rect',{x:c.x-L/2,y:c.y-T/2,width:L,height:T,fill:'var(--card)',stroke:'currentColor','stroke-width':3,rx:2},svg);
+    el('text',{x:c.x,y:c.y-T/2-8,'text-anchor':'middle',fill:'currentColor','font-size':c.s?15:18,'font-weight':600},svg,c.lab)}
+   else{el('rect',{x:c.x-T/2,y:c.y-L/2,width:T,height:L,fill:'var(--card)',stroke:'currentColor','stroke-width':3,rx:2},svg);
+    el('text',{x:c.right?c.x+T/2+8:c.x+T/2+8,y:c.y+5,fill:'currentColor','font-size':c.s?15:18,'font-weight':600},svg,c.lab)}}});
+ if(G.dim){el('line',{x1:150,y1:30,x2:570,y2:30,stroke:'currentColor','stroke-width':1.2,'stroke-dasharray':'4 4'},svg);el('text',{x:360,y:22,'text-anchor':'middle',fill:'currentColor','font-size':17},svg,G.dim)}
+ // etiquetes d'intensitat
+ const shown={};G.segs.forEach(s=>{const k=s.c;if(shown[k]||/^S/.test(k))return;shown[k]=1;
+  const vx=s.a[0]===s.b[0];const mx=(s.a[0]+s.b[0])/2,my=(s.a[1]+s.b[1])/2;let x,y;
+  if(vx){x=s.a[0]+16;y=Math.max(s.a[1],s.b[1])-22}else{x=mx;y=s.a[1]+22}
+  if(k==='I'&&!vx){x=(s.a[0]+s.b[0])/2+(type==='linia'?-140:0);y=s.a[1]+24}
+  el('text',{x:x,y:y,fill:'#2f7cb0','font-size':16,'font-weight':700,'text-anchor':vx?'start':'middle'},svg,k.replace(/I(\d+)/,'I$1').replace('I12','I₁₂').replace(/I(\d)/,(m,d)=>'I'+'₀₁₂₃₄'[d])+' = '+f4(G.cur[k])+' A')});
+ DOTS=[];SEGS=G.segs;CUR=G.cur;
+ G.segs.forEach((s,i)=>{const L=Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1]),n=Math.max(2,Math.round(L/34));for(let j=0;j<n;j++)DOTS.push({i,o:j/n,L,c:el('circle',{r:4.4,fill:'#f5a524',stroke:'var(--card)','stroke-width':1.2},DG)})})}
+let last=0;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tick(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!reduce)ph+=dt;
+ const maxI=Math.max(1e-9,...Object.values(CUR).map(Math.abs)),k=60/maxI;
+ DOTS.forEach(d=>{const s=SEGS[d.i],I=CUR[s.c]||0;let u=((d.o+ph*I*k/d.L)%1+1)%1;d.c.setAttribute('cx',s.a[0]+(s.b[0]-s.a[0])*u);d.c.setAttribute('cy',s.a[1]+(s.b[1]-s.a[1])*u);d.c.setAttribute('opacity',Math.abs(I)<1e-6?.2:1)});
+ if(V3.on&&V3.ready)V3.render();requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* ---------- sortida ---------- */
+let Gc=null;
+function ptsFor(n){return n===3?[0.75,1,0.75]:n===4?[0.5,0.5,0.75,0.75]:n===6?[0.5,0.5,0.5,0.25,0.25,0.5]:Array(n).fill(2.5/n)}
+function calc(){const {o,bad}=read();if(bad.length){$('err').textContent='Revisa: '+bad.join(', ')+'.';return}$('err').textContent='';
+ V=o;const G=build(o);Gc=G;draw(G);
+ const lv=LV[G.lvl];$('lvl').innerHTML='<span class="lvl '+lv[0]+'">'+lv[1]+'</span>';
+ const pts=G.pts||ptsFor(G.ap.length);
+ $('enun').innerHTML='<p>'+G.enun+'</p><ol class="ap" type="a">'+G.ap.map((a,i)=>'<li>'+a+' <span class="pts">['+nn(pts[i])+' punt'+(pts[i]===1?'':'s')+']</span></li>').join('')+'</ol>';
+ $('sol').innerHTML=G.steps.map(s=>'<div class="step">'+s+'</div>').join('');
+ $('tab').innerHTML='<table class="ftab"><tr><th>Element</th><th>Tensió</th><th>Intensitat</th><th>Potència</th></tr>'+G.rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>';
+ if(V3.ready)V3.rebuild()}
+
+/* ---------- vista 3D ---------- */
+const V3={ready:false,on:false};const CDN='https://cdn.jsdelivr.net/npm/three@0.128.0/';
+function load(src,ok,bad){const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)}
+function ensure(cb){const m=$('v3msg');if(window.THREE&&THREE.OrbitControls){cb();return}m.textContent='Carregant el motor 3D…';
+ const bad=()=>{m.textContent='No s\'ha pogut carregar el motor 3D (cal connexió a internet). Pots fer servir l\'esquema.'};
+ load(CDN+'build/three.min.js',()=>load(CDN+'examples/js/controls/OrbitControls.js',()=>{m.textContent='';cb()},bad),bad)}
+function init3d(){const T=THREE,host=$('v3c'),w=host.clientWidth||600,h=host.clientHeight||380;
+ const rd=new T.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.setSize(w,h);rd.shadowMap.enabled=true;host.appendChild(rd.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,w/h,.1,100);cam.position.set(0,7.6,8.8);const fit=()=>{const a=cam.aspect,k=Math.max(1,1.7/a);cam.position.set(0,7.6*k,8.8*k)};
+ const ctl=new T.OrbitControls(cam,rd.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.47;ctl.minDistance=5;ctl.maxDistance=22;
+ sc.add(new T.AmbientLight(0xffffff,.7));const dl=new T.DirectionalLight(0xffffff,.75);dl.position.set(5,10,6);dl.castShadow=true;const sh=dl.shadow.camera;sh.left=-9;sh.right=9;sh.top=7;sh.bottom=-7;sc.add(dl);
+ const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o||{}));
+ const bd=new T.Mesh(new T.BoxGeometry(14,.4,7.6),M(0xb08a5a,{roughness:.85}));bd.position.y=-.2;bd.receiveShadow=true;sc.add(bd);
+ const mt=new T.Mesh(new T.BoxGeometry(13.2,.04,6.8),M(0x2f6b4f,{roughness:.9}));mt.position.y=.02;mt.receiveShadow=true;sc.add(mt);
+ const YW=.26,wm=M(0xcfd5dc,{metalness:.6,roughness:.35}),W3=(x,y)=>new T.Vector3((x-380)/50,YW,(y-180)/50);
+ let grp=new T.Group();sc.add(grp);let d3=[];const dm=new T.MeshBasicMaterial({color:0xf5a524});
+ function cyl(a,b,r,m,g){const d=new T.Vector3().subVectors(b,a),L=d.length(),c=new T.Mesh(new T.CylinderGeometry(r,r,L,14),m);c.position.copy(a).add(b).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());c.castShadow=true;g.add(c);return c}
+ function label(g,t,col,pos){const cv=document.createElement('canvas');cv.width=360;cv.height=96;const c=cv.getContext('2d');c.fillStyle='rgba(255,255,255,.93)';c.strokeStyle=col;c.lineWidth=3;c.beginPath();if(c.roundRect)c.roundRect(4,12,352,72,14);else c.rect(4,12,352,72);c.fill();c.stroke();c.fillStyle=col;c.font='700 34px system-ui,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,180,50);
+  const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),transparent:true,depthTest:false}));sp.scale.set(2.2,.59,1);sp.renderOrder=5;sp.position.copy(pos);g.add(sp)}
+ const bandC=[0x7a3e12,0x111111,0xd23b2b,0xd4af37];
+ V3.rebuild=function(){sc.remove(grp);grp=new T.Group();sc.add(grp);d3=[];const G=Gc;if(!G)return;
+  G.segs.forEach(s=>cyl(W3(...s.a),W3(...s.b),.06,wm,grp));
+  (G.nodes||[]).forEach(p=>{const m=new T.Mesh(new T.SphereGeometry(.15,14,10),M(0x37414f));m.position.copy(W3(...p));grp.add(m)});
+  G.comps.forEach(c=>{const g=new T.Group(),p=W3(c.x,c.y);
+   if(c.t==='U'){const b=new T.Mesh(new T.CylinderGeometry(.34,.34,1.1,24),M(0x1d4e89));b.castShadow=true;g.add(b);const pl=new T.Mesh(new T.CylinderGeometry(.35,.35,.26,24),M(0xd23b2b));pl.position.y=-.5;g.add(pl);g.rotation.x=Math.PI/2;g.position.copy(p);g.position.y+=.08;grp.add(g);
+    label(grp,c.lab,'#1a8a4a',new T.Vector3(p.x+(c.right?1.6:-1.6),1,p.z))}
+   else{const L=c.s?.9:1.4,b=new T.Mesh(new T.CylinderGeometry(c.s?.17:.24,c.s?.17:.24,L,20),M(c.s?0x8a8f98:0xdcc9a0));b.castShadow=true;g.add(b);
+    if(!c.s)for(let k=0;k<4;k++){const bb=new T.Mesh(new T.CylinderGeometry(.252,.252,.08,20),M(bandC[k]));bb.position.y=-L*.32+k*L*.16;g.add(bb)}
+    if(c.o==='h')g.rotation.z=Math.PI/2;else g.rotation.x=Math.PI/2;g.position.copy(p);grp.add(g);
+    label(grp,c.lab.replace(/<[^>]+>/g,''),'#1c2430',c.o==='h'?new T.Vector3(p.x,1,p.z-.75):new T.Vector3(p.x+1.5,1,p.z))}});
+  G.segs.forEach((s,i)=>{const L=Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1]),n=Math.max(2,Math.round(L/34));for(let j=0;j<n;j++){const m=new T.Mesh(new T.SphereGeometry(.09,10,8),dm);grp.add(m);d3.push({i,o:j/n,L,m})}})};
+ V3.render=function(){const maxI=Math.max(1e-9,...Object.values(CUR).map(Math.abs)),k=60/maxI;
+  d3.forEach(d=>{const s=SEGS[d.i];if(!s)return;const I=CUR[s.c]||0,u=((d.o+ph*I*k/d.L)%1+1)%1;d.m.position.copy(W3(s.a[0]+(s.b[0]-s.a[0])*u,s.a[1]+(s.b[1]-s.a[1])*u));d.m.visible=Math.abs(I)>1e-6});ctl.update();rd.render(sc,cam)};
+ V3.resize=()=>{const a=host.clientWidth,b=host.clientHeight;if(!a||!b)return;rd.setSize(a,b);cam.aspect=a/b;cam.updateProjectionMatrix();if(!V3.moved)fit()};rd.domElement.addEventListener('pointerdown',()=>{V3.moved=true});
+ addEventListener('resize',V3.resize);V3.ready=true;V3.rebuild()}
+function view(v){const is3=v==='3d';$('vEsq').setAttribute('aria-pressed',!is3);$('v3d').setAttribute('aria-pressed',is3);svg.style.display=is3?'none':'block';$('v3w').hidden=!is3;
+ if(!is3){V3.on=false;return}ensure(()=>{if(!V3.ready)init3d();V3.on=true;V3.resize()})}
+$('vEsq').onclick=()=>view('esq');$('v3d').onclick=()=>view('3d');
+
+/* ---------- tipus, enllaç, còpia ---------- */
+function setType(t,keep){type=t;document.querySelectorAll('#types .tg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));buildForm(keep);calc()}
+Object.keys(TYPES).forEach(k=>{const b=document.createElement('button');b.className='tg';b.dataset.t=k;b.innerHTML=TYPES[k].nom;b.onclick=()=>setType(k);$('types').appendChild(b)});
+$('bCalc').onclick=calc;
+$('bLink').onclick=()=>{const vals={};$('form').querySelectorAll('input,select').forEach(e=>vals[e.id.slice(2)]=e.value);
+ const url=location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify({t:type,v:vals}));
+ try{history.replaceState(null,'',url)}catch(e){}
+ const done=()=>{$('linkMsg').textContent='Enllaç copiat. Qui l\'obri veurà aquest mateix exercici.'};
+ if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,()=>{$('linkMsg').textContent=url});else $('linkMsg').textContent=url};
+$('bCopy').onclick=()=>{const t=$('enun').innerText;if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{$('bCopy').textContent='Copiat ✔';setTimeout(()=>$('bCopy').textContent='Copia l\'enunciat',1500)})};
+$('bPrint').onclick=()=>{$('solBox').open=true;$('tabBox').open=true;window.print()};
+let start='mixtA',keep=null;
+try{if(location.hash.length>1){const d=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(TYPES[d.t]){start=d.t;keep=d.v}}}catch(e){}
+setType(start,keep);
+}
+</script>
+</body>
+</html>
