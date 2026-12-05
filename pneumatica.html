@@ -47,16 +47,37 @@
 
 <h3>1.3 Cilindres</h3>
 <div class="card">
-<svg class="fig" viewBox="0 0 520 150" width="520" role="img" aria-label="Cilindre de doble efecte: èmbol de diàmetre D, tija de diàmetre d i cursa c">
- <g stroke="currentColor" stroke-width="2.4" fill="none">
-  <rect x="42" y="37" width="108" height="66" fill="#cfe5f7" stroke="none"/><rect x="40" y="35" width="260" height="70"/><rect x="150" y="38" width="16" height="64" fill="#37414f"/><line x1="166" y1="70" x2="420" y2="70" stroke-width="12"/>
-  <line x1="70" y1="105" x2="70" y2="125"/><line x1="270" y1="105" x2="270" y2="125"/>
+<svg class="fig" viewBox="0 0 690 250" width="690" role="img" aria-label="Cilindre de doble efecte: èmbol de diàmetre D, tija de diàmetre d i cursa c">
+ <defs><marker id="cA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+ <marker id="cB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#215f89"/></marker></defs>
+ <!-- cambres -->
+ <rect x="82" y="72" width="138" height="76" fill="#9cc6e6"/>
+ <rect x="236" y="72" width="222" height="76" fill="#e8f2fa"/>
+ <!-- camisa -->
+ <rect x="80" y="70" width="380" height="80" fill="none" stroke="currentColor" stroke-width="3"/>
+ <rect x="72" y="66" width="10" height="88" fill="#8a8a8a" stroke="currentColor" stroke-width="1.5"/><rect x="458" y="66" width="10" height="88" fill="#8a8a8a" stroke="currentColor" stroke-width="1.5"/>
+ <!-- èmbol i tija -->
+ <rect x="220" y="72" width="16" height="76" fill="#37414f"/>
+ <rect x="236" y="102" width="330" height="16" fill="#555" stroke="currentColor" stroke-width="1"/>
+ <!-- entrades -->
+ <path d="M110,190 V152" stroke="#215f89" stroke-width="3" fill="none" marker-end="url(#cB)"/><path d="M430,190 V152" stroke="#215f89" stroke-width="3" fill="none" marker-end="url(#cB)"/>
+ <g font-size="13" fill="currentColor" text-anchor="middle">
+  <text x="110" y="206">entrada A</text><text x="110" y="221" font-size="11" fill="var(--mute)">(avanç)</text>
+  <text x="430" y="206">entrada B</text><text x="430" y="221" font-size="11" fill="var(--mute)">(retrocés)</text>
+  <text x="151" y="105" font-weight="700" fill="#17435f">cambra</text><text x="151" y="121" font-weight="700" fill="#17435f">posterior</text><text x="151" y="138" fill="#17435f">S</text>
+  <text x="347" y="88" font-weight="700" fill="#17435f">cambra anterior</text><text x="347" y="140" fill="#17435f">S − s</text>
+  <text x="228" y="168" font-size="12">èmbol</text>
  </g>
- <g fill="currentColor" font-size="14" font-family="system-ui,sans-serif">
-  <text x="90" y="28">cambra posterior (S)</text><text x="200" y="28">cambra anterior (S − s)</text>
-  <text x="430" y="75">tija (d)</text><text x="20" y="75">D</text><text x="140" y="142">cursa c</text>
-  <text x="60" y="140">entrada</text><text x="250" y="140">entrada</text>
- </g>
+ <!-- cota D -->
+ <path d="M46,72 V148" stroke="currentColor" stroke-width="1.4" marker-start="url(#cA)" marker-end="url(#cA)"/><path d="M40,70 H72 M40,150 H72" stroke="currentColor" stroke-width="1"/>
+ <text x="30" y="115" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">D</text>
+ <!-- cota d -->
+ <path d="M590,102 V118" stroke="currentColor" stroke-width="1.4"/><path d="M590,84 V100 M590,136 V120" stroke="currentColor" stroke-width="1.4" marker-end="url(#cA)"/><path d="M566,102 H596 M566,118 H596" stroke="currentColor" stroke-width="1"/>
+ <text x="604" y="115" font-size="15" font-weight="700" fill="currentColor">d (tija)</text>
+ <!-- cota cursa -->
+ <path d="M228,40 V64 M450,40 V64" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+ <path d="M230,46 H448" stroke="#c0392b" stroke-width="1.6" marker-start="url(#cA)" marker-end="url(#cA)"/>
+ <text x="339" y="38" font-size="14" font-weight="700" fill="#c0392b" text-anchor="middle">cursa c</text>
 </svg>
 <ul>
 <li><b>Simple efecte</b>: l'aire només empeny en un sentit; torna amb una molla. <span class="f">F<sub>avanç</sub> = p·S − F<sub>molla</sub></span>.</li>
