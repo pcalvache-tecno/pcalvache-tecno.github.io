@@ -132,10 +132,11 @@
 </div>
 
 <div class="card"><h3 style="margin-top:0">Exemple 2. Freqüència de ressonància <span class="lvl b">bàsic</span></h3>
-<p>Un circuit RLC sèrie té L = 100 mH i C = 100 µF. A quina freqüència entra en ressonància?</p>
-<div class="step"><span class="k">Unitats:</span> L = 0,1 H · C = 100·10⁻⁶ F = 10⁻⁴ F</div>
-<div class="step"><span class="k">Fórmula:</span> f<sub>0</sub> = 1/(2·π·√(L·C)) = 1/(2·π·√(0,1·10⁻⁴)) = 1/(2·π·0,003162) → <span class="res">f₀ = 50,33 Hz</span></div>
-<div class="step"><span class="k">Interpretació:</span> a 50,33 Hz, X<sub>L</sub> = X<sub>C</sub> = 31,62 Ω i la impedància és només R.</div>
+<p>Un circuit RLC sèrie té L = 150 mH i C = 47 µF. A quina freqüència entra en ressonància?</p>
+<div class="step"><span class="k">Unitats:</span> L = 0,15 H · C = 47·10⁻⁶ F</div>
+<div class="step"><span class="k">Producte L·C:</span> 0,15 · 47·10⁻⁶ = 7,05·10⁻⁶ → √(7,05·10⁻⁶) = 0,002655</div>
+<div class="step"><span class="k">Fórmula:</span> f<sub>0</sub> = 1/(2·π·√(L·C)) = 1/(2·π·0,002655) = 1/0,01668 → <span class="res">f₀ = 59,94 Hz</span></div>
+<div class="step"><span class="k">Interpretació:</span> a 59,94 Hz, X<sub>L</sub> = X<sub>C</sub> = 56,49 Ω i la impedància és només R.</div>
 </div>
 
 <div class="card"><h3 style="margin-top:0">Exemple 3. Compensació del factor de potència <span class="lvl p">nivell PAU</span></h3>
@@ -171,7 +172,7 @@
 </div>
 
 <div class="card"><h3 style="margin-top:0">Exercici 2. Circuit RLC sèrie amb wattímetre <span class="lvl p">nivell PAU</span></h3>
-<p>Un circuit sèrie format per R = 20 Ω, L = 0,2 H i C = 80 µF s'alimenta amb una font de 100 V i 50 Hz. Un wattímetre mesura la potència que consumeix el circuit.</p>
+<p>Un circuit sèrie format per R = 25 Ω, L = 0,15 H i C = 50 µF s'alimenta amb una font de 120 V i 50 Hz. Un wattímetre mesura la potència que consumeix el circuit.</p>
 <ol class="ap" type="a">
 <li>Calculeu les reactàncies de la bobina i del condensador i la impedància del circuit. <span class="pts">[0,5 punts]</span></li>
 <li>Calculeu la intensitat i la lectura del wattímetre. <span class="pts">[0,5 punts]</span></li>
@@ -180,16 +181,16 @@
 <li>A la freqüència de ressonància, calculeu la intensitat i la lectura del wattímetre. <span class="pts">[0,5 punts]</span></li>
 </ol>
 <details class="sol"><summary>Solució</summary><div>
-<div class="step"><span class="k">a)</span> X<sub>L</sub> = 2·π·50·0,2 → <span class="res">62,83 Ω</span> · X<sub>C</sub> = 1/(2·π·50·80·10⁻⁶) → <span class="res">39,79 Ω</span> · Z = √(20² + (62,83 − 39,79)²) = √(20² + 23,04²) → <span class="res">Z = 30,51 Ω</span></div>
-<div class="step"><span class="k">b)</span> I = 100/30,51 → <span class="res">I = 3,277 A</span> · Wattímetre: P = R·I² = 20·3,277² → <span class="res">P = 214,8 W</span></div>
-<div class="step"><span class="k">c)</span> cos φ = R/Z = 20/30,51 → <span class="res">cos φ = 0,6555</span>. Com que X<sub>L</sub> &gt; X<sub>C</sub>, el circuit és <b>inductiu</b> (φ = 49,04°).</div>
-<div class="step"><span class="k">d)</span> f<sub>0</sub> = 1/(2·π·√(0,2·80·10⁻⁶)) → <span class="res">f₀ = 39,79 Hz</span></div>
-<div class="step"><span class="k">e)</span> En ressonància Z = R: I = 100/20 → <span class="res">I = 5 A</span> · P = 20·5² → <span class="res">P = 500 W</span></div>
+<div class="step"><span class="k">a)</span> X<sub>L</sub> = 2·π·50·0,15 → <span class="res">47,12 Ω</span> · X<sub>C</sub> = 1/(2·π·50·50·10⁻⁶) → <span class="res">63,66 Ω</span> · Z = √(25² + (47,12 − 63,66)²) = √(625 + 273,5) = √898,5 → <span class="res">Z = 29,98 Ω</span></div>
+<div class="step"><span class="k">b)</span> I = 120/29,98 → <span class="res">I = 4,003 A</span> · Wattímetre: P = R·I² = 25·4,003² → <span class="res">P = 400,7 W</span></div>
+<div class="step"><span class="k">c)</span> cos φ = R/Z = 25/29,98 → <span class="res">cos φ = 0,8340</span>. Com que X<sub>C</sub> &gt; X<sub>L</sub>, el circuit és <b>capacitiu</b> (el corrent va avançat 33,49°).</div>
+<div class="step"><span class="k">d)</span> f<sub>0</sub> = 1/(2·π·√(0,15·50·10⁻⁶)) → <span class="res">f₀ = 58,12 Hz</span></div>
+<div class="step"><span class="k">e)</span> En ressonància Z = R: I = 120/25 → <span class="res">I = 4,8 A</span> · P = 25·4,8² → <span class="res">P = 576 W</span></div>
 </div></details>
 </div>
 
 <div class="card"><h3 style="margin-top:0">Exercici 3. Receptors en paral·lel <span class="lvl p">nivell PAU</span></h3>
-<p>A una tensió de 230 V i 50 Hz es connecten en paral·lel una resistència R = 46 Ω, una bobina ideal L = 0,2 H i un condensador C = 40 µF.</p>
+<p>A una tensió de 230 V i 50 Hz es connecten en paral·lel una resistència R = 40 Ω, una bobina ideal L = 0,25 H i un condensador C = 30 µF.</p>
 <ol class="ap" type="a">
 <li>Calculeu la intensitat de cada branca. <span class="pts">[0,75 punts]</span></li>
 <li>Calculeu la intensitat total que dona la font. <span class="pts">[0,5 punts]</span></li>
@@ -197,10 +198,10 @@
 <li>Calculeu el factor de potència i indiqueu-ne el caràcter. <span class="pts">[0,5 punts]</span></li>
 </ol>
 <details class="sol"><summary>Solució</summary><div>
-<div class="step"><span class="k">a)</span> I<sub>R</sub> = 230/46 → <span class="res">5 A</span> · X<sub>L</sub> = 62,83 Ω → I<sub>L</sub> = 230/62,83 → <span class="res">3,661 A</span> · X<sub>C</sub> = 79,58 Ω → I<sub>C</sub> = 230/79,58 → <span class="res">2,890 A</span></div>
-<div class="step"><span class="k">b)</span> I = √(5² + (3,661 − 2,890)²) = √(5² + 0,7703²) → <span class="res">I = 5,059 A</span></div>
-<div class="step"><span class="k">c)</span> P = U·I<sub>R</sub> = 230·5 → <span class="res">P = 1150 W</span> · Q = U·(I<sub>L</sub> − I<sub>C</sub>) = 230·0,7703 → <span class="res">Q = 177,2 var</span> · S = U·I = 230·5,059 → <span class="res">S = 1164 VA</span></div>
-<div class="step"><span class="k">d)</span> cos φ = I<sub>R</sub>/I = 5/5,059 → <span class="res">cos φ = 0,9883</span>, inductiu (I<sub>L</sub> &gt; I<sub>C</sub>)</div>
+<div class="step"><span class="k">a)</span> I<sub>R</sub> = 230/40 → <span class="res">5,75 A</span> · X<sub>L</sub> = 2·π·50·0,25 = 78,54 Ω → I<sub>L</sub> = 230/78,54 → <span class="res">2,928 A</span> · X<sub>C</sub> = 1/(2·π·50·30·10⁻⁶) = 106,1 Ω → I<sub>C</sub> = 230/106,1 → <span class="res">2,168 A</span></div>
+<div class="step"><span class="k">b)</span> I = √(5,75² + (2,928 − 2,168)²) = √(5,75² + 0,7608²) → <span class="res">I = 5,800 A</span></div>
+<div class="step"><span class="k">c)</span> P = U·I<sub>R</sub> = 230·5,75 → <span class="res">P = 1323 W</span> · Q = U·(I<sub>L</sub> − I<sub>C</sub>) = 230·0,7608 → <span class="res">Q = 175,0 var</span> · S = U·I = 230·5,800 → <span class="res">S = 1334 VA</span></div>
+<div class="step"><span class="k">d)</span> cos φ = I<sub>R</sub>/I = 5,75/5,800 → <span class="res">cos φ = 0,9914</span>, inductiu (I<sub>L</sub> &gt; I<sub>C</sub>)</div>
 </div></details>
 </div>
 </section>

@@ -145,12 +145,12 @@
 <!-- ===================== 3. EXEMPLES ===================== -->
 <section class="blk" id="exemples"><h2>3. Exemples resolts</h2>
 
-<div class="card"><h3 style="margin-top:0">Exemple 1. Resistència d'un fil de constantà <span class="lvl b">bàsic</span></h3>
-<p>Una torradora té un fil de constantà (ρ = 0,49 Ω·mm²/m) de 5 m de llargada i 0,25 mm² de secció. Calcula'n la resistència.</p>
-<div class="step"><span class="k">Dades:</span> ρ = 0,49 Ω·mm²/m · L = 5 m · S = 0,25 mm² (amb aquesta unitat de ρ, S es deixa en mm²)</div>
+<div class="card"><h3 style="margin-top:0">Exemple 1. Resistència d'un fil de ferro <span class="lvl b">bàsic</span></h3>
+<p>Un fil de ferro (ρ = 0,1 Ω·mm²/m) de 30 m de llargada i 0,5 mm² de secció s'utilitza en una tanca elèctrica. Calcula'n la resistència.</p>
+<div class="step"><span class="k">Dades:</span> ρ = 0,1 Ω·mm²/m · L = 30 m · S = 0,5 mm² (amb aquesta unitat de ρ, S es deixa en mm²)</div>
 <div class="step"><span class="k">Fórmula:</span> <span class="f">R = ρ · L / S</span></div>
-<div class="step"><span class="k">Substitució:</span> R = 0,49 · 5 / 0,25</div>
-<div class="step"><span class="k">Resultat:</span> <span class="res">R = 9,8 Ω</span></div>
+<div class="step"><span class="k">Substitució:</span> R = 0,1 · 30 / 0,5</div>
+<div class="step"><span class="k">Resultat:</span> <span class="res">R = 6 Ω</span></div>
 </div>
 
 <div class="card"><h3 style="margin-top:0">Exemple 2. Circuit mixt <span class="lvl b">bàsic</span></h3>
@@ -182,11 +182,11 @@
 </div>
 
 <div class="card"><h3 style="margin-top:0">Exemple 5. Generador real <span class="lvl b">vist a classe</span></h3>
-<p>Una bateria de fem ε = 12 V i resistència interna r = 0,5 Ω alimenta una resistència R = 5,5 Ω. Calcula la intensitat, la tensió als borns i el rendiment de la bateria.</p>
-<div class="step"><span class="k">Intensitat:</span> I = ε / (R + r) = 12 / (5,5 + 0,5) → <span class="res">I = 2 A</span></div>
-<div class="step"><span class="k">Tensió als borns:</span> U = ε − r·I = 12 − 0,5 · 2 → <span class="res">U = 11 V</span></div>
-<div class="step"><span class="k">Rendiment:</span> η = U / ε = 11 / 12 → <span class="res">η = 0,9167 = 91,67 %</span></div>
-<div class="step"><span class="k">On va l'energia perduda?</span> P<sub>r</sub> = r·I² = 0,5 · 2² = 2 W s'escalfen dins la bateria.</div>
+<p>Una bateria de fem ε = 6 V i resistència interna r = 0,3 Ω alimenta una resistència R = 2,7 Ω. Calcula la intensitat, la tensió als borns i el rendiment de la bateria.</p>
+<div class="step"><span class="k">Intensitat:</span> I = ε / (R + r) = 6 / (2,7 + 0,3) = 6 / 3 → <span class="res">I = 2 A</span></div>
+<div class="step"><span class="k">Tensió als borns:</span> U = ε − r·I = 6 − 0,3 · 2 = 6 − 0,6 → <span class="res">U = 5,4 V</span></div>
+<div class="step"><span class="k">Rendiment:</span> η = U / ε = 5,4 / 6 → <span class="res">η = 0,9 = 90 %</span></div>
+<div class="step"><span class="k">On va l'energia perduda?</span> P<sub>r</sub> = r·I² = 0,3 · 2² = 1,2 W s'escalfen dins la bateria.</div>
 </div>
 </section>
 
@@ -196,27 +196,27 @@
 
 <!-- Ex 1 -->
 <div class="card"><h3 style="margin-top:0">Exercici 1. Escalfador d'aigua <span class="lvl p">nivell PAU</span></h3>
-<p>Un escalfador d'aigua connectat a 230 V té dues resistències calefactores, R<sub>1</sub> i R<sub>2</sub>, i un selector de tres posicions: a la posició 1 només funciona R<sub>1</sub> (1000 W); a la posició 2 només funciona R<sub>2</sub> (2000 W), i a la posició 3 funcionen totes dues connectades en paral·lel.</p>
+<p>Un escalfador d'aigua connectat a 230 V té dues resistències calefactores, R<sub>1</sub> i R<sub>2</sub>, i un selector de tres posicions: a la posició 1 només funciona R<sub>1</sub> (1200 W); a la posició 2 només funciona R<sub>2</sub> (1800 W), i a la posició 3 funcionen totes dues connectades en paral·lel.</p>
 <ol class="ap" type="a">
 <li>Calculeu el valor de R<sub>1</sub> i de R<sub>2</sub>. <span class="pts">[0,5 punts]</span></li>
 <li>Per a la posició 3, calculeu la resistència equivalent i la intensitat que consumeix l'escalfador. <span class="pts">[0,5 punts]</span></li>
-<li>Si l'escalfador funciona 2 h al dia en la posició 3 durant 30 dies, calculeu l'energia consumida, en kWh, i el cost si el preu és 0,18 €/kWh. <span class="pts">[0,5 punts]</span></li>
+<li>Si l'escalfador funciona 2 h al dia en la posició 3 durant 30 dies, calculeu l'energia consumida, en kWh, i el cost si el preu és 0,15 €/kWh. <span class="pts">[0,5 punts]</span></li>
 <li>Per error, un instal·lador connecta R<sub>1</sub> i R<sub>2</sub> en sèrie a 230 V. Calculeu la intensitat i la potència en aquest cas. <span class="pts">[0,5 punts]</span></li>
 <li>Calculeu el temps que necessita l'escalfador en la posició 3 per aportar a l'aigua 9 MJ de calor, suposant que tota l'energia elèctrica es transforma en calor. <span class="pts">[0,5 punts]</span></li>
 </ol>
 <details class="sol"><summary>Solució</summary><div>
-<div class="step"><span class="k">a)</span> P = U²/R → R = U²/P. R<sub>1</sub> = 230² / 1000 → <span class="res">R₁ = 52,90 Ω</span> · R<sub>2</sub> = 230² / 2000 → <span class="res">R₂ = 26,45 Ω</span></div>
-<div class="step"><span class="k">b)</span> 1/R<sub>eq</sub> = 1/52,90 + 1/26,45 = 0,01890 + 0,03781 = 0,05671 Ω⁻¹ → <span class="res">R<sub>eq</sub> = 17,63 Ω</span> · I = U / R<sub>eq</sub> = 230 / 17,63 → <span class="res">I = 13,04 A</span><br><small>Comprovació: P = 1000 + 2000 = 3000 W i I = P/U = 3000/230 = 13,04 A ✔</small></div>
-<div class="step"><span class="k">c)</span> t = 2 h · 30 = 60 h · E = P · t = 3 kW · 60 h → <span class="res">E = 180 kWh</span> · cost = 180 · 0,18 → <span class="res">32,40 €</span></div>
-<div class="step"><span class="k">d)</span> R<sub>s</sub> = 52,90 + 26,45 = 79,35 Ω · I = 230 / 79,35 → <span class="res">I = 2,899 A</span> · P = U · I = 230 · 2,899 → <span class="res">P = 666,7 W</span></div>
+<div class="step"><span class="k">a)</span> P = U²/R → R = U²/P. R<sub>1</sub> = 230² / 1200 = 52900 / 1200 → <span class="res">R₁ = 44,08 Ω</span> · R<sub>2</sub> = 230² / 1800 = 52900 / 1800 → <span class="res">R₂ = 29,39 Ω</span></div>
+<div class="step"><span class="k">b)</span> 1/R<sub>eq</sub> = 1/44,08 + 1/29,39 = 0,02268 + 0,03403 = 0,05671 Ω⁻¹ → R<sub>eq</sub> = 1 / 0,05671 → <span class="res">R<sub>eq</sub> = 17,63 Ω</span> · I = U / R<sub>eq</sub> = 230 / 17,63 → <span class="res">I = 13,04 A</span><br><small>Comprovació: P = 1200 + 1800 = 3000 W i I = P/U = 3000/230 = 13,04 A ✔</small></div>
+<div class="step"><span class="k">c)</span> t = 2 h · 30 = 60 h · E = P · t = 3 kW · 60 h → <span class="res">E = 180 kWh</span> · cost = 180 · 0,15 → <span class="res">27,00 €</span></div>
+<div class="step"><span class="k">d)</span> R<sub>s</sub> = 44,08 + 29,39 = 73,47 Ω · I = 230 / 73,47 → <span class="res">I = 3,130 A</span> · P = U · I = 230 · 3,130 → <span class="res">P = 720,0 W</span></div>
 <div class="step"><span class="k">e)</span> E = P · t → t = E / P = 9·10⁶ J / 3000 W → <span class="res">t = 3000 s = 50 min</span></div>
 </div></details>
 </div>
 
 <!-- Ex 2 -->
 <div class="card"><h3 style="margin-top:0">Exercici 2. Línia d'alimentació d'una màquina <span class="lvl p">nivell PAU</span></h3>
-<p>Una màquina d'un taller, que es comporta com una resistència R = 20 Ω, està situada a 40 m del quadre elèctric, que dona 230 V. S'alimenta amb una mànega de dos conductors de coure (ρ = 0,0171 Ω·mm²/m) de 2,5 mm² de secció.</p>
-<svg class="fig" viewBox="0 0 440 150" width="440" role="img" aria-label="Quadre de 230 V connectat a una màquina R de 20 ohms amb dos conductors de 40 m">
+<p>Una màquina d'un taller, que es comporta com una resistència R = 25 Ω, està situada a 35 m del quadre elèctric, que dona 230 V. S'alimenta amb una mànega de dos conductors de coure (ρ = 0,0171 Ω·mm²/m) de 4 mm² de secció.</p>
+<svg class="fig" viewBox="0 0 440 150" width="440" role="img" aria-label="Quadre de 230 V connectat a una màquina R de 25 ohms amb dos conductors de 35 m">
  <g stroke="currentColor" stroke-width="2.2" fill="none">
   <path d="M50 30 V62 M50 82 V120 M50 30 H380 V55 M380 95 V120 H50"/>
   <line x1="34" y1="62" x2="66" y2="62"/><line x1="42" y1="74" x2="58" y2="74" stroke-width="5"/>
@@ -224,8 +224,8 @@
   <path d="M120 22 H300" stroke-dasharray="4 4" stroke-width="1.2"/>
  </g>
  <g fill="currentColor" font-size="13" font-family="system-ui,sans-serif">
-  <text x="74" y="76">U = 230 V</text><text x="400" y="80">R = 20 Ω</text>
-  <text x="155" y="16">d = 40 m · S = 2,5 mm²</text><text x="44" y="58">+</text>
+  <text x="74" y="76">U = 230 V</text><text x="400" y="80">R = 25 Ω</text>
+  <text x="155" y="16">d = 35 m · S = 4 mm²</text><text x="44" y="58">+</text>
  </g>
 </svg>
 <ol class="ap" type="a">
@@ -236,17 +236,17 @@
 <li>Calculeu el rendiment de la línia. <span class="pts">[0,5 punts]</span></li>
 </ol>
 <details class="sol"><summary>Solució</summary><div>
-<div class="step"><span class="k">a)</span> Longitud de cable: L = 2 · 40 = 80 m · R<sub>L</sub> = ρ·L/S = 0,0171 · 80 / 2,5 → <span class="res">R<sub>L</sub> = 0,5472 Ω</span></div>
-<div class="step"><span class="k">b)</span> R<sub>total</sub> = 20 + 0,5472 = 20,55 Ω · I = 230 / 20,55 → <span class="res">I = 11,19 A</span></div>
-<div class="step"><span class="k">c)</span> U<sub>màq</sub> = R · I = 20 · 11,19 → <span class="res">U = 223,9 V</span> · ΔU = R<sub>L</sub> · I = 0,5472 · 11,19 → <span class="res">ΔU = 6,125 V</span> · ΔU(%) = 6,125/230 · 100 → <span class="res">2,663 %</span></div>
-<div class="step"><span class="k">d)</span> P<sub>màq</sub> = R·I² = 20 · 11,19² → <span class="res">P = 2506 W</span> · P<sub>pèrdues</sub> = R<sub>L</sub>·I² = 0,5472 · 11,19² → <span class="res">P<sub>L</sub> = 68,56 W</span></div>
-<div class="step"><span class="k">e)</span> η = P<sub>màq</sub> / (P<sub>màq</sub> + P<sub>L</sub>) = 2506 / 2574,6 → <span class="res">η = 0,9734 = 97,34 %</span></div>
+<div class="step"><span class="k">a)</span> Longitud de cable: L = 2 · 35 = 70 m · R<sub>L</sub> = ρ·L/S = 0,0171 · 70 / 4 → <span class="res">R<sub>L</sub> = 0,2993 Ω</span></div>
+<div class="step"><span class="k">b)</span> R<sub>total</sub> = 25 + 0,2993 = 25,30 Ω · I = 230 / 25,30 → <span class="res">I = 9,091 A</span></div>
+<div class="step"><span class="k">c)</span> U<sub>màq</sub> = R · I = 25 · 9,091 → <span class="res">U = 227,3 V</span> · ΔU = R<sub>L</sub> · I = 0,2993 · 9,091 → <span class="res">ΔU = 2,721 V</span> · ΔU(%) = 2,721/230 · 100 → <span class="res">1,183 %</span></div>
+<div class="step"><span class="k">d)</span> P<sub>màq</sub> = R·I² = 25 · 9,091² → <span class="res">P = 2066 W</span> · P<sub>pèrdues</sub> = R<sub>L</sub>·I² = 0,2993 · 9,091² → <span class="res">P<sub>L</sub> = 24,73 W</span></div>
+<div class="step"><span class="k">e)</span> η = P<sub>màq</sub> / (P<sub>màq</sub> + P<sub>L</sub>) = 2066 / 2091 → <span class="res">η = 0,9882 = 98,82 %</span></div>
 </div></details>
 </div>
 
 <!-- Ex 3 -->
 <div class="card"><h3 style="margin-top:0">Exercici 3. Circuit mixt amb aparells de mesura <span class="lvl p">nivell PAU</span></h3>
-<p>En el circuit de la figura, U = 40 V, R<sub>1</sub> = 4 Ω, R<sub>2</sub> = 20 Ω i R<sub>3</sub> = 30 Ω. L'amperímetre i el voltímetre són ideals.</p>
+<p>En el circuit de la figura, U = 36 V, R<sub>1</sub> = 4 Ω, R<sub>2</sub> = 20 Ω i R<sub>3</sub> = 30 Ω. L'amperímetre i el voltímetre són ideals.</p>
 <svg class="fig" viewBox="0 0 420 210" width="420" role="img" aria-label="Font U amb amperímetre i R1 en sèrie, seguits de R2 i R3 en paral·lel; voltímetre sobre R2">
  <g stroke="currentColor" stroke-width="2.2" fill="none">
   <path d="M40 30 V92 M40 112 V180 H360 V140 M360 90 V30 H40"/>
@@ -276,10 +276,10 @@
 </ol>
 <details class="sol"><summary>Solució</summary><div>
 <div class="step"><span class="k">a)</span> 1/R<sub>p</sub> = 1/20 + 1/30 = 0,05 + 0,03333 = 0,08333 Ω⁻¹ → R<sub>p</sub> = 12 Ω · R<sub>eq</sub> = 4 + 12 → <span class="res">R<sub>eq</sub> = 16 Ω</span></div>
-<div class="step"><span class="k">b)</span> I = U / R<sub>eq</sub> = 40 / 16 → <span class="res">I<sub>A</sub> = 2,5 A</span></div>
-<div class="step"><span class="k">c)</span> El voltímetre mesura la tensió del paral·lel: U<sub>p</sub> = R<sub>p</sub> · I = 12 · 2,5 → <span class="res">U<sub>V</sub> = 30 V</span></div>
-<div class="step"><span class="k">d)</span> I<sub>2</sub> = 30/20 → <span class="res">I₂ = 1,5 A</span> · I<sub>3</sub> = 30/30 → <span class="res">I₃ = 1 A</span> (1,5 + 1 = 2,5 A ✔) · P = U · I = 40 · 2,5 → <span class="res">P = 100 W</span></div>
-<div class="step"><span class="k">e)</span> Un curtcircuit té resistència nul·la: el paral·lel queda amb R<sub>p</sub> = 0 i tot el corrent passa pel cable. R<sub>eq</sub> = R<sub>1</sub> = 4 Ω · I = 40/4 → <span class="res">I<sub>A</sub> = 10 A</span> · U<sub>V</sub> = 0 → <span class="res">U<sub>V</sub> = 0 V</span><br><small>R<sub>2</sub> i R<sub>3</sub> deixen de funcionar i R<sub>1</sub> rep tota la tensió: P<sub>1</sub> = 4 · 10² = 400 W. Per això els curtcircuits són perillosos.</small></div>
+<div class="step"><span class="k">b)</span> I = U / R<sub>eq</sub> = 36 / 16 → <span class="res">I<sub>A</sub> = 2,25 A</span></div>
+<div class="step"><span class="k">c)</span> El voltímetre mesura la tensió del paral·lel: U<sub>p</sub> = R<sub>p</sub> · I = 12 · 2,25 → <span class="res">U<sub>V</sub> = 27 V</span></div>
+<div class="step"><span class="k">d)</span> I<sub>2</sub> = 27/20 → <span class="res">I₂ = 1,35 A</span> · I<sub>3</sub> = 27/30 → <span class="res">I₃ = 0,9 A</span> (1,35 + 0,9 = 2,25 A ✔) · P = U · I = 36 · 2,25 → <span class="res">P = 81 W</span></div>
+<div class="step"><span class="k">e)</span> Un curtcircuit té resistència nul·la: el paral·lel queda amb R<sub>p</sub> = 0 i tot el corrent passa pel cable. R<sub>eq</sub> = R<sub>1</sub> = 4 Ω · I = 36/4 → <span class="res">I<sub>A</sub> = 9 A</span> · U<sub>V</sub> = 0 → <span class="res">U<sub>V</sub> = 0 V</span><br><small>R<sub>2</sub> i R<sub>3</sub> deixen de funcionar i R<sub>1</sub> rep tota la tensió: P<sub>1</sub> = 4 · 9² = 324 W. Per això els curtcircuits són perillosos.</small></div>
 </div></details>
 </div>
 

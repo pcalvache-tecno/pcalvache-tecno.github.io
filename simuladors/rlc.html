@@ -69,10 +69,10 @@ const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',TAU=2*Ma
 function f4(x){if(!isFinite(x))return '—';if(Math.abs(x)<1e-9)return '0';let d=Math.max(0,3-Math.floor(Math.log10(Math.abs(x))));d=Math.min(d,6);let s=x.toFixed(d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s.replace('.',',').replace('-','−')}
 const nn=x=>String(x).replace('.',',');const RES=v=>'<span class="res">'+v+'</span>';
 const deg=x=>x*180/Math.PI;
-let mode='s';const P={U:100,f:50,R:20,L:200,C:80};
+let mode='s';const P={U:120,f:50,R:25,L:150,C:50};
 const DEF=[['U','U','V',1,400,1],['f','f','Hz',1,200,1],['R','R','Ω',1,300,1],['L','L','mH',0,1000,1],['C','C','µF',0,500,1]];
-const PRE={s:[['Exercici 2 de la web',{U:100,f:50,R:20,L:200,C:80}],['Exercici 1 (RL)',{U:230,f:50,R:30,L:127.3,C:0}],['RC',{U:230,f:50,R:50,L:0,C:47}],['Ressonància',{U:100,f:50,R:20,L:200,C:50.66}]],
- p:[['Exercici 3 de la web',{U:230,f:50,R:46,L:200,C:40}],['Ressonància',{U:230,f:50,R:46,L:200,C:50.66}],['Només R i L',{U:230,f:50,R:46,L:200,C:0}]]};
+const PRE={s:[['Exercici 2 de la web',{U:120,f:50,R:25,L:150,C:50}],['Exercici 1 (RL)',{U:230,f:50,R:30,L:127.3,C:0}],['RC',{U:230,f:50,R:50,L:0,C:47}],['Ressonància',{U:120,f:50,R:25,L:150,C:67.55}]],
+ p:[['Exercici 3 de la web',{U:230,f:50,R:40,L:250,C:30}],['Ressonància',{U:230,f:50,R:40,L:250,C:40.53}],['Només R i L',{U:230,f:50,R:40,L:250,C:0}]]};
 function el(n,a,p,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e}
 
 /* ---------- càlcul ---------- */

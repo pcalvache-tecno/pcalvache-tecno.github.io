@@ -51,7 +51,7 @@ var TYPES={
      'R<sub>L</sub> = '+n(m[1])+' · '+L+' / '+n(Sc)+' = '+f4(RL)+' Ω → ΔU = '+f4(RL)+' · '+f4(I)+' = <span class="res">'+f4(dUr)+' V</span> ('+f4(dUr/U*100)+' %)']};
  }},
  energia:{nom:'Potència, energia i cost',nivell:'b',gen:function(){
-   var ap=rnd([['Una estufa',2000],['Un forn',2500],['Un assecador de cabells',1800],['Una planxa',2200],['Un escalfador',1500]]);
+   var ap=rnd([['Una estufa',2100],['Un forn',2500],['Un assecador de cabells',1800],['Una planxa',2200],['Un escalfador',1500]]);
    var h=rnd([0.5,1,1.5,2,3]),dies=rnd([20,30,60,90]),preu=rnd([0.14,0.16,0.18,0.20,0.22]),U=230;
    var P=ap[1],I=P/U,R=U*U/P,E=P/1000*h*dies,EJ=E*3.6e6,cost=E*preu;
    return {tit:'Potència, energia i cost',
@@ -64,7 +64,7 @@ var TYPES={
      'cost = '+f4(E)+' · '+n(preu)+' = <span class="res">'+f4(cost)+' €</span>']};
  }},
  generador:{nom:'Generador real',nivell:'b',gen:function(){
-   var e=rnd([4.5,6,9,12,24]),r=rnd([0.2,0.4,0.5,1,1.5]),R=rnd([2,3,4.5,5,8,10]);
+   var e=rnd([4.5,6,9,12,24]),r=rnd([0.2,0.4,0.6,1.5]),R=rnd([2.5,3.5,4.5,6.5,7.5,11]);
    var I=e/(R+r),U=e-r*I,eta=U/e*100,Pr=r*I*I;
    return {tit:'Generador real',
     enun:'Un generador de fem <b>ε = '+n(e)+' V</b> i resistència interna <b>r = '+n(r)+' Ω</b> alimenta una resistència <b>R = '+n(R)+' Ω</b>.',
@@ -119,7 +119,7 @@ var BANK=[
  ['Si a un circuit hi afegim una resistència en paral·lel, la resistència equivalent:',['Disminueix','Augmenta','No canvia','Es duplica'],0],
  ['Per una resistència de 47 Ω amb una tensió de 9,4 V hi passa una intensitat de:',['0,2 A','5 A','441,8 A','2 A'],0],
  ['Dues resistències de 10 Ω i 40 Ω en sèrie connectades a 100 V. La tensió de la de 40 Ω és:',['80 V','20 V','50 V','100 V'],0],
- ['Un generador real (ε = 12 V, r = 1 Ω) en circuit obert té als borns una tensió de:',['12 V','11 V','0 V','13 V'],0]
+ ['Un generador real (ε = 4,5 V, r = 0,8 Ω) en circuit obert té als borns una tensió de:',['4,5 V','3,7 V','0 V','5,3 V'],0]
 ];
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var cur=null;
