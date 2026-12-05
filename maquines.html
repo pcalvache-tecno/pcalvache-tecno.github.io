@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màquines elèctriques · Tecnologia i Enginyeria II</title>
+<link rel="stylesheet" href="assets/estil.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html">Tecnologia i Enginyeria II · 2n BAT</a>
+  <nav><a href="index.html">Inici</a><a href="simuladors.html">Simuladors</a><a href="pau.html">PAU</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="index.html">Inici</a> / Màquines elèctriques</p>
+  <div class="hero">
+    <h1>Màquines elèctriques</h1>
+    <p>Motors de corrent continu (fcem, tipus d'excitació, balanç de potències, parell, arrencada i velocitat) i motors de corrent altern (síncrons i asíncrons, velocitat de sincronisme i lliscament).</p>
+  </div>
+  <nav class="toc noprint" aria-label="Apartats">
+    <a href="#teoria">1. Teoria</a><a href="#formules">2. Fórmules</a><a href="#exemples">3. Exemples resolts</a><a href="#exercicis">4. Exercicis tipus PAU</a><a href="#generador">5. Generador</a><a href="#test">6. Test</a><a href="#simuladors">7. Simuladors</a>
+  </nav>
+
+<section class="blk" id="teoria"><h2>1. Teoria</h2>
+
+<h3>1.1 Què és un motor elèctric</h3>
+<div class="card">
+<p>Un motor elèctric transforma <b>energia elèctrica en energia mecànica</b> de rotació. Es basa en la força que fa un camp magnètic sobre un conductor que porta corrent: <span class="f">F = B · I · L</span>.</p>
+<ul>
+<li><b>Estator</b>: part fixa. En els motors de c.c. hi ha l'<b>inductor</b> (bobines o imants que creen el camp magnètic).</li>
+<li><b>Rotor</b>: part que gira. En els motors de c.c. és l'<b>induït</b>: les bobines per on passa el corrent principal.</li>
+<li><b>Col·lector i escombretes</b> (només c.c.): inverteixen el sentit del corrent a cada mitja volta perquè el parell sempre tingui el mateix sentit.</li>
+<li>Un <b>generador</b> (dinamo, alternador) fa el procés invers: energia mecànica → energia elèctrica.</li>
+</ul>
+</div>
+
+<h3>1.2 Força contraelectromotriu (fcem)</h3>
+<div class="card">
+<p>Quan l'induït gira dins el camp magnètic, a les seves bobines s'hi indueix una tensió que s'oposa a la tensió d'alimentació: és la <b>força contraelectromotriu</b> ε'.</p>
+<p style="text-align:center"><span class="f">U = ε' + R<sub>i</sub> · I<sub>i</sub></span> &nbsp;→&nbsp; <span class="f">ε' = U − R<sub>i</sub> · I<sub>i</sub></span></p>
+<ul>
+<li>R<sub>i</sub>: resistència de l'induït · I<sub>i</sub>: corrent de l'induït. Si l'enunciat ho diu, cal restar també la caiguda de tensió a les escombretes (uns 2 V).</li>
+<li>La fcem és proporcional a la velocitat (amb flux constant): <span class="f">ε' = k · Φ · n</span> → <span class="f">n₂ / n₁ = ε'₂ / ε'₁</span>.</li>
+<li><b>Arrencada</b>: el motor està aturat, n = 0 → ε' = 0. El corrent és molt gran: <span class="f">I<sub>arr</sub> = U / R<sub>i</sub></span>. Per limitar-lo es posa un <b>reòstat d'arrencada</b> R<sub>a</sub> en sèrie amb l'induït: <span class="f">I = U / (R<sub>i</sub> + R<sub>a</sub>)</span>.</li>
+</ul>
+</div>
+
+<h3>1.3 Tipus d'excitació dels motors de c.c.</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 640 225" width="640" role="img" aria-label="Connexió de l'inductor en sèrie, en derivació i independent">
+ <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+ <g font-size="14" font-weight="700" fill="currentColor" text-anchor="middle"><text x="105" y="22">Sèrie</text><text x="320" y="22">Derivació (paral·lel)</text><text x="535" y="22">Independent</text></g>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <!-- serie -->
+  <path d="M30,60 H70 M140,60 H180 V150 H30 V60"/><path d="M70,60 q8,-14 14,0 q8,-14 14,0 q8,-14 14,0 q8,-14 14,0 q8,-14 14,0" stroke="#215f89" stroke-width="2.6"/>
+  <circle cx="180" cy="105" r="20" fill="#fff3d6" stroke="#b9770e" stroke-width="2.6"/>
+  <line x1="22" y1="96" x2="38" y2="96"/><line x1="26" y1="104" x2="34" y2="104" stroke-width="3"/>
+  <!-- derivacio -->
+  <path d="M245,50 H395 M245,160 H395 M245,50 V96 M245,104 V160 M320,50 V70 M320,140 V160 M395,50 V85 M395,125 V160"/>
+  <path d="M320,70 q-14,8 0,14 q-14,8 0,14 q-14,8 0,14 q-14,8 0,14 q-14,8 0,14" stroke="#215f89" stroke-width="2.6"/>
+  <circle cx="395" cy="105" r="20" fill="#fff3d6" stroke="#b9770e" stroke-width="2.6"/>
+  <line x1="237" y1="96" x2="253" y2="96"/><line x1="241" y1="104" x2="249" y2="104" stroke-width="3"/>
+  <!-- independent -->
+  <path d="M470,50 H600 V85 M600,125 V160 H470 V104 M470,96 V50"/>
+  <circle cx="600" cy="105" r="20" fill="#fff3d6" stroke="#b9770e" stroke-width="2.6"/>
+  <line x1="462" y1="96" x2="478" y2="96"/><line x1="466" y1="104" x2="474" y2="104" stroke-width="3"/>
+  <path d="M500,195 H520 M568,195 H600 V215 H480 V195 H492"/><path d="M520,195 q6,-14 12,0 q6,-14 12,0 q6,-14 12,0 q6,-14 12,0" stroke="#215f89" stroke-width="2.6"/>
+  <line x1="500" y1="186" x2="500" y2="204"/><line x1="492" y1="190" x2="492" y2="200" stroke-width="3"/>
+ </g>
+ <g font-size="15" font-weight="700" text-anchor="middle"><text x="180" y="110" fill="#8a5a00">M</text><text x="395" y="110" fill="#8a5a00">M</text><text x="600" y="110" fill="#8a5a00">M</text></g>
+ <g font-size="12" fill="currentColor"><text x="12" y="88">U</text><text x="226" y="88">U</text><text x="452" y="88">U</text><text x="85" y="45" fill="#215f89">R<tspan font-size="9" dy="3">s</tspan></text><text x="262" y="110" fill="#215f89">R<tspan font-size="9" dy="3">exc</tspan></text><text x="544" y="180" fill="#215f89" text-anchor="middle">inductor</text><text x="210" y="100" fill="#8a5a00">R<tspan font-size="9" dy="3">i</tspan></text><text x="425" y="100" fill="#8a5a00">R<tspan font-size="9" dy="3">i</tspan></text></g>
+ <path d="M40,150 H90" stroke="#c0392b" stroke-width="2" marker-end="url(#ah)"/><text x="65" y="170" font-size="12" fill="#c0392b" text-anchor="middle">I = I<tspan font-size="9" dy="3">i</tspan><tspan dy="-3"> = I</tspan><tspan font-size="9" dy="3">s</tspan></text>
+</svg>
+<div class="tablewrap"><table class="ftab">
+<tr><th>Excitació</th><th>Corrents</th><th>Tensió</th><th>Comportament</th></tr>
+<tr><td><b>Sèrie</b></td><td>I = I<sub>i</sub> = I<sub>s</sub></td><td class="f">ε' = U − (R<sub>i</sub> + R<sub>s</sub>)·I</td><td>Parell d'arrencada molt gran (M ∝ I²). La velocitat baixa molt amb la càrrega i es dispara en buit: <b>no pot treballar sense càrrega</b>. Tracció, grues, motors d'arrencada.</td></tr>
+<tr><td><b>Derivació</b> (paral·lel)</td><td>I = I<sub>i</sub> + I<sub>exc</sub> ; I<sub>exc</sub> = U/R<sub>exc</sub></td><td class="f">ε' = U − R<sub>i</sub>·I<sub>i</sub></td><td>Velocitat gairebé constant amb la càrrega. Màquines eina, ventiladors.</td></tr>
+<tr><td><b>Independent</b></td><td>L'inductor té una font pròpia: I = I<sub>i</sub></td><td class="f">ε' = U − R<sub>i</sub>·I<sub>i</sub></td><td>Com el de derivació, però es pot regular la velocitat amb molta precisió.</td></tr>
+<tr><td><b>Imants permanents</b></td><td>No hi ha bobina inductora: I = I<sub>i</sub></td><td class="f">ε' = U − R<sub>i</sub>·I<sub>i</sub></td><td>Motors petits: joguines, eines de bateria, ventiladors d'ordinador.</td></tr>
+<tr><td><b>Composta</b></td><td>Té una part sèrie i una part derivació</td><td colspan="2">Comportament intermedi entre sèrie i derivació.</td></tr>
+</table></div>
+</div>
+
+<h3>1.4 Balanç de potències i rendiment</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 640 170" width="640" role="img" aria-label="Diagrama de fluxos de potència d'un motor de corrent continu">
+ <path d="M10,50 H560 V35 L610,80 L560,125 V110 H10 Z" fill="#f0c46a" stroke="currentColor" stroke-width="1.4"/>
+ <path d="M140,110 V150 H180 V110 Z" fill="#f3a08f" stroke="currentColor" stroke-width="1.4"/>
+ <path d="M380,110 V150 H410 V110 Z" fill="#c9c9c9" stroke="currentColor" stroke-width="1.4"/>
+ <path d="M270,50 V110" stroke="currentColor" stroke-dasharray="5 4"/>
+ <path d="M460,50 V110" stroke="currentColor" stroke-dasharray="5 4"/>
+ <g font-size="13" fill="currentColor" font-weight="700"><text x="18" y="85">P<tspan font-size="10" dy="3">abs</tspan><tspan dy="-3"> = U·I</tspan></text>
+ <text x="285" y="85">P<tspan font-size="10" dy="3">int</tspan><tspan dy="-3"> = ε'·I</tspan><tspan font-size="10" dy="3">i</tspan></text>
+ <text x="475" y="85" fill="#1e5c37">P<tspan font-size="10" dy="3">u</tspan><tspan dy="-3"> = M·ω</tspan></text>
+ <text x="160" y="166" text-anchor="middle" fill="#a93226">P<tspan font-size="10" dy="3">Cu</tspan><tspan dy="-3"> (Joule)</tspan></text>
+ <text x="395" y="166" text-anchor="middle">P<tspan font-size="10" dy="3">mec</tspan><tspan dy="-3"> + P</tspan><tspan font-size="10" dy="3">Fe</tspan></text></g>
+ <g font-size="12" fill="var(--mute)"><text x="160" y="40" text-anchor="middle">pèrdues elèctriques</text><text x="395" y="40" text-anchor="middle">pèrdues mecàniques</text></g>
+</svg>
+<ul>
+<li><b>Potència absorbida</b> (elèctrica): <span class="f">P<sub>abs</sub> = U · I</span>.</li>
+<li><b>Pèrdues al coure</b> (efecte Joule als debanats): <span class="f">P<sub>Cu</sub> = R<sub>i</sub>·I<sub>i</sub>² + R<sub>exc</sub>·I<sub>exc</sub>²</span> (en sèrie: (R<sub>i</sub> + R<sub>s</sub>)·I²). En derivació, la de l'excitació també es pot fer com U·I<sub>exc</sub>.</li>
+<li><b>Potència interna</b> o electromagnètica (la que passa a mecànica): <span class="f">P<sub>int</sub> = ε' · I<sub>i</sub> = P<sub>abs</sub> − P<sub>Cu</sub></span>.</li>
+<li><b>Potència útil</b> (a l'eix): <span class="f">P<sub>u</sub> = P<sub>int</sub> − P<sub>mec</sub> − P<sub>Fe</sub></span> (fregaments, ventilació i pèrdues al ferro). Si no en donen, P<sub>u</sub> = P<sub>int</sub>.</li>
+<li><b>Rendiment</b>: <span class="f">η = P<sub>u</sub> / P<sub>abs</sub></span>. <b>Parell útil</b>: <span class="f">M = P<sub>u</sub> / ω</span>, amb <span class="f">ω = 2·π·n / 60</span> (n en min⁻¹).</li>
+<li>La <b>placa de característiques</b> sempre dóna la <b>potència útil</b> (a l'eix), la tensió, el corrent i la velocitat nominals.</li>
+</ul>
+</div>
+
+<h3>1.5 Corbes característiques</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 420 220" width="420" role="img" aria-label="Corbes velocitat-parell dels motors sèrie i derivació">
+ <g stroke="currentColor" stroke-width="2" fill="none"><path d="M50,20 V190 H400"/></g>
+ <path d="M60,40 C110,120 200,160 390,172" stroke="#c0392b" stroke-width="3" fill="none"/>
+ <path d="M60,70 L390,95" stroke="#215f89" stroke-width="3" fill="none"/>
+ <g font-size="13" fill="currentColor"><text x="20" y="30">n</text><text x="390" y="210">M</text><text x="130" y="68" fill="#215f89" font-weight="700">derivació / independent</text><text x="95" y="135" fill="#c0392b" font-weight="700">sèrie</text></g>
+</svg>
+<p>En el motor <b>derivació</b> la velocitat només baixa una mica quan augmenta el parell resistent. En el motor <b>sèrie</b>, en buit (M ≈ 0) la velocitat es dispara i amb molta càrrega baixa molt.</p>
+</div>
+
+<h3>1.6 Motors de corrent altern</h3>
+<div class="card">
+<ul>
+<li>L'estator trifàsic crea un <b>camp magnètic giratori</b> que gira a la <b>velocitat de sincronisme</b>: <span class="f">n<sub>s</sub> = 60 · f / p</span>, amb p = <b>parells de pols</b> (un motor de 4 pols té p = 2).</li>
+<li><b>Motor síncron</b>: el rotor gira exactament a n<sub>s</sub>. Rellotges, alternadors, grans accionaments.</li>
+<li><b>Motor asíncron</b> (d'inducció, rotor de gàbia d'esquirol): el rotor gira una mica més lent que el camp. És el motor industrial més utilitzat.</li>
+<li><b>Lliscament</b>: <span class="f">s = (n<sub>s</sub> − n) / n<sub>s</sub></span> (sol ser del 2 % al 6 %). Freqüència dels corrents del rotor: <span class="f">f<sub>r</sub> = s · f</span>.</li>
+<li>Potència absorbida d'un motor trifàsic: <span class="f">P<sub>abs</sub> = √3 · U<sub>L</sub> · I<sub>L</sub> · cos φ</span>. Monofàsic: <span class="f">P<sub>abs</sub> = U · I · cos φ</span>.</li>
+<li>Per <b>invertir el gir</b> d'un motor trifàsic es permuten dues fases. Per regular-ne la velocitat es fa servir un <b>variador de freqüència</b>.</li>
+</ul>
+<div class="tablewrap"><table class="ftab">
+<tr><th>Pols</th><th>p (parells)</th><th>n<sub>s</sub> a 50 Hz</th></tr>
+<tr><td>2</td><td>1</td><td>3000 min⁻¹</td></tr><tr><td>4</td><td>2</td><td>1500 min⁻¹</td></tr><tr><td>6</td><td>3</td><td>1000 min⁻¹</td></tr><tr><td>8</td><td>4</td><td>750 min⁻¹</td></tr>
+</table></div>
+<div class="note">Truc: un motor asíncron de 50 Hz que gira a 1440 min⁻¹ ha de ser de 4 pols (n<sub>s</sub> = 1500), perquè la velocitat del rotor sempre és una mica més petita que la de sincronisme més propera.</div>
+</div>
+</section>
+
+<section class="blk" id="formules"><h2>2. Fórmules clau amb unitats</h2>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Concepte</th><th>Fórmula</th><th>Unitats</th></tr>
+<tr><td>Fcem</td><td class="f">ε' = U − R<sub>i</sub>·I<sub>i</sub> (sèrie: U − (R<sub>i</sub>+R<sub>s</sub>)·I)</td><td>V</td></tr>
+<tr><td>Corrent d'excitació (derivació)</td><td class="f">I<sub>exc</sub> = U / R<sub>exc</sub> ; I = I<sub>i</sub> + I<sub>exc</sub></td><td>A</td></tr>
+<tr><td>Potència absorbida</td><td class="f">P<sub>abs</sub> = U·I</td><td>W</td></tr>
+<tr><td>Pèrdues al coure</td><td class="f">P<sub>Cu</sub> = R·I²</td><td>W</td></tr>
+<tr><td>Potència interna</td><td class="f">P<sub>int</sub> = ε'·I<sub>i</sub></td><td>W</td></tr>
+<tr><td>Potència útil</td><td class="f">P<sub>u</sub> = P<sub>int</sub> − P<sub>mec</sub> − P<sub>Fe</sub> ; P<sub>u</sub> = M·ω</td><td>W</td></tr>
+<tr><td>Rendiment</td><td class="f">η = P<sub>u</sub> / P<sub>abs</sub></td><td>—</td></tr>
+<tr><td>Velocitat angular</td><td class="f">ω = 2·π·n / 60</td><td>rad/s (n en min⁻¹)</td></tr>
+<tr><td>Fcem i velocitat</td><td class="f">n₂ / n₁ = ε'₂ / ε'₁</td><td>(flux constant)</td></tr>
+<tr><td>Arrencada</td><td class="f">I<sub>arr</sub> = U / R<sub>i</sub> ; R<sub>a</sub> = U / I<sub>màx</sub> − R<sub>i</sub></td><td>A, Ω</td></tr>
+<tr><td>Velocitat de sincronisme</td><td class="f">n<sub>s</sub> = 60·f / p</td><td>min⁻¹ (p: parells de pols)</td></tr>
+<tr><td>Lliscament</td><td class="f">s = (n<sub>s</sub> − n) / n<sub>s</sub> ; f<sub>r</sub> = s·f</td><td>— (o %), Hz</td></tr>
+<tr><td>Potència trifàsica</td><td class="f">P = √3·U<sub>L</sub>·I<sub>L</sub>·cos φ</td><td>W</td></tr>
+</table></div>
+</section>
+
+<section class="blk" id="exemples"><h2>3. Exemples resolts</h2>
+<div class="card"><h3 style="margin-top:0">Exemple 1. Motor d'imants permanents <span class="lvl b">bàsic</span></h3>
+<p>Un motor de c.c. d'imants permanents s'alimenta a 24 V, consumeix 5 A i la resistència de l'induït és de 0,6 Ω. Calcula la fcem, les potències i el rendiment (sense pèrdues mecàniques).</p>
+<div class="step"><span class="k">Fcem:</span> ε' = U − R<sub>i</sub>·I = 24 − 0,6·5 → <span class="res">ε' = 21 V</span></div>
+<div class="step"><span class="k">Potències:</span> P<sub>abs</sub> = 24·5 = 120 W · P<sub>Cu</sub> = 0,6·5² = 15 W · P<sub>u</sub> = ε'·I = 21·5 → <span class="res">P<sub>u</sub> = 105 W</span> (= 120 − 15 ✔)</div>
+<div class="step"><span class="k">Rendiment:</span> η = 105/120 → <span class="res">η = 87,5 %</span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 2. Lliscament d'un motor asíncron <span class="lvl b">bàsic</span></h3>
+<p>Un motor asíncron de 4 pols es connecta a una xarxa de 50 Hz i gira a 1440 min⁻¹. Calcula la velocitat de sincronisme, el lliscament i la freqüència del rotor.</p>
+<div class="step"><span class="k">Sincronisme:</span> 4 pols → p = 2 · n<sub>s</sub> = 60·50/2 → <span class="res">n<sub>s</sub> = 1500 min⁻¹</span></div>
+<div class="step"><span class="k">Lliscament:</span> s = (1500 − 1440)/1500 → <span class="res">s = 0,04 = 4 %</span></div>
+<div class="step"><span class="k">Freqüència del rotor:</span> f<sub>r</sub> = s·f = 0,04·50 → <span class="res">f<sub>r</sub> = 2 Hz</span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 3. Motor derivació: balanç complet <span class="lvl p">nivell PAU</span></h3>
+<p>Un motor de c.c. d'excitació en derivació s'alimenta a 110 V i consumeix 21 A. R<sub>i</sub> = 0,5 Ω, R<sub>exc</sub> = 110 Ω. Gira a 1200 min⁻¹ i les pèrdues mecàniques són de 80 W.</p>
+<div class="step"><span class="k">Corrents:</span> I<sub>exc</sub> = 110/110 = 1 A · I<sub>i</sub> = 21 − 1 = 20 A</div>
+<div class="step"><span class="k">Fcem:</span> ε' = 110 − 0,5·20 → <span class="res">ε' = 100 V</span></div>
+<div class="step"><span class="k">Potències:</span> P<sub>abs</sub> = 110·21 = 2310 W · P<sub>Cu,i</sub> = 0,5·20² = 200 W · P<sub>exc</sub> = 110·1 = 110 W · P<sub>int</sub> = 100·20 = 2000 W · P<sub>u</sub> = 2000 − 80 → <span class="res">P<sub>u</sub> = 1920 W</span></div>
+<div class="step"><span class="k">Rendiment i parell:</span> η = 1920/2310 → <span class="res">η = 83,12 %</span> · ω = 2·π·1200/60 = 125,7 rad/s · M = 1920/125,7 → <span class="res">M = 15,28 N·m</span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 4. Reòstat d'arrencada <span class="lvl p">nivell PAU</span></h3>
+<p>Un motor sèrie de 120 V té R<sub>i</sub> + R<sub>s</sub> = 0,8 Ω. Calcula el corrent d'arrencada directa i la resistència que cal afegir perquè no passi de 30 A.</p>
+<div class="step"><span class="k">Arrencada directa:</span> a l'arrencada n = 0 → ε' = 0 · I<sub>arr</sub> = 120/0,8 → <span class="res">I<sub>arr</sub> = 150 A</span></div>
+<div class="step"><span class="k">Reòstat:</span> 30 = 120/(0,8 + R<sub>a</sub>) → R<sub>a</sub> = 120/30 − 0,8 → <span class="res">R<sub>a</sub> = 3,2 Ω</span></div>
+</div>
+</section>
+
+<section class="blk" id="exercicis"><h2>4. Exercicis tipus PAU</h2>
+<div class="note">Exercicis inventats amb l'estil i la puntuació de la PAU (2,5 punts cadascun). Uns 20-25 min per exercici.</div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 1. Motor sèrie d'un muntacàrregues <span class="lvl p">nivell PAU</span></h3>
+<p>Un muntacàrregues fa servir un motor de c.c. d'excitació en sèrie alimentat a 180 V. La resistència de l'induït és R<sub>i</sub> = 0,35 Ω i la del debanat sèrie R<sub>s</sub> = 0,25 Ω. Treballant a plena càrrega consumeix 25 A, gira a 1500 min⁻¹ i té unes pèrdues mecàniques i al ferro de 250 W.</p>
+<ol class="ap" type="a">
+<li>Calculeu la força contraelectromotriu. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu la potència absorbida, les pèrdues al coure i la potència útil. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu el rendiment i el parell útil. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu el corrent si s'arrenca directament i la resistència d'arrencada que el limita al doble del corrent nominal. <span class="pts">[0,5 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> En sèrie I = I<sub>i</sub> = I<sub>s</sub> = 25 A · ε' = U − (R<sub>i</sub> + R<sub>s</sub>)·I = 180 − 0,6·25 → <span class="res">ε' = 165 V</span></div>
+<div class="step"><span class="k">b)</span> P<sub>abs</sub> = 180·25 → <span class="res">4500 W</span> · P<sub>Cu</sub> = 0,6·25² → <span class="res">375 W</span> · P<sub>int</sub> = ε'·I = 165·25 = 4125 W · P<sub>u</sub> = 4125 − 250 → <span class="res">P<sub>u</sub> = 3875 W</span></div>
+<div class="step"><span class="k">c)</span> η = 3875/4500 → <span class="res">η = 86,11 %</span> · ω = 2·π·1500/60 = 157,1 rad/s · M = 3875/157,1 → <span class="res">M = 24,67 N·m</span></div>
+<div class="step"><span class="k">d)</span> I<sub>arr</sub> = 180/0,6 → <span class="res">300 A</span> (12 vegades el nominal) · I<sub>màx</sub> = 50 A → R<sub>a</sub> = 180/50 − 0,6 → <span class="res">R<sub>a</sub> = 3 Ω</span></div>
+</div></details></div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 2. Motor asíncron trifàsic d'una bomba <span class="lvl p">nivell PAU</span></h3>
+<p>La placa de característiques d'un motor asíncron trifàsic que mou una bomba indica: 5,5 kW · 400 V · 50 Hz · 11 A · cos φ = 0,82 · 1455 min⁻¹.</p>
+<ol class="ap" type="a">
+<li>Determineu el nombre de pols del motor i la seva velocitat de sincronisme. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu el lliscament i la freqüència dels corrents del rotor. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu la potència absorbida, el rendiment i les pèrdues totals. <span class="pts">[1 punt]</span></li>
+<li>Calculeu el parell útil nominal. <span class="pts">[0,5 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> La velocitat de sincronisme immediatament superior a 1455 min⁻¹ és <span class="res">n<sub>s</sub> = 1500 min⁻¹</span> → p = 60·50/1500 = 2 parells → <span class="res">4 pols</span></div>
+<div class="step"><span class="k">b)</span> s = (1500 − 1455)/1500 → <span class="res">s = 0,03 = 3 %</span> · f<sub>r</sub> = 0,03·50 → <span class="res">f<sub>r</sub> = 1,5 Hz</span></div>
+<div class="step"><span class="k">c)</span> La placa dóna la potència útil. P<sub>abs</sub> = √3·400·11·0,82 → <span class="res">P<sub>abs</sub> = 6249 W</span> · η = 5500/6249 → <span class="res">η = 88,01 %</span> · pèrdues = 6249 − 5500 → <span class="res">749,2 W</span></div>
+<div class="step"><span class="k">d)</span> ω = 2·π·1455/60 = 152,4 rad/s · M = 5500/152,4 → <span class="res">M = 36,10 N·m</span></div>
+</div></details></div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 3. Velocitat d'un motor derivació amb la càrrega <span class="lvl s">per sobre de PAU</span></h3>
+<p>Un motor de c.c. d'excitació en derivació s'alimenta a 230 V. R<sub>i</sub> = 0,4 Ω i R<sub>exc</sub> = 115 Ω. A plena càrrega consumeix 32 A i gira a 1450 min⁻¹. Quan la càrrega disminueix, el consum baixa a 18 A. Considereu el flux constant i negligiu les pèrdues mecàniques.</p>
+<ol class="ap" type="a">
+<li>Calculeu el corrent d'excitació, el corrent de l'induït i la fcem a plena càrrega. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu la potència útil, el rendiment i el parell a plena càrrega. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu la velocitat quan el consum és de 18 A. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu el parell en aquesta segona situació i comenteu-ne el resultat. <span class="pts">[0,5 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> I<sub>exc</sub> = 230/115 → <span class="res">2 A</span> · I<sub>i</sub> = 32 − 2 → <span class="res">30 A</span> · ε'₁ = 230 − 0,4·30 → <span class="res">ε'₁ = 218 V</span></div>
+<div class="step"><span class="k">b)</span> P<sub>u</sub> = ε'·I<sub>i</sub> = 218·30 → <span class="res">6540 W</span> · P<sub>abs</sub> = 230·32 = 7360 W · η = 6540/7360 → <span class="res">88,86 %</span> · ω₁ = 2·π·1450/60 = 151,8 rad/s · M₁ = 6540/151,8 → <span class="res">M₁ = 43,07 N·m</span></div>
+<div class="step"><span class="k">c)</span> I<sub>exc</sub> no canvia (2 A) → I<sub>i2</sub> = 16 A · ε'₂ = 230 − 0,4·16 = 223,6 V · n₂ = n₁·ε'₂/ε'₁ = 1450·223,6/218 → <span class="res">n₂ = 1487 min⁻¹</span></div>
+<div class="step"><span class="k">d)</span> P<sub>u2</sub> = 223,6·16 = 3578 W · ω₂ = 2·π·1487/60 = 155,7 rad/s · M₂ = 3578/155,7 → <span class="res">M₂ = 22,97 N·m</span>. Amb flux constant el parell és proporcional al corrent de l'induït (16/30 de M₁): el parell baixa gairebé a la meitat però la velocitat només puja un 2,6 %: és el comportament típic del motor derivació.</div>
+</div></details></div>
+</section>
+
+<section class="blk" id="generador"><h2>5. Generador d'exercicis</h2>
+<div class="card noprint"><p style="margin-top:0">Cada clic genera un exercici nou. Escriu els resultats (amb coma o punt) i prem <b>Comprova</b>. S'accepta un error del 1 %.</p><div id="genBtns"></div></div>
+<div id="genOut"></div>
+<div class="card noprint"><b>Fitxa per imprimir:</b> un exercici de cada tipus amb la solució al final. <button class="btn sec" id="btnFitxa">Genera la fitxa</button> <button class="btn sec" id="btnPrint">Imprimeix / desa en PDF</button></div>
+<div id="fitxaOut"></div>
+</section>
+
+<section class="blk" id="test"><h2>6. Test tipus PAU</h2>
+<div class="card noprint"><p style="margin-top:0">8 preguntes, en contestes <b>només 5</b>. Encert +0,5 · error −0,16 · en blanc 0.</p><button class="btn" id="btnTest">Nou test</button></div>
+<div id="testOut"></div>
+</section>
+
+<section class="blk" id="simuladors"><h2>7. Simuladors</h2>
+<div class="grid">
+  <a class="tile" href="simuladors/motor.html"><h3>Motor de corrent continu i asíncron</h3><p>Sèrie, derivació, independent i asíncron trifàsic: esquema amb corrents, balanç de potències, corba n-M, resolució pas a pas, enunciat tipus PAU i vista 3D.</p><span class="lvl p">nivell PAU</span></a>
+</div>
+</section>
+<footer>Tecnologia i Enginyeria II · 2n BAT · INS Montserrat Roig. Exercicis tipus PAU inventats per practicar.</footer>
+</main>
+<script src="assets/bloc.js"></script>
+<script src="assets/maquines.js"></script>
+</body>
+</html>
