@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estructures i esforços · 3r ESO</title>
+<link rel="stylesheet" href="../assets/estil.css?v=3">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html">Tecnologia i Digitalització · 3r ESO</a>
+  <nav><a href="index.html">Inici</a><a href="index.html#simuladors">Simuladors</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">Tecnologia</a> / <a href="index.html">3r ESO</a> / Estructures i esforços</p>
+  <div class="hero">
+    <h1>Estructures i esforços</h1>
+    <p>Les forces, les propietats mecàniques dels materials, els esforços i les estructures: tipus, elements, perfils, unions i estabilitat.</p>
+  </div>
+  <nav class="toc noprint" aria-label="Apartats">
+    <a href="#teoria">1. Teoria</a><a href="#esquema">2. Esquema</a><a href="#exemples">3. Exemples resolts</a><a href="#exercicis">4. Exercicis</a><a href="#generador">5. Generador</a><a href="#test">6. Test</a>
+  </nav>
+
+<section class="blk" id="teoria"><h2>1. Teoria</h2>
+
+<h3>1.1 Les forces</h3>
+<div class="card">
+<ul>
+<li>Una <b>força</b> és tota acció capaç de deformar un cos o de canviar-ne el moviment. Pot actuar <b>per contacte</b> (empènyer una porta) o <b>a distància</b> (el pes, un imant).</li>
+<li>La unitat de força és el <b>newton (N)</b>. Es mesura amb el <b>dinamòmetre</b>, una molla que s'allarga més com més gran és la força.</li>
+<li>Es representa amb una <b>fletxa (vector)</b>: té un punt d'aplicació, una direcció, un sentit i un mòdul (el valor, la llargada de la fletxa).</li>
+<li>El <b>pes</b> és la força amb què la Terra atrau els cossos: <span class="f">P = m · g</span>, amb g = 9,8 m/s².</li>
+<li>Si diverses forces actuen en la mateixa direcció, la <b>resultant</b> és la suma si tenen el mateix sentit i la resta si tenen sentits contraris.</li>
+</ul>
+<svg class="fig" viewBox="0 0 560 120" width="560" role="img" aria-label="Forces del mateix sentit se sumen i de sentit contrari es resten">
+ <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#215f89"/></marker></defs>
+ <rect x="90" y="40" width="50" height="40" fill="#e0b27a" stroke="#8a5a00" stroke-width="2"/>
+ <path d="M140,52 H200" stroke="#c0392b" stroke-width="4" marker-end="url(#fa)"/><path d="M140,70 H230" stroke="#215f89" stroke-width="4" marker-end="url(#fb)"/>
+ <text x="115" y="105" font-size="13" text-anchor="middle" fill="currentColor">mateix sentit: R = F₁ + F₂</text>
+ <rect x="390" y="40" width="50" height="40" fill="#e0b27a" stroke="#8a5a00" stroke-width="2"/>
+ <path d="M440,60 H520" stroke="#c0392b" stroke-width="4" marker-end="url(#fa)"/><path d="M390,60 H340" stroke="#215f89" stroke-width="4" marker-end="url(#fb)"/>
+ <text x="415" y="105" font-size="13" text-anchor="middle" fill="currentColor">sentit contrari: R = F₁ − F₂</text>
+</svg>
+</div>
+
+<h3>1.2 Propietats mecàniques dels materials</h3>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Propietat</th><th>Què vol dir</th><th>Exemple</th></tr>
+<tr><td><b>Resistència</b></td><td>Suportar forces sense deformar-se excessivament ni trencar-se</td><td>acer, fusta, molts plàstics</td></tr>
+<tr><td><b>Tenacitat</b> / fragilitat</td><td>Suportar cops sense trencar-se. El contrari és la fragilitat</td><td>martell (tenaç) · vidre (fràgil)</td></tr>
+<tr><td><b>Elasticitat</b></td><td>Recuperar la forma original quan deixa d'actuar la força</td><td>goma, molla</td></tr>
+<tr><td><b>Plasticitat</b></td><td>Deformar-se de manera permanent sense trencar-se. <b>Ductilitat</b>: en fils · <b>mal·leabilitat</b>: en làmines</td><td>plastilina, metalls calents · coure (fils) · alumini (paper d'alumini)</td></tr>
+<tr><td><b>Duresa</b></td><td>Oposició a ser ratllat per un altre material</td><td>diamant, vidre (durs) · fusta (tova)</td></tr>
+</table></div>
+
+<h3>1.3 Els esforços</h3>
+<div class="card">
+<p style="margin-top:0">Un <b>esforç</b> és l'efecte que fan les forces a l'interior d'un cos. N'hi ha cinc tipus:</p>
+<svg class="fig" viewBox="0 0 660 170" width="660" role="img" aria-label="Esforços de tracció, compressió, flexió, torsió i cisallament">
+ <defs><marker id="ea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+ <g stroke="#c0392b" stroke-width="3" fill="none">
+  <!-- tracció -->
+  <path d="M40,70 H12" marker-end="url(#ea)"/><path d="M100,70 H128" marker-end="url(#ea)"/>
+  <!-- compressió -->
+  <path d="M152,70 H175" marker-end="url(#ea)"/><path d="M262,70 H239" marker-end="url(#ea)"/>
+  <!-- flexió -->
+  <path d="M340,25 V52" marker-end="url(#ea)"/>
+  <!-- torsió -->
+  <path d="M440,48 a14,22 0 1 1 0,44" marker-end="url(#ea)"/><path d="M520,92 a14,22 0 1 1 0,-44" marker-end="url(#ea)"/>
+  <!-- cisallament -->
+  <path d="M600,30 V58" marker-end="url(#ea)"/><path d="M620,112 V84" marker-end="url(#ea)"/>
+ </g>
+ <rect x="40" y="58" width="60" height="24" fill="#dbeaf5" stroke="#215f89" stroke-width="2"/>
+ <rect x="178" y="56" width="58" height="28" fill="#dbeaf5" stroke="#215f89" stroke-width="2"/>
+ <path d="M290,60 Q340,78 390,60 L390,78 Q340,96 290,78 Z" fill="#dbeaf5" stroke="#215f89" stroke-width="2"/><path d="M286,82 l-8,14 h16 z M394,82 l-8,14 h16 z" fill="#1e7a46"/>
+ <rect x="440" y="58" width="80" height="24" fill="#dbeaf5" stroke="#215f89" stroke-width="2"/>
+ <rect x="580" y="60" width="20" height="22" fill="#dbeaf5" stroke="#215f89" stroke-width="2"/><rect x="600" y="60" width="40" height="22" fill="#dbeaf5" stroke="#215f89" stroke-width="2" transform="translate(0,6)"/>
+ <g font-size="13" font-weight="700" text-anchor="middle" fill="currentColor"><text x="70" y="130">Tracció</text><text x="207" y="130">Compressió</text><text x="340" y="130">Flexió</text><text x="480" y="130">Torsió</text><text x="610" y="140">Cisallament</text></g>
+ <g font-size="11" text-anchor="middle" fill="var(--mute)"><text x="70" y="148">estira</text><text x="207" y="148">aixafa</text><text x="340" y="148">corba</text><text x="480" y="148">retorça</text><text x="610" y="158">talla</text></g>
+</svg>
+<div class="tablewrap"><table class="ftab">
+<tr><th>Esforç</th><th>Com actuen les forces</th><th>Exemples</th></tr>
+<tr><td><b>Tracció</b></td><td>Dues forces oposades que tendeixen a estirar o allargar el cos. La resistència depèn del material i del gruix (secció)</td><td>cables d'un funicular, tirants, la corda d'una politja</td></tr>
+<tr><td><b>Compressió</b></td><td>Forces que tendeixen a aixafar o escurçar el cos. Si la peça és llarga i prima es pot doblegar: <b>vinclament</b></td><td>pilars, columnes, potes d'una cadira</td></tr>
+<tr><td><b>Flexió</b></td><td>Força perpendicular a l'eix de la peça, que tendeix a corbar-la. Depèn del material, la longitud i la forma de la secció</td><td>bigues, ponts, canya de pescar, prestatge</td></tr>
+<tr><td><b>Torsió</b></td><td>Forces que fan girar o retorçar la peça</td><td>clau en un pany, tornavís, eix d'un motor</td></tr>
+<tr><td><b>Cisallament</b></td><td>Dues forces oposades molt properes que tendeixen a tallar la peça</td><td>tisores, cargols i reblons d'una unió</td></tr>
+</table></div>
+</div>
+
+<h3>1.4 Les estructures</h3>
+<div class="card">
+<ul>
+<li>Una <b>estructura</b> és un conjunt de peces unides entre si que fan de suport o d'esquelet. Funcions: <b>suportar pesos</b> (les càrregues i el seu propi pes), <b>suportar altres forces</b> (vent, neu…) i <b>mantenir unides</b> totes les peces donant resistència i estabilitat al conjunt.</li>
+<li>Requisits: ha de ser <b>resistent</b>, <b>estable</b> (que no es tombi) i <b>rígida</b> (que no es deformi gaire).</li>
+</ul>
+<div class="tablewrap"><table class="ftab">
+<tr><th>Tipus</th><th>Com són</th><th>Exemples</th></tr>
+<tr><td><b>Massives</b></td><td>Gran concentració de material, estables i pesants</td><td>piràmides, preses, muralles</td></tr>
+<tr><td><b>Voltades</b></td><td>Hi predominen arcs, voltes i cúpules</td><td>esglésies, ponts romans</td></tr>
+<tr><td><b>Entramades</b></td><td>Elements horitzontals (bigues) i verticals (pilars) units. Formigó armat, fusta</td><td>estructura d'un edifici</td></tr>
+<tr><td><b>Triangulades (d'armadura)</b></td><td>Barres unides formant triangles. Lleugeres i resistents</td><td>torre d'alta tensió, grua, Torre Eiffel</td></tr>
+<tr><td><b>Penjants</b></td><td>El pes se suporta amb cables o tirants</td><td>pont penjant, pont atirantat</td></tr>
+<tr><td><b>Laminars (de carcassa)</b></td><td>Làmines o plafons units</td><td>carrosseria d'un cotxe, llauna, carcassa del mòbil</td></tr>
+<tr><td><b>Pneumàtiques</b> i <b>geodèsiques</b></td><td>Inflables i lleugeres · xarxa d'hexàgons i pentàgons</td><td>castells inflables · cúpules geodèsiques</td></tr>
+</table></div>
+</div>
+
+<h3>1.5 Elements, triangulació, perfils i unions</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 560 150" width="560" role="img" aria-label="Un quadrat es deforma i un triangle és rígid">
+ <g fill="none" stroke="#215f89" stroke-width="4"><path d="M40,120 H140 V20 H40 Z"/><path d="M190,120 H290 L320,20 H220 Z" stroke-dasharray="6 5"/><path d="M380,120 H480 V20 H380 Z M380,120 L480,20"/></g>
+ <g fill="#1e7a46"><circle cx="40" cy="120" r="5"/><circle cx="140" cy="120" r="5"/><circle cx="140" cy="20" r="5"/><circle cx="40" cy="20" r="5"/><circle cx="380" cy="120" r="5"/><circle cx="480" cy="120" r="5"/><circle cx="480" cy="20" r="5"/><circle cx="380" cy="20" r="5"/></g>
+ <path d="M150,70 H180" stroke="#c0392b" stroke-width="3"/><path d="M174,64 L182,70 L174,76" fill="none" stroke="#c0392b" stroke-width="3"/>
+ <g font-size="12" text-anchor="middle" fill="currentColor"><text x="90" y="142">quadrat articulat</text><text x="255" y="142">es deforma</text><text x="430" y="142">amb una diagonal: triangles rígids</text></g>
+</svg>
+<ul>
+<li><b>Elements</b>: <b>fonaments</b> (repartir el pes al terreny), <b>pilars i columnes</b> (compressió), <b>bigues</b> (horitzontals, suporten càrregues: flexió), <b>tirants i tensors</b> (tracció), <b>tornapuntes</b> (barres inclinades que reforcen una unió, com en una prestatgeria o una teulada).</li>
+<li><b>Triangulació</b>: el triangle és l'única figura que no es deforma si les unions són articulades. Per això les estructures metàl·liques es fan amb triangles.</li>
+<li><b>Estructures metàl·liques</b> (es van estendre al segle XIX, amb la Revolució Industrial): gran resistència, pesen menys i es munten més ràpid. Inconvenients: l'acer <b>es rovella</b> (cal pintar-lo) i en cas d'<b>incendi</b> es deforma molt. Per això als habitatges es fa servir el formigó armat.</li>
+<li><b>Perfils</b>: barres d'acer laminat amb una secció determinada (en I o doble T: IPN, en T, en L o angular, en U, tubulars, rodons…). Per demanar-ne cal dir el tipus, la mida de la secció i la llargada: «1500 mm de perfil IPN 80» vol dir 1,5 m de perfil en doble T de 80 mm d'alçada.</li>
+<li><b>Unions</b>: poden ser <b>rígides</b> (no deixen girar, per exemple la soldadura) o <b>articulades</b> (permeten girar). El punt on s'uneixen les barres és el <b>nus</b>. Les estructures fixes se solden; les desmuntables s'uneixen amb cargols i femelles.</li>
+</ul>
+</div>
+
+<h3>1.6 Estabilitat</h3>
+<div class="card">
+<p style="margin-top:0">Una estructura és estable si no es tomba. Per fer-la més estable:</p>
+<ul>
+<li>fixar-la a terra amb claus, cargols o <b>fonaments</b>;</li>
+<li>augmentar la <b>massa de la base</b> i <b>abaixar el centre de gravetat</b>;</li>
+<li>augmentar la <b>superfície de la base</b> de suport;</li>
+<li>col·locar-hi <b>tirants</b> o cables tensors.</li>
+</ul>
+</div>
+</section>
+
+<section class="blk" id="esquema"><h2>2. Esquema</h2>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Concepte</th><th>Resum</th></tr>
+<tr><td>Força</td><td>N (newtons) · dinamòmetre · vector · <span class="f">P = m·g</span> · resultant: suma (mateix sentit) o resta (sentit contrari)</td></tr>
+<tr><td>Propietats</td><td>resistència · tenacitat/fragilitat · elasticitat · plasticitat (ductilitat, mal·leabilitat) · duresa</td></tr>
+<tr><td>Esforços</td><td>tracció (estira) · compressió (aixafa, vinclament) · flexió (corba) · torsió (retorça) · cisallament (talla)</td></tr>
+<tr><td>Tipus d'estructures</td><td>massives · voltades · entramades · triangulades · penjants · laminars · neumàtiques · geodèsiques</td></tr>
+<tr><td>Elements</td><td>fonaments · pilars (compressió) · bigues (flexió) · tirants (tracció) · tornapuntes · nusos</td></tr>
+<tr><td>Estabilitat</td><td>fixar · base més gran i pesant · centre de gravetat baix · tirants</td></tr>
+</table></div>
+</section>
+
+<section class="blk" id="exemples"><h2>3. Exemples resolts</h2>
+<div class="card"><h3 style="margin-top:0">Exemple 1. Identifica els esforços <span class="lvl b">bàsic</span></h3>
+<p>Quin esforç principal suporta cada element: la cadena d'un gronxador, la pota d'una taula, un trampolí quan hi saltem, una clau que obre un pany i el paper quan el tallem amb tisores?</p>
+<div class="step"><span class="k">Cadena del gronxador:</span> el pes l'estira → <span class="res">tracció</span></div>
+<div class="step"><span class="k">Pota de la taula:</span> el pes de la taula l'aixafa → <span class="res">compressió</span></div>
+<div class="step"><span class="k">Trampolí:</span> la força és perpendicular a la peça i la corba → <span class="res">flexió</span></div>
+<div class="step"><span class="k">Clau:</span> la fem girar → <span class="res">torsió</span> · <span class="k">Paper:</span> dues fulles molt properes → <span class="res">cisallament</span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 2. Pes i forces <span class="lvl b">bàsic</span></h3>
+<p>Un llum de 6 kg penja d'un cable. Quina força suporta el cable i quin esforç fa?</p>
+<div class="step"><span class="k">Pes:</span> P = m·g = 6·9,8 → <span class="res">58,8 N</span>. El cable aguanta aquesta força i treballa a <span class="res">tracció</span>.</div>
+<p style="margin:10px 0 4px">Dues persones estiren una caixa cap a la dreta amb 120 N i 85 N, i una altra l'estira cap a l'esquerra amb 150 N.</p>
+<div class="step"><span class="k">Resultant:</span> R = 120 + 85 − 150 → <span class="res">55 N cap a la dreta</span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 3. Estabilitat <span class="lvl p">mitjà</span></h3>
+<p>Com faries més estable una cistella de bàsquet mòbil?</p>
+<div class="step">Fer la base més ampla i posar-hi contrapès (més massa a baix i centre de gravetat més baix). Si és possible, ancorar-la a terra.</div>
+</div>
+</section>
+
+<section class="blk" id="exercicis"><h2>4. Exercicis</h2>
+<div class="card"><h3 style="margin-top:0">Exercici 1. Esforços en una bicicleta <span class="lvl b">bàsic</span></h3>
+<p>Indica l'esforç principal de: a) el radi d'una roda que aguanta el pes penjat de la llanta superior; b) el seient quan t'hi asseus (pensa en la tija vertical); c) el manillar quan gires; d) el cable del fre quan prems la maneta.</p>
+<details class="sol"><summary>Solució</summary><div><div class="step">a) <span class="res">tracció</span> · b) la tija vertical, <span class="res">compressió</span> · c) <span class="res">torsió</span> (i flexió) · d) <span class="res">tracció</span></div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 2. Tipus d'estructura <span class="lvl b">bàsic</span></h3>
+<p>Classifica: una grua de construcció, un casc de moto, l'aqüeducte de Segòvia, un pont penjant, una presa i una tenda de campanya inflable.</p>
+<details class="sol"><summary>Solució</summary><div><div class="step">Grua: <span class="res">triangulada</span> · casc: <span class="res">laminar</span> · aqüeducte: <span class="res">voltada</span> · pont penjant: <span class="res">penjant</span> · presa: <span class="res">massiva</span> · tenda inflable: <span class="res">pneumàtica</span></div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 3. Forces sobre una prestatgeria <span class="lvl p">mitjà</span></h3>
+<p>Un prestatge aguanta 15 kg de llibres i està subjecte amb dos tornapuntes iguals.</p>
+<ol class="ap" type="a"><li>Calcula el pes dels llibres.</li><li>Si el pes es reparteix igual entre els dos suports, quina força aguanta cadascun?</li><li>Quin esforç fa el prestatge?</li></ol>
+<details class="sol"><summary>Solució</summary><div><div class="step"><span class="k">a)</span> P = 15·9,8 → <span class="res">147 N</span></div><div class="step"><span class="k">b)</span> 147/2 → <span class="res">73,5 N</span></div><div class="step"><span class="k">c)</span> la càrrega és perpendicular a la fusta → <span class="res">flexió</span></div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 4. Propietats <span class="lvl p">mitjà</span></h3>
+<p>Quina propietat necessita cada material? a) El cable de coure d'una instal·lació elèctrica. b) La goma d'un tirador. c) La broca d'un trepant. d) El vidre d'una ampolla (quina li falta?). e) El paper d'alumini.</p>
+<details class="sol"><summary>Solució</summary><div><div class="step">a) <span class="res">ductilitat</span> · b) <span class="res">elasticitat</span> · c) <span class="res">duresa</span> · d) és dur però <span class="res">fràgil</span>: li falta tenacitat · e) <span class="res">mal·leabilitat</span></div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 5. Torre d'antena <span class="lvl s">repte</span></h3>
+<p>Volem construir una antena de 6 m al terrat. Explica quin tipus d'estructura faries servir, com evitaries que es deformi i com la faries estable. Quin esforç faran els cables que la subjecten?</p>
+<details class="sol"><summary>Solució</summary><div><div class="step">Estructura <span class="res">triangulada</span> (barres d'acer o alumini formant triangles: rígida i lleugera). Unions soldades o amb cargols. Per fer-la estable: base ancorada al terrat i <span class="res">tirants</span> o cables tensors en tres direccions, que treballen a <span class="res">tracció</span>. Si és d'acer, cal pintar-la perquè no es rovelli.</div></div></details></div>
+</section>
+
+<section class="blk" id="generador"><h2>5. Generador d'exercicis</h2>
+<div class="card noprint"><p style="margin-top:0">Cada clic genera un exercici nou. Escriu els resultats i prem <b>Comprova</b>. Fes servir g = 9,8 m/s².</p><div id="genBtns"></div></div>
+<div id="genOut"></div>
+<div class="card noprint"><b>Fitxa per imprimir:</b> un exercici de cada tipus amb la solució al final. <button class="btn sec" id="btnFitxa">Genera la fitxa</button> <button class="btn sec" id="btnPrint">Imprimeix / desa en PDF</button></div>
+<div id="fitxaOut"></div>
+</section>
+
+<section class="blk" id="test"><h2>6. Test</h2>
+<div class="card noprint"><p style="margin-top:0">10 preguntes. Cada encert suma 1 punt i els errors no resten.</p><button class="btn" id="btnTest">Nou test</button></div>
+<div id="testOut"></div>
+</section>
+<footer>Web creada per <b>Paco Calvache</b>, professor de Tecnologia de l'INS Montserrat Roig, amb l'ajuda de Claude (IA).</footer>
+</main>
+<script src="../assets/tq.js?v=3"></script>
+<script src="../assets/bloc.js?v=3"></script>
+<script src="estructures.js?v=3"></script>
+</body>
+</html>

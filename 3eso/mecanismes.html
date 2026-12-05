@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mecanismes · 3r ESO</title>
+<link rel="stylesheet" href="../assets/estil.css?v=3">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html">Tecnologia i Digitalització · 3r ESO</a>
+  <nav><a href="index.html">Inici</a><a href="index.html#simuladors">Simuladors</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">Tecnologia</a> / <a href="index.html">3r ESO</a> / Mecanismes</p>
+  <div class="hero">
+    <h1>Mecanismes</h1>
+    <p>Engranatges i trens d'engranatges, relació de transmissió, politges amb corretja, cadena (plat i pinyó), velocitat d'una bicicleta i mecanismes de transformació del moviment.</p>
+  </div>
+  <nav class="toc noprint" aria-label="Apartats">
+    <a href="#teoria">1. Teoria</a><a href="#formules">2. Fórmules</a><a href="#exemples">3. Exemples resolts</a><a href="#exercicis">4. Exercicis</a><a href="#generador">5. Generador</a><a href="#test">6. Test</a><a href="#simuladors">7. Simulador</a>
+  </nav>
+
+<section class="blk" id="teoria"><h2>1. Teoria</h2>
+
+<h3>1.1 Engranatges</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 560 170" width="560" role="img" aria-label="Engranatge motriu petit i engranatge de sortida gran que giren en sentits contraris">
+ <defs><marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+ <circle cx="170" cy="85" r="40" fill="#dbeaf5" stroke="#215f89" stroke-width="7" stroke-dasharray="7 4"/><circle cx="170" cy="85" r="4" fill="currentColor"/>
+ <circle cx="290" cy="85" r="76" fill="#fde2dc" stroke="#c0392b" stroke-width="7" stroke-dasharray="7 4"/><circle cx="290" cy="85" r="5" fill="currentColor"/>
+ <path d="M150,35 a55,55 0 0 1 40,0" fill="none" stroke="#c0392b" stroke-width="2.4" marker-end="url(#ga)"/><path d="M318,4 a90,90 0 0 0 -56,0" fill="none" stroke="#c0392b" stroke-width="2.4" marker-end="url(#ga)"/>
+ <g font-size="13" font-weight="700" fill="currentColor"><text x="120" y="150">Motriu: Z<tspan font-size="10" dy="3">m</tspan><tspan dy="-3">, N</tspan><tspan font-size="10" dy="3">m</tspan></text><text x="380" y="120">Sortida: Z<tspan font-size="10" dy="3">s</tspan><tspan dy="-3">, N</tspan><tspan font-size="10" dy="3">s</tspan></text></g>
+ <text x="420" y="60" font-size="13" fill="var(--mute)">giren en sentit contrari</text>
+</svg>
+<ul>
+<li>Els <b>engranatges</b> són rodes dentades que transmeten el moviment de rotació entre dos eixos. La roda que rep el moviment del motor és la <b>motriu</b> (m) i la que l'entrega, la de <b>sortida</b> o conduïda (s).</li>
+<li>Dos engranatges en contacte giren en <b>sentit contrari</b>.</li>
+<li>Es compleix: <span class="f">Z<sub>m</sub> · N<sub>m</sub> = Z<sub>s</sub> · N<sub>s</sub></span> (Z: nombre de dents · N: velocitat en rpm, voltes per minut).</li>
+<li>Si la roda de sortida és <b>més petita</b>, gira més de pressa: <b>multiplicador</b>. Si és <b>més gran</b>, gira més a poc a poc: <b>reductor</b> (però fa més força).</li>
+<li>Un <b>tren d'engranatges</b> té més de dos engranatges. Si estan tots en línia, cada un gira al revés del següent. En un tren <b>compost</b>, dues rodes van muntades al mateix eix i giren a la mateixa velocitat.</li>
+</ul>
+</div>
+
+<h3>1.2 Relació de transmissió</h3>
+<div class="card">
+<p style="text-align:center"><span class="f">i = Z<sub>m</sub> / Z<sub>s</sub> = N<sub>s</sub> / N<sub>m</sub></span></p>
+<ul>
+<li><b>i &gt; 1</b> → multiplicador (la sortida gira més de pressa) · <b>i &lt; 1</b> → reductor · <b>i = 1</b> → mateixa velocitat.</li>
+<li>En un tren compost, la relació total és el <b>producte</b> de les relacions de cada parell: i = i₁ · i₂.</li>
+</ul>
+</div>
+
+<h3>1.3 Politges amb corretja i transmissió per cadena</h3>
+<div class="card">
+<ul>
+<li>Dues <b>politges unides per una corretja</b> giren en el <b>mateix sentit</b>: <span class="f">D<sub>m</sub> · N<sub>m</sub> = D<sub>s</sub> · N<sub>s</sub></span> (D: diàmetre). Es fan servir a les rentadores, als trepants de columna…</li>
+<li>La <b>transmissió per cadena</b> uneix dues rodes dentades (plat i pinyó de la bicicleta). També giren en el mateix sentit: <span class="f">Z<sub>m</sub> · N<sub>m</sub> = Z<sub>s</sub> · N<sub>s</sub></span>.</li>
+</ul>
+</div>
+
+<h3>1.4 Velocitat d'una roda (bicicleta)</h3>
+<div class="card">
+<ul>
+<li>A cada volta, la roda avança una distància igual al seu <b>perímetre</b>: <span class="f">P = 2 · π · r</span> (π = 3,14; r en metres).</li>
+<li>Velocitat lineal: <span class="f">v = N · P</span> (m/min, amb N en rpm). Per passar a m/s es divideix entre 60, i de m/s a km/h es multiplica per 3,6.</li>
+<li>A la bicicleta, la roda posterior gira amb el pinyó: N<sub>roda</sub> = N<sub>pinyó</sub>. Amb un plat gran i un pinyó petit anem més de pressa però costa més pedalar; per pujar una pendent, plat petit i pinyó gran.</li>
+</ul>
+</div>
+
+<h3>1.5 Transformació del moviment</h3>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Mecanisme</th><th>Moviment d'entrada → sortida</th><th>Exemples</th></tr>
+<tr><td><b>Pinyó i cremallera</b></td><td>circular ↔ rectilini</td><td>porta corredissa, trepant de columna, direcció del cotxe, tren de cremallera</td></tr>
+<tr><td><b>Cargol sense fi i roda dentada</b></td><td>circular → circular (eixos perpendiculars). Redueix molt la velocitat: el cargol compta com un engranatge d'<b>1 dent</b> (Z<sub>m</sub> = 1)</td><td>clau d'afinació de la guitarra, elevadors, cintes transportadores</td></tr>
+<tr><td><b>Lleva i excèntrica</b></td><td>circular → alternatiu (puja i baixa)</td><td>vàlvules del motor, màquina de cosir</td></tr>
+<tr><td><b>Biela i manovella</b></td><td>rectilini alternatiu ↔ circular</td><td>motor de combustió, locomotora de vapor, màquina de cosir</td></tr>
+<tr><td><b>Junta de Cardan</b></td><td>circular entre eixos que no estan alineats</td><td>transmissió dels cotxes</td></tr>
+</table></div>
+</section>
+
+<section class="blk" id="formules"><h2>2. Fórmules</h2>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Concepte</th><th>Fórmula</th><th>Unitats</th></tr>
+<tr><td>Engranatges i cadena</td><td class="f">Z<sub>m</sub> · N<sub>m</sub> = Z<sub>s</sub> · N<sub>s</sub></td><td>dents, rpm</td></tr>
+<tr><td>Politges amb corretja</td><td class="f">D<sub>m</sub> · N<sub>m</sub> = D<sub>s</sub> · N<sub>s</sub></td><td>cm o mm, rpm</td></tr>
+<tr><td>Relació de transmissió</td><td class="f">i = Z<sub>m</sub>/Z<sub>s</sub> = N<sub>s</sub>/N<sub>m</sub></td><td>— (i &gt; 1 multiplicador, i &lt; 1 reductor)</td></tr>
+<tr><td>Tren compost</td><td class="f">i = i₁ · i₂</td><td>—</td></tr>
+<tr><td>Cargol sense fi</td><td class="f">N<sub>s</sub> = N<sub>m</sub> / Z<sub>roda</sub></td><td>rpm</td></tr>
+<tr><td>Perímetre</td><td class="f">P = 2 · π · r</td><td>m (π = 3,14)</td></tr>
+<tr><td>Velocitat lineal</td><td class="f">v = N · P</td><td>m/min · ÷60 → m/s · ×3,6 → km/h</td></tr>
+<tr><td>Pes</td><td class="f">P = m · g</td><td>N (g = 9,8 m/s²)</td></tr>
+</table></div>
+</section>
+
+<section class="blk" id="exemples"><h2>3. Exemples resolts</h2>
+<div class="card"><h3 style="margin-top:0">Exemple 1. Dos engranatges <span class="lvl b">bàsic</span></h3>
+<p>Un engranatge motriu de 24 dents gira a 500 rpm i mou un de sortida de 60 dents.</p>
+<div class="step"><span class="k">Velocitat:</span> 24·500 = 60·N<sub>s</sub> → N<sub>s</sub> = 12 000/60 → <span class="res">N<sub>s</sub> = 200 rpm</span></div>
+<div class="step"><span class="k">Relació:</span> i = 24/60 → <span class="res">i = 0,4</span> → i &lt; 1: <b>reductor</b></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 2. Tren de tres engranatges <span class="lvl p">mitjà</span></h3>
+<p>A (30 dents, motriu) gira a 400 rpm en sentit horari i engrana amb B (15 dents), que engrana amb C (45 dents).</p>
+<div class="step"><span class="k">B:</span> 30·400 = 15·N<sub>B</sub> → <span class="res">N<sub>B</sub> = 800 rpm</span>, en sentit antihorari</div>
+<div class="step"><span class="k">C:</span> 15·800 = 45·N<sub>C</sub> → <span class="res">N<sub>C</sub> = 266,7 rpm</span>, en sentit horari (com A)</div>
+<div class="step"><span class="k">Relació total:</span> i = N<sub>C</sub>/N<sub>A</sub> = 266,7/400 → <span class="res">i = 0,6667</span> (reductor). La roda B del mig no canvia la relació, només el sentit.</div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 3. Tren compost <span class="lvl s">repte</span></h3>
+<p>A (16 dents) gira a 1000 rpm i engrana amb B (48 dents). C (12 dents) va al mateix eix que B i engrana amb D (36 dents).</p>
+<div class="step"><span class="k">B i C:</span> N<sub>B</sub> = 1000·16/48 → <span class="res">333,3 rpm</span> = N<sub>C</sub> (mateix eix)</div>
+<div class="step"><span class="k">D:</span> N<sub>D</sub> = 333,3·12/36 → <span class="res">111,1 rpm</span></div>
+<div class="step"><span class="k">Relació total:</span> i = (16/48)·(12/36) → <span class="res">i = 0,1111</span> (reductor)</div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 4. Politges i cargol sense fi <span class="lvl b">bàsic</span></h3>
+<p>Un motor a 1500 rpm té una politja de 8 cm que mou, amb una corretja, una politja de 24 cm. A part, un cargol sense fi a 900 rpm mou una roda de 30 dents.</p>
+<div class="step"><span class="k">Politges:</span> 8·1500 = 24·N<sub>s</sub> → <span class="res">N<sub>s</sub> = 500 rpm</span> (mateix sentit)</div>
+<div class="step"><span class="k">Cargol sense fi:</span> Z<sub>m</sub> = 1 → N<sub>s</sub> = 900·1/30 → <span class="res">30 rpm</span> · i = 1/30 = 0,03333</div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 5. Velocitat d'una bicicleta <span class="lvl p">mitjà</span></h3>
+<p>Una bicicleta té un plat de 44 dents i un pinyó d'11 dents. Pedalem a 70 rpm i la roda té un radi de 33 cm.</p>
+<div class="step"><span class="k">Roda:</span> N<sub>roda</sub> = N<sub>pinyó</sub> = 70·44/11 → <span class="res">280 rpm</span></div>
+<div class="step"><span class="k">Perímetre:</span> P = 2·3,14·0,33 → <span class="res">2,072 m</span></div>
+<div class="step"><span class="k">Velocitat:</span> v = 280·2,072 = 580,3 m/min → ÷60 = <span class="res">9,671 m/s</span> → ×3,6 = <span class="res">34,82 km/h</span></div>
+</div>
+</section>
+
+<section class="blk" id="exercicis"><h2>4. Exercicis</h2>
+<div class="note">Escriu les dades, la fórmula, el càlcul i el resultat amb unitats. Indica sempre si és multiplicador o reductor.</div>
+<div class="card"><h3 style="margin-top:0">Exercici 1. Batedora <span class="lvl b">bàsic</span></h3>
+<p>Una batedora té un engranatge motriu de 30 dents que gira a 250 rpm i mou un de 10 dents.</p>
+<ol class="ap" type="a"><li>Calcula la velocitat de sortida.</li><li>Calcula la relació de transmissió i classifica el sistema.</li></ol>
+<details class="sol"><summary>Solució</summary><div><div class="step"><span class="k">a)</span> N<sub>s</sub> = 250·30/10 → <span class="res">750 rpm</span></div><div class="step"><span class="k">b)</span> i = 30/10 → <span class="res">i = 3</span> → <b>multiplicador</b></div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 2. Tren d'engranatges <span class="lvl p">mitjà</span></h3>
+<p>A (18 dents) és el motriu i gira a 360 rpm en sentit antihorari. Engrana amb B (36 dents), que engrana amb C (24 dents).</p>
+<ol class="ap" type="a"><li>Calcula N<sub>B</sub> i N<sub>C</sub>.</li><li>En quin sentit gira C?</li><li>Calcula la relació de transmissió total.</li></ol>
+<details class="sol"><summary>Solució</summary><div><div class="step"><span class="k">a)</span> N<sub>B</sub> = 360·18/36 → <span class="res">180 rpm</span> · N<sub>C</sub> = 180·36/24 → <span class="res">270 rpm</span></div><div class="step"><span class="k">b)</span> A antihorari → B horari → <span class="res">C antihorari</span></div><div class="step"><span class="k">c)</span> i = 270/360 = 18/24 → <span class="res">0,75</span> (reductor)</div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 3. Trepant de columna <span class="lvl p">mitjà</span></h3>
+<p>El motor d'un trepant gira a 1400 rpm i porta una politja de 6 cm. Volem que la broca giri a 420 rpm.</p>
+<ol class="ap" type="a"><li>Quin diàmetre ha de tenir la politja de la broca?</li><li>Calcula la relació de transmissió.</li></ol>
+<details class="sol"><summary>Solució</summary><div><div class="step"><span class="k">a)</span> 6·1400 = D<sub>s</sub>·420 → <span class="res">D<sub>s</sub> = 20 cm</span></div><div class="step"><span class="k">b)</span> i = 420/1400 → <span class="res">0,3</span> (reductor)</div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 4. Les marxes de la bici <span class="lvl s">repte</span></h3>
+<p>Una bicicleta té un plat de 40 dents i dos pinyons, de 16 i de 20 dents. Pedalem a 65 rpm i la roda té 32 cm de radi.</p>
+<ol class="ap" type="a"><li>Calcula les rpm de la roda amb cada pinyó.</li><li>Calcula el perímetre de la roda.</li><li>Calcula la velocitat en km/h amb cada pinyó. Quin triaries per pujar una pendent?</li></ol>
+<details class="sol"><summary>Solució</summary><div><div class="step"><span class="k">a)</span> Pinyó 16: 65·40/16 → <span class="res">162,5 rpm</span> · pinyó 20: 65·40/20 → <span class="res">130 rpm</span></div><div class="step"><span class="k">b)</span> P = 2·3,14·0,32 → <span class="res">2,010 m</span></div><div class="step"><span class="k">c)</span> Pinyó 16: 162,5·2,010/60·3,6 → <span class="res">19,59 km/h</span> · pinyó 20: <span class="res">15,67 km/h</span>. Per pujar, el pinyó de 20: es va més a poc a poc però costa menys pedalar.</div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 5. Reductor compost <span class="lvl s">repte</span></h3>
+<p>A (25 dents) gira a 1200 rpm i engrana amb B (75 dents). C (10 dents) va al mateix eix que B i engrana amb D (40 dents).</p>
+<ol class="ap" type="a"><li>Calcula N<sub>B</sub>, N<sub>C</sub> i N<sub>D</sub>.</li><li>Calcula la relació de transmissió total.</li></ol>
+<details class="sol"><summary>Solució</summary><div><div class="step"><span class="k">a)</span> N<sub>B</sub> = 1200·25/75 → <span class="res">400 rpm</span> = N<sub>C</sub> · N<sub>D</sub> = 400·10/40 → <span class="res">100 rpm</span></div><div class="step"><span class="k">b)</span> i = (25/75)·(10/40) → <span class="res">0,08333</span> (reductor: la sortida gira 12 vegades més a poc a poc)</div></div></details></div>
+</section>
+
+<section class="blk" id="generador"><h2>5. Generador d'exercicis</h2>
+<div class="card noprint"><p style="margin-top:0">Cada clic genera un exercici nou. Escriu els resultats i prem <b>Comprova</b>. Fes servir π = 3,14.</p><div id="genBtns"></div></div>
+<div id="genOut"></div>
+<div class="card noprint"><b>Fitxa per imprimir:</b> un exercici de cada tipus amb la solució al final. <button class="btn sec" id="btnFitxa">Genera la fitxa</button> <button class="btn sec" id="btnPrint">Imprimeix / desa en PDF</button></div>
+<div id="fitxaOut"></div>
+</section>
+
+<section class="blk" id="test"><h2>6. Test</h2>
+<div class="card noprint"><p style="margin-top:0">10 preguntes. Cada encert suma 1 punt i els errors no resten.</p><button class="btn" id="btnTest">Nou test</button></div>
+<div id="testOut"></div>
+</section>
+
+<section class="blk" id="simuladors"><h2>7. Simulador</h2>
+<div class="grid">
+  <div class="tile"><h3>Engranatges, politges i bicicleta</h3><p>Tria les dents i les velocitats: mira com giren, en quin sentit i a quina velocitat. Velocitat de la bici en km/h. Pas a pas i vista 3D.</p><span class="st pend">En preparació</span></div>
+</div>
+</section>
+<footer>Web creada per <b>Paco Calvache</b>, professor de Tecnologia de l'INS Montserrat Roig, amb l'ajuda de Claude (IA).</footer>
+</main>
+<script src="../assets/tq.js?v=3"></script>
+<script src="../assets/bloc.js?v=3"></script>
+<script src="mecanismes.js?v=3"></script>
+</body>
+</html>

@@ -25,16 +25,16 @@ function check(id,ex){ex.ans.forEach(function(a,i){var raw=$(id+'_'+i).value,v=r
  m.innerHTML=(!isNaN(x)&&Math.abs(x-a[2])<=Math.max(Math.abs(a[2])*0.01,0.005))?'<span class="ok">✔</span>':'<span class="bad">✘ revisa-ho</span>'})}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 document.addEventListener('DOMContentLoaded',function(){
- var B=window.BLOC;if(!B)return;var gb=$('genBtns'),go=$('genOut');
+ var B=window.BLOC;if(!B)return;if(B.eso)LV={b:['b','bàsic'],p:['p','mitjà'],s:['s','repte']};var gb=$('genBtns'),go=$('genOut');
  if(gb){Object.keys(B.tipus).forEach(function(k){var b=document.createElement('button');b.className='btn';b.textContent=B.tipus[k].nom;
   b.onclick=function(){var t=B.tipus[k],ex=t.gen(),c=card(t,ex,true);go.innerHTML=c.html;go.querySelector('[data-chk]').onclick=function(){check(c.id,ex)};go.scrollIntoView({behavior:'smooth',block:'start'})};gb.appendChild(b)});
-  $('btnFitxa').onclick=function(){var h='<div class="card"><h3 style="margin-top:0">Fitxa d\'exercicis · '+B.titol+'</h3><p style="margin:0">Tecnologia i Enginyeria II · 2n BAT · INS Montserrat Roig</p></div>';Object.keys(B.tipus).forEach(function(k){h+=card(B.tipus[k],B.tipus[k].gen(),false).html});$('fitxaOut').innerHTML=h};
+  $('btnFitxa').onclick=function(){var h='<div class="card"><h3 style="margin-top:0">Fitxa d\'exercicis · '+B.titol+'</h3><p style="margin:0">'+(B.capca||'Tecnologia i Enginyeria II · 2n BAT · INS Montserrat Roig')+'</p></div>';Object.keys(B.tipus).forEach(function(k){h+=card(B.tipus[k],B.tipus[k].gen(),false).html});$('fitxaOut').innerHTML=h};
   $('btnPrint').onclick=function(){$('fitxaOut').querySelectorAll('details').forEach(function(d){d.open=true});window.print()}}
  var cur=null;
  function pick8(bank){var key='tq_'+location.pathname,st;try{st=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){st=null}
  if(!st||!st.pool||st.n!==bank.length)st={n:bank.length,pool:[],last:[]};var idx=function(a){return a.filter(function(i){return i<bank.length})};st.pool=idx(st.pool);st.last=idx(st.last);
  var sel=[],fresh=function(i){return sel.indexOf(i)<0&&st.last.indexOf(i)<0};st.pool=st.pool.filter(fresh);
- while(sel.length<8){var cand=st.pool.filter(fresh);if(!cand.length){var all=[];for(var i=0;i<bank.length;i++)if(fresh(i))all.push(i);if(!all.length){for(var k=0;k<bank.length;k++)if(sel.indexOf(k)<0)all.push(k)}if(!all.length)break;st.pool=shuffle(all);continue}
+ var NQ=(window.BLOC&&window.BLOC.eso)?10:8;while(sel.length<NQ){var cand=st.pool.filter(fresh);if(!cand.length){var all=[];for(var i=0;i<bank.length;i++)if(fresh(i))all.push(i);if(!all.length){for(var k=0;k<bank.length;k++)if(sel.indexOf(k)<0)all.push(k)}if(!all.length)break;st.pool=shuffle(all);continue}
   var x=cand[0];st.pool.splice(st.pool.indexOf(x),1);sel.push(x)}
  st.last=sel;try{sessionStorage.setItem(key,JSON.stringify(st))}catch(e){}return sel.map(function(i){return bank[i]})}
  function newTest(){var qs=pick8(B.test).map(function(q){return typeof q==='function'?q():q}).map(function(q){return {q:q[0],o:shuffle(q[1].map(function(t,i){return {t:t,c:i===q[2]}}))}});cur=qs;
@@ -45,9 +45,10 @@ function markQ(i,q,s){document.querySelectorAll('input[name=tq'+i+']').forEach(f
  if(t){var m=document.createElement('span');m.className='mk';m.textContent=' '+t;l.appendChild(m)}})}
  function corr(){var count=0,c=0,w=0;cur.forEach(function(q,i){var s=document.querySelector('input[name=tq'+i+']:checked'),fb=$('tf'+i),right=q.o.findIndex(function(o){return o.c});markQ(i,q,s);
    var txt='Correcta: '+String.fromCharCode(97+right)+') '+q.o[right].t;if(!s){fb.innerHTML='<small style="color:var(--mute)">En blanc · la correcta és la marcada en verd</small>';return}
-   count++;var counted=count<=5,good=q.o[+s.value].c;if(counted){if(good)c++;else w++}
+   count++;var counted=B.eso||count<=5,good=q.o[+s.value].c;if(counted){if(good)c++;else w++}
    fb.innerHTML=(good?'<span class="ok">✔ Correcta</span>':'<span class="bad">✘ Incorrecta</span> · <small>la correcta és la marcada en verd</small>')+(counted?'':' <small>(no compta: ja n\'havies contestat 5)</small>')});
-  var nota=Math.max(0,c*0.5-w*0.16),r=$('tRes');r.hidden=false;
+  var r=$('tRes');r.hidden=false;if(B.eso){r.innerHTML='<b>Nota: '+U.f4(c*10/cur.length)+' / 10</b> · encerts: '+c+' de '+cur.length+(count<cur.length?' · en blanc: '+(cur.length-count):'');return}
+  var nota=Math.max(0,c*0.5-w*0.16);
   r.innerHTML='<b>Puntuació: '+U.f4(nota)+' / 2,5 punts</b> · encerts comptats: '+c+' · errors comptats: '+w+(count>5?'<br><small>Has contestat '+count+' preguntes: a la PAU només es corregeixen les 5 primeres.</small>':'')+(count<5?'<br><small>Només has contestat '+count+' de les 5 que pots contestar.</small>':'')}
  if($('btnTest')){$('btnTest').onclick=newTest;newTest()}
 });

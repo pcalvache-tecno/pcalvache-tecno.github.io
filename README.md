@@ -1,11 +1,15 @@
-# Tecnologia i Enginyeria II · 2n BAT · Web d'estudi PAU
+# Tecnologia · ESO i Batxillerat · INS Montserrat Roig
+
+Portal (index.html) amb els cursos. 2n BAT (Tecnologia i Enginyeria II, preparació PAU) a 2bat.html; 3r ESO a 3eso/.
 
 Web estàtica en blanc, negre i grisos (HTML + CSS + JS, sense dependències de compilació) per a l'alumnat de 2n de Batxillerat de l'INS Montserrat Roig.
 
 ## Estructura
 
 ```
-index.html              Portada i llista de blocs
+index.html              Portal general: ESO i Batxillerat
+2bat.html               Portada de 2n BAT i llista de blocs
+3eso/                   3r ESO: index.html, estructures, maquines, mecanismes (+ .js amb BLOC.eso = true)
 pneumatica.html         Bloc: pneumàtica i oleohidràulica
 termodinamica.html      Bloc: termodinàmica i màquines tèrmiques
 cc.html                 Bloc: circuits de corrent continu

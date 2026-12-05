@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màquines i treball · Màquines simples · 3r ESO</title>
+<link rel="stylesheet" href="../assets/estil.css?v=3">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html">Tecnologia i Digitalització · 3r ESO</a>
+  <nav><a href="index.html">Inici</a><a href="index.html#simuladors">Simuladors</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">Tecnologia</a> / <a href="index.html">3r ESO</a> / Màquines i treball</p>
+  <div class="hero">
+    <h1>Màquines i treball · Màquines simples</h1>
+    <p>Treball, pes, potència i rendiment. Palanques, politges i polispasts, torn i pla inclinat.</p>
+  </div>
+  <nav class="toc noprint" aria-label="Apartats">
+    <a href="#teoria">1. Teoria</a><a href="#formules">2. Fórmules</a><a href="#exemples">3. Exemples resolts</a><a href="#exercicis">4. Exercicis</a><a href="#generador">5. Generador</a><a href="#test">6. Test</a><a href="#simuladors">7. Simulador</a>
+  </nav>
+
+<section class="blk" id="teoria"><h2>1. Teoria</h2>
+
+<h3>1.1 Màquines i treball</h3>
+<div class="card">
+<ul>
+<li>Una <b>màquina</b> és un conjunt d'elements que transforma l'energia en <b>treball útil</b>. Les fem servir per estalviar o multiplicar l'esforç humà.</li>
+<li>Fem un <b>treball</b> quan apliquem una força a un cos i aquest es desplaça: <span class="f">W = F · s</span>. W en joules (J), F en newtons (N) i s en metres (m).</li>
+<li>Si la força no mou el cos (per exemple, aguantar una caixa quiets), <b>no hi ha treball</b>.</li>
+<li>Per aixecar un objecte, la força que cal fer és el seu <b>pes</b>: <span class="f">P = m · g</span>, amb m en kg i <b>g = 9,8 m/s²</b>. Una massa d'1 kg pesa 9,8 N.</li>
+</ul>
+<svg class="fig" viewBox="0 0 420 110" width="420" role="img" aria-label="Una força F desplaça una caixa una distància s">
+ <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+ <line x1="20" y1="80" x2="400" y2="80" stroke="currentColor" stroke-width="2"/>
+ <rect x="60" y="40" width="60" height="40" fill="#e0b27a" stroke="#8a5a00" stroke-width="2" opacity=".45"/><rect x="260" y="40" width="60" height="40" fill="#e0b27a" stroke="#8a5a00" stroke-width="2"/>
+ <path d="M200,60 H256" stroke="#c0392b" stroke-width="4" marker-end="url(#m1)"/><text x="215" y="50" font-size="15" font-weight="700" fill="#c0392b">F</text>
+ <path d="M90,98 H290" stroke="currentColor" stroke-width="1.4"/><path d="M90,92 V104 M290,92 V104" stroke="currentColor" stroke-width="1.4"/><text x="190" y="96" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">s</text>
+</svg>
+</div>
+
+<h3>1.2 Potència i rendiment</h3>
+<div class="card">
+<ul>
+<li>La <b>potència</b> indica la rapidesa amb què es fa un treball: <span class="f">P = W / t</span>, en watts (W). Una màquina més potent fa el mateix treball en menys temps.</li>
+<li>Unitats: <b>1 kW = 1000 W</b> · <b>1 CV = 736 W</b> (cavall de vapor, per a motors). Per canviar d'unitats fem servir factors de conversió: 180 W · (1 kW / 1000 W) = 0,18 kW.</li>
+<li>Cap màquina aprofita tota l'energia que consumeix: una part es perd en forma de calor, soroll, fregaments… El <b>rendiment</b> és el percentatge que s'aprofita:
+ <div style="text-align:center;margin:6px 0"><span class="f">η = (W<sub>útil</sub> / W<sub>consumit</sub>) · 100</span></div>
+ El rendiment sempre és menor del 100 %. Si et surt més gran, revisa el càlcul.</li>
+</ul>
+</div>
+
+<h3>1.3 Màquines simples</h3>
+<div class="card">
+<p style="margin-top:0">Són màquines amb pocs elements que ens permeten <b>multiplicar la força</b> o canviar-ne la direcció: la palanca, la politja i el polispast, el torn, el pla inclinat, el tascó i el cargol.</p>
+</div>
+
+<h3>1.4 La palanca</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 640 175" width="640" role="img" aria-label="Palanques de primer, segon i tercer grau">
+ <defs><marker id="pr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="pb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#215f89"/></marker></defs>
+ <g font-size="14" font-weight="700" fill="currentColor" text-anchor="middle"><text x="105" y="20">1r grau</text><text x="320" y="20">2n grau</text><text x="535" y="20">3r grau</text></g>
+ <!-- 1r grau: F - fulcre - R -->
+ <rect x="20" y="90" width="170" height="8" fill="#8a8a8a"/><path d="M105,98 l-14,24 h28 z" fill="#1e7a46"/>
+ <path d="M30,45 V86" stroke="#c0392b" stroke-width="3.5" marker-end="url(#pr)"/><path d="M180,45 V86" stroke="#215f89" stroke-width="3.5" marker-end="url(#pb)"/>
+ <!-- 2n grau: fulcre - R - F (F amunt) -->
+ <rect x="235" y="90" width="170" height="8" fill="#8a8a8a"/><path d="M240,98 l-14,24 h28 z" fill="#1e7a46"/>
+ <path d="M320,45 V86" stroke="#215f89" stroke-width="3.5" marker-end="url(#pb)"/><path d="M398,86 V45" stroke="#c0392b" stroke-width="3.5" marker-end="url(#pr)"/>
+ <!-- 3r grau: fulcre - F - R -->
+ <rect x="450" y="90" width="170" height="8" fill="#8a8a8a"/><path d="M455,98 l-14,24 h28 z" fill="#1e7a46"/>
+ <path d="M525,86 V45" stroke="#c0392b" stroke-width="3.5" marker-end="url(#pr)"/><path d="M612,45 V86" stroke="#215f89" stroke-width="3.5" marker-end="url(#pb)"/>
+ <g font-size="13" font-weight="700"><text x="38" y="58" fill="#c0392b">F</text><text x="164" y="58" fill="#215f89">R</text><text x="328" y="58" fill="#215f89">R</text><text x="380" y="58" fill="#c0392b">F</text><text x="533" y="58" fill="#c0392b">F</text><text x="596" y="58" fill="#215f89">R</text></g>
+ <g font-size="12" fill="var(--mute)" text-anchor="middle"><text x="105" y="145">fulcre al mig</text><text x="105" y="161">tisores, balancí, alicates</text><text x="320" y="145">resistència al mig</text><text x="320" y="161">carretó, trencanous</text><text x="535" y="145">força al mig</text><text x="535" y="161">pinces, escombra, canya</text></g>
+</svg>
+<ul>
+<li>Una <b>palanca</b> és una barra rígida que gira al voltant d'un punt de suport o <b>fulcre</b>. F és la força que fem i R la resistència (la càrrega) que volem vèncer.</li>
+<li><b>Braç de la força</b> B<sub>F</sub>: distància del fulcre a la força. <b>Braç de la resistència</b> B<sub>R</sub>: distància del fulcre a la resistència.</li>
+<li><b>Llei de la palanca</b>: <span class="f">F · B<sub>F</sub> = R · B<sub>R</sub></span>. Com més llarg és el braç de la força, menys força cal fer.</li>
+<li><b>Avantatge mecànic</b>: <span class="f">i = R / F = B<sub>F</sub> / B<sub>R</sub></span>. Si i &gt; 1, fem menys força que la càrrega (avantatge); si i &lt; 1, en fem més (desavantatge, però guanyem precisió o velocitat); si i = 1, equilibri.</li>
+<li>Les palanques de <b>2n grau</b> sempre tenen avantatge mecànic i les de <b>3r grau</b>, sempre desavantatge.</li>
+</ul>
+</div>
+
+<h3>1.5 Politges, polispasts i torn</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 640 210" width="640" role="img" aria-label="Politja fixa, politja mòbil i polispast">
+ <defs><marker id="qr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+ <g stroke="currentColor" stroke-width="2"><line x1="40" y1="20" x2="160" y2="20" stroke-width="5"/><line x1="250" y1="20" x2="390" y2="20" stroke-width="5"/><line x1="450" y1="20" x2="610" y2="20" stroke-width="5"/></g>
+ <!-- fixa -->
+ <line x1="100" y1="20" x2="100" y2="50" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="60" r="22" fill="#dbeaf5" stroke="#215f89" stroke-width="2.5"/><circle cx="100" cy="60" r="3" fill="currentColor"/>
+ <line x1="78" y1="60" x2="78" y2="140" stroke="#8a5a00" stroke-width="2.5"/><line x1="122" y1="60" x2="122" y2="140" stroke="#8a5a00" stroke-width="2.5"/>
+ <rect x="62" y="140" width="32" height="30" fill="#8a8a8a"/><text x="78" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">R</text><path d="M122,140 V180" stroke="#c0392b" stroke-width="3.5" marker-end="url(#qr)"/>
+ <!-- mòbil -->
+ <line x1="290" y1="20" x2="290" y2="120" stroke="#8a5a00" stroke-width="2.5"/><line x1="340" y1="120" x2="340" y2="45" stroke="#8a5a00" stroke-width="2.5"/>
+ <circle cx="315" cy="120" r="25" fill="#e3f1e8" stroke="#1e7a46" stroke-width="2.5"/><circle cx="315" cy="120" r="3" fill="currentColor"/><line x1="315" y1="120" x2="315" y2="150" stroke="currentColor" stroke-width="2"/>
+ <rect x="299" y="150" width="32" height="30" fill="#8a8a8a"/><text x="315" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">R</text><path d="M340,80 V38" stroke="#c0392b" stroke-width="3.5" marker-end="url(#qr)"/>
+ <!-- polispast -->
+ <line x1="500" y1="20" x2="500" y2="40" stroke="currentColor" stroke-width="2"/><line x1="550" y1="20" x2="550" y2="40" stroke="currentColor" stroke-width="2"/>
+ <circle cx="500" cy="52" r="14" fill="#dbeaf5" stroke="#215f89" stroke-width="2"/><circle cx="550" cy="52" r="14" fill="#dbeaf5" stroke="#215f89" stroke-width="2"/>
+ <circle cx="500" cy="120" r="14" fill="#e3f1e8" stroke="#1e7a46" stroke-width="2"/><circle cx="550" cy="120" r="14" fill="#e3f1e8" stroke="#1e7a46" stroke-width="2"/>
+ <g stroke="#8a5a00" stroke-width="2"><line x1="486" y1="52" x2="486" y2="120"/><line x1="514" y1="52" x2="514" y2="120"/><line x1="536" y1="52" x2="536" y2="120"/><line x1="564" y1="52" x2="564" y2="120"/><line x1="514" y1="120" x2="536" y2="120"/></g>
+ <line x1="500" y1="134" x2="525" y2="150" stroke="currentColor" stroke-width="2"/><line x1="550" y1="134" x2="525" y2="150" stroke="currentColor" stroke-width="2"/>
+ <rect x="509" y="150" width="32" height="30" fill="#8a8a8a"/><text x="525" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">R</text>
+ <path d="M564,52 H590 V150" stroke="#8a5a00" stroke-width="2" fill="none"/><path d="M590,150 V188" stroke="#c0392b" stroke-width="3.5" marker-end="url(#qr)"/>
+ <g font-size="13" font-weight="700" text-anchor="middle" fill="currentColor"><text x="100" y="205">Politja fixa: F = R</text><text x="315" y="205">Politja mòbil: F = R/2</text><text x="540" y="205">Polispast (n = 2): F = R/(2·n)</text></g>
+ <g font-size="13" font-weight="700" fill="#c0392b"><text x="130" y="175">F</text><text x="348" y="62">F</text><text x="598" y="178">F</text></g>
+</svg>
+<ul>
+<li><b>Politja fixa</b>: roda acanalada amb una corda que només <b>canvia la direcció</b> de la força: <span class="f">F = R</span>. És més còmode estirar cap avall.</li>
+<li><b>Politja mòbil</b>: puja amb la càrrega; la corda l'aguanta per dos trams i la força es redueix a la meitat: <span class="f">F = R / 2</span>.</li>
+<li><b>Polispast</b>: combinació de politges fixes i mòbils. Amb n politges mòbils: <span class="f">F = R / (2·n)</span>. A canvi, cal estirar més corda: per pujar la càrrega 1 m amb n = 2, cal estirar 4 m.</li>
+<li><b>Torn</b>: un cilindre que gira amb una maneta i enrotlla una corda. Funciona com una palanca: <span class="f">F · B<sub>F</sub> = R · B<sub>R</sub></span>, on B<sub>F</sub> és el radi de la maneta i B<sub>R</sub> el radi del cilindre.</li>
+</ul>
+</div>
+
+<h3>1.6 Pla inclinat, tascó i cargol</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 520 190" width="520" role="img" aria-label="Pla inclinat de longitud L i alçada h">
+ <defs><marker id="ir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+ <path d="M60,160 L420,160 L420,50 Z" fill="#f6d55c" stroke="#8a6d00" stroke-width="2"/>
+ <g transform="translate(300,87) rotate(-17)"><rect x="-26" y="-34" width="52" height="34" fill="#e0b27a" stroke="#8a5a00" stroke-width="2"/><path d="M30,-17 H90" stroke="#c0392b" stroke-width="4" marker-end="url(#ir)"/><text x="58" y="-24" font-size="15" font-weight="700" fill="#c0392b">F</text></g>
+ <path d="M445,160 V50" stroke="currentColor" stroke-width="1.4"/><path d="M439,160 H451 M439,50 H451" stroke="currentColor" stroke-width="1.4"/><text x="458" y="110" font-size="15" font-weight="700" fill="currentColor">h</text>
+ <text x="72" y="143" font-size="14" font-weight="700" fill="currentColor" transform="rotate(-17 72 143)">L (longitud de la rampa)</text>
+</svg>
+<ul>
+<li>El <b>pla inclinat</b> és una rampa per pujar càrregues amb menys força. Es compleix <span class="f">F · L = R · h</span>, on L és la <b>longitud de la rampa</b> i h l'<b>alçada</b> que es puja. Per tant, <span class="f">F = R · h / L</span>.</li>
+<li>Com més llarga i menys inclinada és la rampa, menys força cal, però més distància s'ha de recórrer. El treball que es fa (F·L) és el mateix que pujar-ho directament (R·h).</li>
+<li>El <b>tascó</b> és un pla inclinat doble (destral, cisell). El <b>cargol</b> és un pla inclinat enrotllat en un cilindre (rosca).</li>
+</ul>
+<div class="note">A l'alçada h sempre li correspon el costat <b>vertical</b> i a la longitud L, el costat <b>inclinat</b> (la hipotenusa). Per això sempre L &gt; h. Si en un enunciat surt una rampa més curta que l'alçada, hi ha un error.</div>
+</div>
+</section>
+
+<section class="blk" id="formules"><h2>2. Fórmules</h2>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Concepte</th><th>Fórmula</th><th>Unitats</th></tr>
+<tr><td>Treball</td><td class="f">W = F · s</td><td>J = N · m</td></tr>
+<tr><td>Pes</td><td class="f">P = m · g</td><td>N (m en kg, g = 9,8 m/s²)</td></tr>
+<tr><td>Potència</td><td class="f">P = W / t</td><td>W = J/s · 1 kW = 1000 W · 1 CV = 736 W</td></tr>
+<tr><td>Rendiment</td><td class="f">η = (W<sub>útil</sub> / W<sub>consumit</sub>) · 100</td><td>%</td></tr>
+<tr><td>Palanca</td><td class="f">F · B<sub>F</sub> = R · B<sub>R</sub></td><td>N, m</td></tr>
+<tr><td>Avantatge mecànic</td><td class="f">i = R / F = B<sub>F</sub> / B<sub>R</sub></td><td>—</td></tr>
+<tr><td>Politja fixa · mòbil</td><td class="f">F = R · F = R / 2</td><td>N</td></tr>
+<tr><td>Polispast (n politges mòbils)</td><td class="f">F = R / (2·n)</td><td>N</td></tr>
+<tr><td>Torn</td><td class="f">F · r<sub>maneta</sub> = R · r<sub>cilindre</sub></td><td>N, m</td></tr>
+<tr><td>Pla inclinat</td><td class="f">F · L = R · h → F = R · h / L</td><td>N, m</td></tr>
+</table></div>
+</section>
+
+<section class="blk" id="exemples"><h2>3. Exemples resolts</h2>
+<div class="card"><h3 style="margin-top:0">Exemple 1. Massa i pes <span class="lvl b">bàsic</span></h3>
+<p>Quin pes té una caixa de 42 kg?</p>
+<div class="step"><span class="k">Dades:</span> m = 42 kg · g = 9,8 m/s²</div>
+<div class="step"><span class="k">Fórmula i càlcul:</span> P = m·g = 42 · 9,8 → <span class="res">P = 411,6 N</span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 2. Treball, potència i unitats <span class="lvl b">bàsic</span></h3>
+<p>Una grua puja una càrrega de 900 N a 8 m d'alçada en 40 s. Calcula el treball i la potència, en W, kW i CV.</p>
+<div class="step"><span class="k">Treball:</span> W = F·s = 900 · 8 → <span class="res">W = 7200 J</span></div>
+<div class="step"><span class="k">Potència:</span> P = W/t = 7200/40 → <span class="res">P = 180 W</span></div>
+<div class="step"><span class="k">Conversions:</span> 180 W · (1 kW / 1000 W) = <span class="res">0,18 kW</span> · 180 W · (1 CV / 736 W) = <span class="res">0,2446 CV</span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 3. Rendiment <span class="lvl b">bàsic</span></h3>
+<p>Un motor consumeix 24 000 J i en fa 18 000 J de treball útil. Quin és el rendiment?</p>
+<div class="step"><span class="k">Càlcul:</span> η = (18 000 / 24 000) · 100 → <span class="res">η = 75 %</span> (el 25 % es perd, sobretot en calor)</div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 4. Palanca <span class="lvl p">mitjà</span></h3>
+<p>Amb una barra recolzada en un punt volem aixecar una càrrega de 600 N situada a 0,4 m del fulcre. Fem la força a 1,2 m de l'altra banda del fulcre.</p>
+<div class="step"><span class="k">Tipus:</span> el fulcre és entre la força i la càrrega → <b>1r grau</b></div>
+<div class="step"><span class="k">Llei de la palanca:</span> F·1,2 = 600·0,4 → F = 240/1,2 → <span class="res">F = 200 N</span></div>
+<div class="step"><span class="k">Avantatge mecànic:</span> i = R/F = 600/200 → <span class="res">i = 3</span> (avantatge: fem 3 vegades menys força)</div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 5. Politges, torn i pla inclinat <span class="lvl p">mitjà</span></h3>
+<p>Volem pujar una càrrega de 480 N. Quina força cal amb una politja fixa, amb una mòbil i amb un polispast de 2 politges mòbils?</p>
+<div class="step"><span class="k">Fixa:</span> F = R → <span class="res">480 N</span> · <span class="k">Mòbil:</span> F = 480/2 → <span class="res">240 N</span> · <span class="k">Polispast:</span> F = 480/(2·2) → <span class="res">120 N</span></div>
+<p style="margin:10px 0 4px">Un torn té un cilindre de 0,1 m de radi i una maneta de 0,4 m. Quina força cal per pujar 1200 N?</p>
+<div class="step"><span class="k">Torn:</span> F·0,4 = 1200·0,1 → <span class="res">F = 300 N</span></div>
+<p style="margin:10px 0 4px">Pugem una càrrega de 900 N a 1,5 m d'alçada amb una rampa de 4,5 m.</p>
+<div class="step"><span class="k">Pla inclinat:</span> F = R·h/L = 900·1,5/4,5 → <span class="res">F = 300 N</span></div>
+</div>
+</section>
+
+<section class="blk" id="exercicis"><h2>4. Exercicis</h2>
+<div class="note">Escriu sempre les <b>dades</b>, la <b>fórmula</b>, el <b>càlcul</b> i el <b>resultat amb unitats</b>. Després mira la solució.</div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 1. Muntacàrregues d'obra <span class="lvl b">bàsic</span></h3>
+<p>Un muntacàrregues puja 75 kg de maons fins a 9 m d'alçada en 30 s.</p>
+<ol class="ap" type="a"><li>Calcula el pes dels maons.</li><li>Calcula el treball que fa el muntacàrregues.</li><li>Calcula la potència, en W, kW i CV.</li></ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> P = m·g = 75 · 9,8 → <span class="res">735 N</span></div>
+<div class="step"><span class="k">b)</span> W = F·s = 735 · 9 → <span class="res">6615 J</span></div>
+<div class="step"><span class="k">c)</span> P = W/t = 6615/30 → <span class="res">220,5 W</span> = <span class="res">0,2205 kW</span> = 220,5/736 → <span class="res">0,2996 CV</span></div>
+</div></details></div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 2. Rendiment d'un motor <span class="lvl p">mitjà</span></h3>
+<p>Un motor té un rendiment del 60 % i consumeix 45 000 J d'energia.</p>
+<ol class="ap" type="a"><li>Quin treball útil fa?</li><li>Quanta energia es perd?</li><li>Si aquest treball serveix per pujar caixes de 30 kg, fins a quina alçada en podria pujar una?</li></ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> W<sub>útil</sub> = η/100 · W<sub>consumit</sub> = 0,6 · 45 000 → <span class="res">27 000 J</span></div>
+<div class="step"><span class="k">b)</span> 45 000 − 27 000 → <span class="res">18 000 J</span> (en calor, soroll, fregaments…)</div>
+<div class="step"><span class="k">c)</span> P = 30 · 9,8 = 294 N · W = F·s → s = 27 000/294 → <span class="res">91,84 m</span></div>
+</div></details></div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 3. Uns alicates <span class="lvl p">mitjà</span></h3>
+<p>Fem una força de 40 N als mànecs d'uns alicates, a 12 cm de l'eix. Les puntes que agafen el filferro són a 3 cm de l'eix.</p>
+<ol class="ap" type="a"><li>De quin grau és aquesta palanca?</li><li>Quina força fan les puntes sobre el filferro?</li><li>Calcula l'avantatge mecànic.</li></ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> L'eix (fulcre) és entre la força i la resistència → <span class="res">1r grau</span></div>
+<div class="step"><span class="k">b)</span> Passem a metres: B<sub>F</sub> = 0,12 m, B<sub>R</sub> = 0,03 m · 40·0,12 = R·0,03 → <span class="res">R = 160 N</span></div>
+<div class="step"><span class="k">c)</span> i = R/F = 160/40 → <span class="res">i = 4</span> (avantatge mecànic)</div>
+</div></details></div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 4. Rampa per a un barril <span class="lvl s">repte</span></h3>
+<p>Volem pujar un barril de 120 kg a un moll de càrrega d'1,2 m d'alçada amb una rampa de 3 m.</p>
+<ol class="ap" type="a"><li>Calcula la força necessària (sense fregaments).</li><li>Calcula el treball útil (pujar el barril a 1,2 m).</li><li>En realitat, a causa dels fregaments, es fan 1800 J de treball. Quin és el rendiment de la rampa?</li></ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> R = 120·9,8 = 1176 N · F = R·h/L = 1176·1,2/3 → <span class="res">F = 470,4 N</span></div>
+<div class="step"><span class="k">b)</span> W<sub>útil</sub> = R·h = 1176 · 1,2 → <span class="res">1411,2 J</span></div>
+<div class="step"><span class="k">c)</span> η = 1411,2/1800 · 100 → <span class="res">78,4 %</span></div>
+</div></details></div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 5. Polispast al taller <span class="lvl s">repte</span></h3>
+<p>En un taller volem aixecar una moto de 220 kg amb un polispast.</p>
+<ol class="ap" type="a"><li>Calcula el pes de la moto.</li><li>Quina força cal amb 2 politges mòbils? I amb 3?</li><li>Si la moto ha de pujar 0,5 m amb 2 politges mòbils, quants metres de corda cal estirar?</li></ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> P = 220·9,8 → <span class="res">2156 N</span></div>
+<div class="step"><span class="k">b)</span> n = 2: F = 2156/4 → <span class="res">539 N</span> · n = 3: F = 2156/6 → <span class="res">359,3 N</span></div>
+<div class="step"><span class="k">c)</span> La força es divideix per 4, però cal estirar 4 vegades més corda: 0,5 · 4 → <span class="res">2 m</span></div>
+</div></details></div>
+</section>
+
+<section class="blk" id="generador"><h2>5. Generador d'exercicis</h2>
+<div class="card noprint"><p style="margin-top:0">Cada clic genera un exercici nou. Escriu els resultats (amb coma o punt) i prem <b>Comprova</b>. Fes servir g = 9,8 m/s².</p><div id="genBtns"></div></div>
+<div id="genOut"></div>
+<div class="card noprint"><b>Fitxa per imprimir:</b> un exercici de cada tipus amb la solució al final. <button class="btn sec" id="btnFitxa">Genera la fitxa</button> <button class="btn sec" id="btnPrint">Imprimeix / desa en PDF</button></div>
+<div id="fitxaOut"></div>
+</section>
+
+<section class="blk" id="test"><h2>6. Test</h2>
+<div class="card noprint"><p style="margin-top:0">10 preguntes. Cada encert suma 1 punt i els errors no resten.</p><button class="btn" id="btnTest">Nou test</button></div>
+<div id="testOut"></div>
+</section>
+
+<section class="blk" id="simuladors"><h2>7. Simulador</h2>
+<div class="grid">
+  <div class="tile"><h3>Màquines simples</h3><p>Palanca de 1r, 2n i 3r grau, politges i polispast, torn i pla inclinat: mou els valors i mira com canvia la força. Pas a pas i vista 3D.</p><span class="st pend">En preparació</span></div>
+</div>
+</section>
+<footer>Web creada per <b>Paco Calvache</b>, professor de Tecnologia de l'INS Montserrat Roig, amb l'ajuda de Claude (IA).</footer>
+</main>
+<script src="../assets/tq.js?v=3"></script>
+<script src="../assets/bloc.js?v=3"></script>
+<script src="maquines.js?v=3"></script>
+</body>
+</html>
