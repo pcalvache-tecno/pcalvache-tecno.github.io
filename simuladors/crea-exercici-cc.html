@@ -19,6 +19,9 @@ fieldset{border:1px solid var(--line);border-radius:10px;padding:6px 12px 10px;m
 legend{color:var(--mute);font-size:.88rem;padding:0 4px}
 svg#c{width:100%;max-width:780px;margin:0 auto;height:auto;display:block;color:var(--ink)}
 .err{color:var(--bad);font-weight:600;margin:6px 0}
+.pas{border-left:3px solid #215f89;padding:4px 12px;margin:12px 0;background:var(--bg);border-radius:0 8px 8px 0}
+.pas .pt{font-weight:700;margin-bottom:2px}.pas .why{color:var(--mute);font-size:.93rem;margin-bottom:4px}.pas .lb{color:var(--mute);font-size:.9rem}
+.mx{border-collapse:collapse;margin:6px 0;font-variant-numeric:tabular-nums}.mx td{padding:2px 10px;text-align:right;border:none}.mx td.sep{border-left:2px solid currentColor}.mx tr td:first-child{border-left:2px solid currentColor}.mx tr td:last-child{border-right:2px solid currentColor}
 .enun{line-height:1.65}
 td,th{font-variant-numeric:tabular-nums}
 </style>
@@ -87,7 +90,7 @@ const TYPES={
  mixtA:{nom:'Mixt: R₁ + (R₂ ∥ R₃)',lvl:'p',f:[['U','Tensió de la font U','V',40],['R1','R₁ (sèrie)','Ω',4],['R2','R₂','Ω',20],['R3','R₃','Ω',30]]},
  mixtB:{nom:'Mixt: (R₁ + R₂) ∥ R₃',lvl:'p',f:[['U','Tensió de la font U','V',24],['R1','R₁','Ω',5],['R2','R₂','Ω',10],['R3','R₃','Ω',10]]},
  linia:{nom:'Línia amb cable',lvl:'p',f:[['U','Tensió del quadre U','V',230],['mat','Material del cable','',0,'mat'],['rho','Resistivitat ρ','Ω·mm²/m',0.0171],['d','Distància al receptor d','m',40],['S','Secció del conductor S','mm²',2.5],['rmode','El receptor es dona per','',0,'rmode'],['R','Resistència del receptor R','Ω',20],['Pn','Potència nominal del receptor','W',2000],['dUmax','Caiguda màxima per calcular la secció (0 = no)','%',0]]},
- kirch:{nom:'Dues fonts (Kirchhoff)',lvl:'s',f:[['E1','ε₁','V',14],['E2','ε₂','V',4],['R1','R₁','Ω',4],['R2','R₂','Ω',2],['R3','R₃ (branca central)','Ω',6]]}
+ kirch:{nom:'Dues fonts (Kirchhoff)',lvl:'s',f:[['E1','ε₁','V',14],['E2','ε₂','V',4],['R1','R₁','Ω',4],['R2','R₂','Ω',2],['R3','R₃ (branca central)','Ω',6],['d1','Sentit que tries per a I₁','',0,'dirU'],['d2','Sentit que tries per a I₂','',0,'dirU'],['d3','Sentit que tries per a I₃','',0,'dirD'],['m1','Recorregut de la malla 1','',0,'mesh'],['m2','Recorregut de la malla 2','',0,'mesh'],['met','Mètode per resoldre el sistema','',0,'met']]}
 };
 const EXTRA=[['r','Resistència interna r (0 si és ideal)','Ω',0],['t','Temps de funcionament (0 = no ho calculis)','h',0],['preu','Preu de l\'energia','€/kWh',0.18]];
 const LV={b:['b','bàsic'],p:['p','nivell PAU'],s:['s','per sobre de PAU']};
@@ -98,13 +101,17 @@ function field(k,lab,u,def,kind){
  let inp;
  if(kind==='sel2-4')inp='<select id="f_'+k+'"><option>2</option><option>3</option><option>4</option></select>';
  else if(kind==='mat')inp='<select id="f_'+k+'"><option value="0.0171">Coure (0,0171)</option><option value="0.0282">Alumini (0,0282)</option><option value="x">Un altre (escriu ρ)</option></select>';
+ else if(kind==='dirU'||kind==='dirD')inp='<select id="f_'+k+'"><option value="amunt">cap amunt ↑</option><option value="avall">cap avall ↓</option></select>';
+ else if(kind==='met')inp='<select id="f_'+k+'"><option value="subs">Substitució pas a pas</option><option value="gauss">Gauss (matrius)</option></select>';
+ else if(kind==='mesh')inp='<select id="f_'+k+'"><option value="hor">horari ↻</option><option value="anti">antihorari ↺</option></select>';
  else if(kind==='rmode')inp='<select id="f_'+k+'"><option value="R">la seva resistència R</option><option value="P">la seva potència nominal a U</option></select>';
  else inp='<input id="f_'+k+'" inputmode="decimal" autocomplete="off" value="'+nn(def)+'">';
  return '<div class="fld" id="w_'+k+'"><label for="f_'+k+'">'+lab+'</label>'+inp+'<span class="u">'+u+'</span></div>'}
 function buildForm(keep){const T=TYPES[type];let h=T.f.map(a=>field(...a)).join('');
  if(type!=='kirch')h+='<fieldset><legend>Opcions</legend>'+EXTRA.map(a=>field(...a)).join('')+'</fieldset>';
  $('form').innerHTML=h;
- T.f.forEach(a=>{if(a[4]==='sel2-4')$('f_'+a[0]).value=String(a[3])});
+ T.f.forEach(a=>{if(a[4]==='sel2-4')$('f_'+a[0]).value=String(a[3]);if(a[4]==='dirD')$('f_'+a[0]).value='avall'});
+ if(type==='kirch')$('w_d1').insertAdjacentHTML('beforebegin','<p style="margin:10px 0 4px;color:var(--mute);font-size:.9rem">Tria tu els sentits. Si una intensitat surt negativa, el sentit real és el contrari.</p>');
  if(keep)Object.keys(keep).forEach(k=>{const e=$('f_'+k);if(e)e.value=keep[k]});
  $('form').querySelectorAll('input,select').forEach(e=>{e.addEventListener('change',()=>{vis();calc()})});
  vis()}
@@ -119,6 +126,7 @@ function read(){const T=TYPES[type],o={},bad=[];
   if(a[4]==='sel2-4'){o[k]=+$('f_'+k).value;return}
   if(a[4]==='mat'){o.mat=$('f_mat').value;return}
   if(a[4]==='rmode'){o.rmode=$('f_rmode').value;return}
+  if(/^(dirU|dirD|mesh|met)$/.test(a[4])){o[k]=$('f_'+k).value;return}
   const v=num(k);o[k]=v;
   if(!isFinite(v))bad.push(a[1]);
   else if(/^(R\d?|S|d|rho|Pn)$/.test(k)&&v<=0)bad.push(a[1]+' (ha de ser positiu)');
@@ -136,12 +144,16 @@ function plainR(k,v){return 'R'+'₀₁₂₃₄'[k]+' = '+nn(v)+' Ω'}
 
 function build(o){
  const G={segs:[],comps:[],cur:{},steps:[],rows:[],ap:[],enun:'',lvl:TYPES[type].lvl,src:0,Pf:0};
- const r=o.r||0,U=o.U;
- const genSteps=(Req,I)=>{ // passos comuns de font (amb o sense r)
-  if(r>0){G.steps.push('Amb resistència interna: I = ε / (R<sub>eq</sub> + r) = '+nn(U)+' / ('+f4(Req)+' + '+nn(r)+') = '+RES(f4(I)+' A'));
-   const Ub=U-r*I;G.steps.push('Tensió als borns: U<sub>b</sub> = ε − r·I = '+nn(U)+' − '+nn(r)+' · '+f4(I)+' = '+RES(f4(Ub)+' V'));
-   G.steps.push('Rendiment del generador: η = U<sub>b</sub>/ε = '+f4(Ub)+' / '+nn(U)+' = '+RES(f4(Ub/U*100)+' %'));return Ub}
-  G.steps.push('I = U / R<sub>eq</sub> = '+nn(U)+' / '+f4(Req)+' = '+RES(f4(I)+' A'));return U};
+ const r=o.r||0,U=o.U;let np=0;
+ // pas explicat: títol, per què, fórmula, substitució, resultat
+ const PS=(t,why,f,sb,res)=>{G.steps.push('<div class="pas"><div class="pt">Pas '+(++np)+'. '+t+'</div>'+(why?'<div class="why">'+why+'</div>':'')+(f?'<div><span class="lb">Fórmula:</span> '+f+'</div>':'')+(sb?'<div><span class="lb">Substituïm:</span> '+sb+'</div>':'')+(res?'<div><span class="lb">Resultat:</span> '+RES(res)+'</div>':'')+'</div>')};
+ G.PS=PS;
+ const inv=R=>R.map(v=>'1/'+nn(v)+' = '+f4(1/v)).join(' · ');
+ const genSteps=(Req,I)=>{
+  if(r>0){PS('Intensitat del generador','El generador té resistència interna r: queda en sèrie amb tot el circuit.','I = ε / (R<sub>eq</sub> + r)','I = '+nn(U)+' / ('+f4(Req)+' + '+nn(r)+') = '+nn(U)+' / '+f4(Req+r),'I = '+f4(I)+' A');
+   const Ub=U-r*I;PS('Tensió als borns del generador','Part de la fem es perd dins del generador (r·I).','U<sub>b</sub> = ε − r·I','U<sub>b</sub> = '+nn(U)+' − '+nn(r)+' · '+f4(I)+' = '+nn(U)+' − '+f4(r*I),'U<sub>b</sub> = '+f4(Ub)+' V');
+   PS('Rendiment del generador','',' η = U<sub>b</sub> / ε','η = '+f4(Ub)+' / '+nn(U),'η = '+f4(Ub/U*100)+' %');return Ub}
+  PS('Intensitat total','Ara el circuit és com una sola resistència R<sub>eq</sub> connectada a la font: apliquem la llei d\'Ohm.','I = U / R<sub>eq</sub>','I = '+nn(U)+' / '+f4(Req),'I = '+f4(I)+' A');return U};
  const fontRows=(I)=>{G.rows.push([r>0?'Font (ε)':'Font',nn(U)+' V',f4(I)+' A',f4(U*I)+' W (entrega)']);if(r>0)G.rows.push(['r interna',f4(r*I)+' V',f4(I)+' A',f4(r*I*I)+' W'])};
  const L=s=>r>0?'ε = '+nn(U)+' V':'U = '+nn(U)+' V';
  const dadesFont=r>0?'un generador de fem ε = '+nn(U)+' V i resistència interna r = '+nn(r)+' Ω':'una font de tensió de '+nn(U)+' V';
@@ -150,17 +162,18 @@ function build(o){
  if(type==='serie'){const n=o.n,R=[o.R1,o.R2,o.R3,o.R4].slice(0,n),xs=lin(220,560,n),xr=680;
   G.segs.push(seg([XS,YB],[XS,YT],'I'),seg([XS,YT],[xr,YT],'I'),seg([xr,YT],[xr,YB],'I'),seg([xr,YB],[XS,YB],'I'));
   G.comps.push(...srcComps(o,L()));R.forEach((v,i)=>G.comps.push({t:'R',x:xs[i],y:YT,o:'h',lab:plainR(i+1,v)}));
-  const Req=R.reduce((a,b)=>a+b,0),I=U/(Req+r);G.cur.I=I;
-  G.steps.push('En sèrie se sumen: R<sub>eq</sub> = '+R.map((v,i)=>sub('R',i+1)).join(' + ')+' = '+R.map(nn).join(' + ')+' = '+RES(f4(Req)+' Ω'));
+  const Req=R.reduce((a,b)=>a+b,0),I=U/(Req+r),Ub=U-r*I;G.cur.I=I;
+  PS('Resistència equivalent','Les resistències estan en sèrie (una darrere l\'altra, sense cap nus entremig): se sumen.','R<sub>eq</sub> = '+R.map((v,i)=>sub('R',i+1)).join(' + '),'R<sub>eq</sub> = '+R.map(nn).join(' + '),'R<sub>eq</sub> = '+f4(Req)+' Ω');
   genSteps(Req,I);
-  G.steps.push('Per totes passa la mateixa intensitat. Tensions: '+R.map((v,i)=>sub('U',i+1)+' = '+nn(v)+' · '+f4(I)+' = '+RES(f4(v*I)+' V')).join(' · '));
-  G.steps.push('Potències: '+R.map((v,i)=>sub('P',i+1)+' = R·I² = '+nn(v)+' · '+f4(I)+'² = '+f4(v*I*I)+' W').join(' · '));
+  PS('Tensió de cada resistència','En sèrie, per totes passa la mateixa intensitat I. Apliquem Ohm a cada una.','U<sub>k</sub> = R<sub>k</sub> · I',R.map((v,i)=>sub('U',i+1)+' = '+nn(v)+' · '+f4(I)).join(' · '),R.map((v,i)=>sub('U',i+1)+' = '+f4(v*I)+' V').join(' · '));
+  PS('Comprovació','La suma de tensions ha de donar la tensió de la font.','U = U<sub>1</sub> + U<sub>2</sub> + …',R.map(v=>f4(v*I)).join(' + ')+' = '+f4(Req*I)+' V',f4(Req*I)+' V = '+f4(Ub)+' V ✔');
+  PS('Potència de cada resistència i de la font','','P<sub>k</sub> = R<sub>k</sub> · I² ; P<sub>font</sub> = U · I',R.map((v,i)=>sub('P',i+1)+' = '+nn(v)+' · '+f4(I)+'²').join(' · ')+' · P<sub>font</sub> = '+nn(U)+' · '+f4(I),R.map((v,i)=>sub('P',i+1)+' = '+f4(v*I*I)+' W').join(' · ')+' · P<sub>font</sub> = '+f4(U*I)+' W');
   R.forEach((v,i)=>G.rows.push(['R'+(i+1),f4(v*I)+' V',f4(I)+' A',f4(v*I*I)+' W']));fontRows(I);
   const imax=R.indexOf(Math.max(...R));
   G.enun='Un circuit està format per '+dadesFont+' i '+n+' resistències connectades en sèrie: '+R.map((v,i)=>rlab(i+1,v)).join(', ')+'.';
   G.ap=['Calculeu la resistència equivalent del circuit.','Calculeu la intensitat que subministra la font.','Calculeu la tensió en borns de cada resistència.','Calculeu la potència que dissipa cada resistència i la que entrega la font.'];
   G.last='Indiqueu quina resistència dissipa més potència i justifiqueu per què.';
-  G.lastSol='La de més resistència, R<sub>'+(imax+1)+'</sub>: en sèrie totes tenen la mateixa I i P = R·I², per tant dissipa més la més gran.';
+  G.lastFn=()=>PS('Quina dissipa més potència?','En sèrie totes tenen la mateixa I i P = R·I²: com més R, més potència.','','','R<sub>'+(imax+1)+'</sub> ('+nn(R[imax])+' Ω), amb '+f4(R[imax]*I*I)+' W');
   G.Pf=U*I}
 
  else if(type==='paral'){const n=o.n,R=[o.R1,o.R2,o.R3,o.R4].slice(0,n),xb=lin(260,680,n);
@@ -170,46 +183,51 @@ function build(o){
    if(k<n-1){const key='S'+k;G.cur[key]=Ik.slice(k+1).reduce((a,b)=>a+b,0);G.segs.push(seg([xb[k],YT],[xb[k+1],YT],key),seg([xb[k+1],YB],[xb[k],YB],key))}
    G.comps.push({t:'R',x:xb[k],y:YM,o:'v',lab:plainR(k+1,R[k])})}
   G.comps.push(...srcComps(o,L()));
-  G.steps.push('En paral·lel: 1/R<sub>eq</sub> = '+R.map((v,i)=>'1/'+sub('R',i+1)).join(' + ')+' = '+R.map(v=>'1/'+nn(v)).join(' + ')+' = '+f4(1/Rp)+' Ω⁻¹ → '+RES('R<sub>eq</sub> = '+f4(Rp)+' Ω'));
+  PS('Inversa de cada resistència','Les resistències estan en paral·lel (connectades entre els mateixos dos nusos). Primer calculem 1/R de cadascuna.','1/R<sub>k</sub>',inv(R),'');
+  PS('Resistència equivalent','Sumem les inverses i, al final, fem la inversa del resultat (no t\'oblidis d\'aquest últim pas!).','1/R<sub>eq</sub> = '+R.map((v,i)=>'1/'+sub('R',i+1)).join(' + '),'1/R<sub>eq</sub> = '+R.map(v=>f4(1/v)).join(' + ')+' = '+f4(1/Rp)+' Ω⁻¹ → R<sub>eq</sub> = 1 / '+f4(1/Rp),'R<sub>eq</sub> = '+f4(Rp)+' Ω');
   genSteps(Rp,I);
-  G.steps.push('Totes tenen la mateixa tensió ('+f4(Ub)+' V). Intensitats: '+R.map((v,i)=>sub('I',i+1)+' = '+f4(Ub)+' / '+nn(v)+' = '+RES(f4(Ik[i])+' A')).join(' · '));
-  G.steps.push('Comprovació: '+Ik.map(f4).join(' + ')+' = '+f4(Ik.reduce((a,b)=>a+b,0))+' A = I ✔');
+  PS('Intensitat de cada branca','En paral·lel, totes les resistències tenen la mateixa tensió ('+f4(Ub)+' V). Apliquem Ohm a cada branca.','I<sub>k</sub> = U / R<sub>k</sub>',R.map((v,i)=>sub('I',i+1)+' = '+f4(Ub)+' / '+nn(v)).join(' · '),R.map((v,i)=>sub('I',i+1)+' = '+f4(Ik[i])+' A').join(' · '));
+  PS('Comprovació (1a llei de Kirchhoff)','La suma de les intensitats de les branques ha de donar la intensitat total.','I = I<sub>1</sub> + I<sub>2</sub> + …',Ik.map(f4).join(' + '),f4(Ik.reduce((a,b)=>a+b,0))+' A = I ✔');
+  PS('Potències','','P<sub>k</sub> = U · I<sub>k</sub> ; P<sub>font</sub> = U · I',R.map((v,i)=>sub('P',i+1)+' = '+f4(Ub)+' · '+f4(Ik[i])).join(' · '),R.map((v,i)=>sub('P',i+1)+' = '+f4(Ub*Ik[i])+' W').join(' · ')+' · P<sub>font</sub> = '+f4(U*I)+' W');
   R.forEach((v,i)=>G.rows.push(['R'+(i+1),f4(Ub)+' V',f4(Ik[i])+' A',f4(Ub*Ik[i])+' W']));fontRows(I);
   G.enun='Un circuit està format per '+dadesFont+' i '+n+' resistències connectades en paral·lel: '+R.map((v,i)=>rlab(i+1,v)).join(', ')+'.';
   G.ap=['Calculeu la resistència equivalent del circuit.','Calculeu la intensitat total que subministra la font.','Calculeu la intensitat que circula per cada resistència.','Calculeu la potència que dissipa cada resistència i la que entrega la font.'];
   const Rr=R.slice(0,n-1),Rp2=1/Rr.reduce((a,v)=>a+1/v,0),I2=U/(Rp2+r);
   G.last='Si es desconnecta R<sub>'+n+'</sub>, calculeu la nova intensitat total.';
-  G.lastSol='Sense R<sub>'+n+'</sub>: R<sub>eq</sub> = '+f4(Rp2)+' Ω → I = '+nn(U)+' / '+f4(Rp2+r)+' = '+RES(f4(I2)+' A')+' (disminueix: hi ha un camí menys per al corrent).';
+  G.lastFn=()=>PS('Es desconnecta R<sub>'+n+'</sub>','Tornem a calcular la R<sub>eq</sub> sense aquesta branca. Hi ha un camí menys per al corrent: la R<sub>eq</sub> augmenta i la I disminueix.','1/R<sub>eq</sub> = '+Rr.map((v,i)=>'1/'+sub('R',i+1)).join(' + ')+' ; I = U / R<sub>eq</sub>','R<sub>eq</sub> = '+f4(Rp2)+' Ω → I = '+nn(U)+' / '+f4(Rp2+r),'I = '+f4(I2)+' A');
   G.Pf=U*I}
 
  else if(type==='mixtA'){const N=400,X3=620,{R1,R2,R3}=o;
   const Rp=1/(1/R2+1/R3),Req=R1+Rp,I=U/(Req+r),Up=Rp*I,I2=Up/R2,I3=Up/R3;Object.assign(G.cur,{I,I2,I3});
   G.segs.push(seg([XS,YB],[XS,YT],'I'),seg([XS,YT],[N,YT],'I'),seg([N,YT],[X3,YT],'I3'),seg([N,YT],[N,YB],'I2'),seg([X3,YT],[X3,YB],'I3'),seg([X3,YB],[N,YB],'I3'),seg([N,YB],[XS,YB],'I'));
   G.comps.push(...srcComps(o,L()),{t:'R',x:240,y:YT,o:'h',lab:plainR(1,R1)},{t:'R',x:N,y:YM,o:'v',lab:plainR(2,R2)},{t:'R',x:X3,y:YM,o:'v',lab:plainR(3,R3)});G.nodes=[[N,YT],[N,YB]];
-  G.steps.push('Paral·lel: 1/R<sub>p</sub> = 1/'+nn(R2)+' + 1/'+nn(R3)+' = '+f4(1/R2+1/R3)+' Ω⁻¹ → R<sub>p</sub> = '+f4(Rp)+' Ω');
-  G.steps.push('Sèrie amb R₁: R<sub>eq</sub> = '+nn(R1)+' + '+f4(Rp)+' = '+RES(f4(Req)+' Ω'));
+  PS('Paral·lel de R₂ i R₃','Comencem pel grup més interior: R₂ i R₃ estan entre els mateixos dos nusos, en paral·lel.','1/R<sub>p</sub> = 1/R₂ + 1/R₃','1/R<sub>p</sub> = 1/'+nn(R2)+' + 1/'+nn(R3)+' = '+f4(1/R2)+' + '+f4(1/R3)+' = '+f4(1/R2+1/R3)+' Ω⁻¹ → R<sub>p</sub> = 1 / '+f4(1/R2+1/R3),'R<sub>p</sub> = '+f4(Rp)+' Ω');
+  PS('Resistència equivalent','Ara R₁ queda en sèrie amb R<sub>p</sub>: se sumen.','R<sub>eq</sub> = R₁ + R<sub>p</sub>','R<sub>eq</sub> = '+nn(R1)+' + '+f4(Rp),'R<sub>eq</sub> = '+f4(Req)+' Ω');
   genSteps(Req,I);
-  G.steps.push('Tensió de R₁: U₁ = R₁·I = '+nn(R1)+' · '+f4(I)+' = '+f4(R1*I)+' V · Tensió del paral·lel: U<sub>p</sub> = R<sub>p</sub>·I = '+f4(Rp)+' · '+f4(I)+' = '+RES(f4(Up)+' V'));
-  G.steps.push('I₂ = '+f4(Up)+' / '+nn(R2)+' = '+RES(f4(I2)+' A')+' · I₃ = '+f4(Up)+' / '+nn(R3)+' = '+RES(f4(I3)+' A')+' · Comprovació: '+f4(I2)+' + '+f4(I3)+' = '+f4(I2+I3)+' A ✔');
+  PS('Tensió de R₁ i tensió del paral·lel','La intensitat total I passa per R₁ i també pel conjunt R<sub>p</sub>. Desfem el camí amb Ohm.','U₁ = R₁ · I ; U<sub>p</sub> = R<sub>p</sub> · I','U₁ = '+nn(R1)+' · '+f4(I)+' · U<sub>p</sub> = '+f4(Rp)+' · '+f4(I),'U₁ = '+f4(R1*I)+' V · U<sub>p</sub> = '+f4(Up)+' V');
+  PS('Intensitats de R₂ i R₃','R₂ i R₃ tenen la tensió del paral·lel, U<sub>p</sub>.','I₂ = U<sub>p</sub> / R₂ ; I₃ = U<sub>p</sub> / R₃','I₂ = '+f4(Up)+' / '+nn(R2)+' · I₃ = '+f4(Up)+' / '+nn(R3),'I₂ = '+f4(I2)+' A · I₃ = '+f4(I3)+' A');
+  PS('Comprovació','Al nus, les intensitats de les branques han de sumar la total.','I = I₂ + I₃',f4(I2)+' + '+f4(I3)+' = '+f4(I2+I3)+' A',f4(I2+I3)+' A = I ✔');
   G.rows.push(['R1',f4(R1*I)+' V',f4(I)+' A',f4(R1*I*I)+' W'],['R2',f4(Up)+' V',f4(I2)+' A',f4(Up*I2)+' W'],['R3',f4(Up)+' V',f4(I3)+' A',f4(Up*I3)+' W']);fontRows(I);
   G.enun='En el circuit de la figura, '+dadesFont+' alimenta una resistència '+rlab(1,R1)+' connectada en sèrie amb el paral·lel de '+rlab(2,R2)+' i '+rlab(3,R3)+'.';
   G.ap=['Calculeu la resistència equivalent del circuit.','Calculeu la intensitat que subministra la font.','Calculeu la tensió en borns del paral·lel.','Calculeu la intensitat que circula per R<sub>2</sub> i per R<sub>3</sub>.'];
   G.last='Calculeu la potència que entrega la font i comproveu el balanç de potències.';
-  const pr=R1*I*I+Up*I2+Up*I3+r*I*I;G.lastSol='P = '+(r>0?'ε':'U')+'·I = '+nn(U)+' · '+f4(I)+' = '+RES(f4(U*I)+' W')+' · Suma de consums: '+f4(pr)+' W ✔';G.Pf=U*I}
+  const pr=R1*I*I+Up*I2+Up*I3+r*I*I;
+  G.lastFn=()=>PS('Potència de la font i balanç','La potència que entrega la font ha de ser igual a la suma de les que consumeixen les resistències.','P = '+(r>0?'ε':'U')+' · I ; P<sub>k</sub> = R<sub>k</sub>·I<sub>k</sub>²','P = '+nn(U)+' · '+f4(I)+' · Consums: '+f4(R1*I*I)+' + '+f4(Up*I2)+' + '+f4(Up*I3)+(r>0?' + '+f4(r*I*I):''),'P = '+f4(U*I)+' W = '+f4(pr)+' W ✔');G.Pf=U*I}
 
  else if(type==='mixtB'){const N=380,X3=620,{R1,R2,R3}=o;
   const R12=R1+R2,Rp=1/(1/R12+1/R3),I=U/(Rp+r),Ub=U-r*I,I12=Ub/R12,I3=Ub/R3;Object.assign(G.cur,{I,I12,I3});
   G.segs.push(seg([XS,YB],[XS,YT],'I'),seg([XS,YT],[N,YT],'I'),seg([N,YT],[X3,YT],'I3'),seg([N,YT],[N,YB],'I12'),seg([X3,YT],[X3,YB],'I3'),seg([X3,YB],[N,YB],'I3'),seg([N,YB],[XS,YB],'I'));
   G.comps.push(...srcComps(o,L()),{t:'R',x:N,y:125,o:'v',lab:plainR(1,R1)},{t:'R',x:N,y:235,o:'v',lab:plainR(2,R2)},{t:'R',x:X3,y:YM,o:'v',lab:plainR(3,R3)});G.nodes=[[N,YT],[N,YB]];
-  G.steps.push('Branca 1 (sèrie): R<sub>12</sub> = '+nn(R1)+' + '+nn(R2)+' = '+f4(R12)+' Ω');
-  G.steps.push('Paral·lel amb R₃: 1/R<sub>eq</sub> = 1/'+f4(R12)+' + 1/'+nn(R3)+' = '+f4(1/R12+1/R3)+' Ω⁻¹ → '+RES('R<sub>eq</sub> = '+f4(Rp)+' Ω'));
+  PS('Branca de R₁ i R₂','Dins de la primera branca, R₁ i R₂ estan en sèrie: se sumen.','R<sub>12</sub> = R₁ + R₂','R<sub>12</sub> = '+nn(R1)+' + '+nn(R2),'R<sub>12</sub> = '+f4(R12)+' Ω');
+  PS('Resistència equivalent','La branca R<sub>12</sub> i R₃ estan en paral·lel.','1/R<sub>eq</sub> = 1/R<sub>12</sub> + 1/R₃','1/R<sub>eq</sub> = 1/'+f4(R12)+' + 1/'+nn(R3)+' = '+f4(1/R12)+' + '+f4(1/R3)+' = '+f4(1/R12+1/R3)+' Ω⁻¹ → R<sub>eq</sub> = 1 / '+f4(1/R12+1/R3),'R<sub>eq</sub> = '+f4(Rp)+' Ω');
   genSteps(Rp,I);
-  G.steps.push('Les dues branques tenen '+f4(Ub)+' V: I<sub>12</sub> = '+f4(Ub)+' / '+f4(R12)+' = '+RES(f4(I12)+' A')+' · I₃ = '+f4(Ub)+' / '+nn(R3)+' = '+RES(f4(I3)+' A'));
-  G.steps.push('Tensions de la branca 1: U₁ = '+nn(R1)+' · '+f4(I12)+' = '+RES(f4(R1*I12)+' V')+' · U₂ = '+nn(R2)+' · '+f4(I12)+' = '+RES(f4(R2*I12)+' V'));
+  PS('Intensitat de cada branca','Les dues branques estan en paral·lel amb la font: totes dues tenen '+f4(Ub)+' V.','I<sub>12</sub> = U / R<sub>12</sub> ; I₃ = U / R₃','I<sub>12</sub> = '+f4(Ub)+' / '+f4(R12)+' · I₃ = '+f4(Ub)+' / '+nn(R3),'I<sub>12</sub> = '+f4(I12)+' A · I₃ = '+f4(I3)+' A');
+  PS('Tensions de R₁ i R₂','Per R₁ i R₂ passa la mateixa intensitat I<sub>12</sub>.','U₁ = R₁ · I<sub>12</sub> ; U₂ = R₂ · I<sub>12</sub>','U₁ = '+nn(R1)+' · '+f4(I12)+' · U₂ = '+nn(R2)+' · '+f4(I12),'U₁ = '+f4(R1*I12)+' V · U₂ = '+f4(R2*I12)+' V');
+  PS('Comprovació','U₁ + U₂ ha de ser la tensió de la branca, i I<sub>12</sub> + I₃ la intensitat total.','',f4(R1*I12)+' + '+f4(R2*I12)+' = '+f4(Ub)+' V · '+f4(I12)+' + '+f4(I3)+' = '+f4(I12+I3)+' A','✔');
   G.rows.push(['R1',f4(R1*I12)+' V',f4(I12)+' A',f4(R1*I12*I12)+' W'],['R2',f4(R2*I12)+' V',f4(I12)+' A',f4(R2*I12*I12)+' W'],['R3',f4(Ub)+' V',f4(I3)+' A',f4(Ub*I3)+' W']);fontRows(I);
   G.enun='En el circuit de la figura, '+dadesFont+' alimenta dues branques en paral·lel: una amb '+rlab(1,R1)+' i '+rlab(2,R2)+' en sèrie, i l\'altra amb '+rlab(3,R3)+'.';
   G.ap=['Calculeu la resistència equivalent del circuit.','Calculeu la intensitat total que subministra la font.','Calculeu la intensitat de cada branca.','Calculeu la tensió en borns de R<sub>1</sub> i de R<sub>2</sub>.'];
-  G.last='Calculeu la potència que entrega la font.';G.lastSol='P = '+nn(U)+' · '+f4(I)+' = '+RES(f4(U*I)+' W');G.Pf=U*I}
+  G.last='Calculeu la potència que entrega la font.';G.lastFn=()=>PS('Potència de la font','','P = U · I','P = '+nn(U)+' · '+f4(I),'P = '+f4(U*I)+' W');G.Pf=U*I}
 
  else if(type==='linia'){const XR=640,{d,S,rho}=o;let R=o.R;
   if(o.rmode==='P')R=U*U/o.Pn;
@@ -217,44 +235,97 @@ function build(o){
   G.segs.push(seg([XS,YB],[XS,YT],'I'),seg([XS,YT],[XR,YT],'I'),seg([XR,YT],[XR,YB],'I'),seg([XR,YB],[XS,YB],'I'));
   G.comps.push({t:'U',x:XS,y:YM,lab:'U = '+nn(U)+' V'},{t:'R',x:360,y:YT,o:'h',s:1,lab:'Rₗ/2 = '+f4(RL/2)+' Ω'},{t:'R',x:360,y:YB,o:'h',s:1,lab:'Rₗ/2'},{t:'R',x:XR,y:YM,o:'v',lab:'R = '+f4(R)+' Ω'});
   G.dim='d = '+nn(d)+' m · S = '+nn(S)+' mm²';
-  if(o.rmode==='P')G.steps.push('Resistència del receptor: P = U²/R → R = U²/P = '+nn(U)+'² / '+nn(o.Pn)+' = '+RES(f4(R)+' Ω'));
-  G.steps.push('Longitud de cable (anada i tornada): L = 2·d = 2 · '+nn(d)+' = '+f4(L2)+' m');
-  G.steps.push('R<sub>L</sub> = ρ·L/S = '+nn(rho)+' · '+f4(L2)+' / '+nn(S)+' = '+RES(f4(RL)+' Ω'));
-  G.steps.push('I = U / (R + R<sub>L</sub>) = '+nn(U)+' / '+f4(R+RL)+' = '+RES(f4(I)+' A'));
-  G.steps.push('U<sub>receptor</sub> = R·I = '+f4(R)+' · '+f4(I)+' = '+RES(f4(Ur)+' V')+' · ΔU = R<sub>L</sub>·I = '+f4(dU)+' V = '+RES(f4(dU/U*100)+' %'));
-  G.steps.push('P<sub>receptor</sub> = R·I² = '+RES(f4(Pr)+' W')+' · P<sub>pèrdues</sub> = R<sub>L</sub>·I² = '+RES(f4(PL)+' W'));
-  G.steps.push('η = P<sub>receptor</sub> / (P<sub>receptor</sub> + P<sub>pèrdues</sub>) = '+f4(Pr)+' / '+f4(Pr+PL)+' = '+RES(f4(eta)+' %'));
+  if(o.rmode==='P')PS('Resistència del receptor','Ens donen la potència nominal: de P = U²/R aïllem R.','R = U² / P','R = '+nn(U)+'² / '+nn(o.Pn),'R = '+f4(R)+' Ω');
+  PS('Longitud total de cable','La mànega té dos conductors: el corrent va i torna.','L = 2 · d','L = 2 · '+nn(d),'L = '+f4(L2)+' m');
+  PS('Resistència de la línia','Amb ρ en Ω·mm²/m, la secció es deixa en mm².','R<sub>L</sub> = ρ · L / S','R<sub>L</sub> = '+nn(rho)+' · '+f4(L2)+' / '+nn(S),'R<sub>L</sub> = '+f4(RL)+' Ω');
+  PS('Intensitat','La línia i el receptor estan en sèrie.','I = U / (R + R<sub>L</sub>)','I = '+nn(U)+' / ('+f4(R)+' + '+f4(RL)+') = '+nn(U)+' / '+f4(R+RL),'I = '+f4(I)+' A');
+  PS('Tensió al receptor i caiguda a la línia','Una part de la tensió es perd al cable.','U<sub>r</sub> = R · I ; ΔU = R<sub>L</sub> · I ; ΔU(%) = ΔU/U · 100','U<sub>r</sub> = '+f4(R)+' · '+f4(I)+' · ΔU = '+f4(RL)+' · '+f4(I)+' → '+f4(dU)+' / '+nn(U)+' · 100','U<sub>r</sub> = '+f4(Ur)+' V · ΔU = '+f4(dU)+' V = '+f4(dU/U*100)+' %');
+  PS('Potència útil i pèrdues','','P<sub>r</sub> = R · I² ; P<sub>L</sub> = R<sub>L</sub> · I²','P<sub>r</sub> = '+f4(R)+' · '+f4(I)+'² · P<sub>L</sub> = '+f4(RL)+' · '+f4(I)+'²','P<sub>r</sub> = '+f4(Pr)+' W · P<sub>L</sub> = '+f4(PL)+' W');
+  PS('Rendiment de la línia','Útil = la del receptor; total = la que surt del quadre.','η = P<sub>r</sub> / (P<sub>r</sub> + P<sub>L</sub>)','η = '+f4(Pr)+' / ('+f4(Pr)+' + '+f4(PL)+') = '+f4(Pr)+' / '+f4(Pr+PL),'η = '+f4(eta)+' %');
   G.rows.push(['Receptor',f4(Ur)+' V',f4(I)+' A',f4(Pr)+' W'],['Línia (R_L)',f4(dU)+' V',f4(I)+' A',f4(PL)+' W'],['Quadre',nn(U)+' V',f4(I)+' A',f4(U*I)+' W (entrega)']);
   const matTxt=o.mat==='0.0171'?'coure':o.mat==='0.0282'?'alumini':'un material';
   G.enun='Un receptor '+(o.rmode==='P'?'de '+nn(o.Pn)+' W a '+nn(U)+' V':'resistiu de '+f4(R)+' Ω')+' està situat a '+nn(d)+' m del quadre elèctric, que dona '+nn(U)+' V. S\'alimenta amb una mànega de dos conductors de '+matTxt+' (ρ = '+nn(rho)+' Ω·mm²/m) de '+nn(S)+' mm² de secció. Considereu la resistència del receptor constant.';
   G.ap=[(o.rmode==='P'?'Calculeu la resistència del receptor i la de la línia.':'Calculeu la resistència de la línia.'),'Calculeu la intensitat que circula pel circuit.','Calculeu la tensió en borns del receptor i la caiguda de tensió a la línia, en percentatge.','Calculeu la potència que consumeix el receptor i la que es perd a la línia.'];
-  G.last='Calculeu el rendiment de la línia.';G.lastSol='';G.Pf=Pr;G.noR=true;
+  G.last='Calculeu el rendiment de la línia.';G.Pf=Pr;G.noR=true;
   if(o.dUmax>0){const In=o.rmode==='P'?o.Pn/U:U/R,dUm=o.dUmax*U/100,Smin=rho*L2*In/dUm,COM=[1.5,2.5,4,6,10,16,25,35,50,70,95],Sc=COM.find(x=>x>=Smin-1e-9)||Smin;
-   G.steps.push('<b>Secció per a una caiguda màxima del '+nn(o.dUmax)+' %:</b> I = '+(o.rmode==='P'?'P/U = '+nn(o.Pn)+' / '+nn(U):'U/R = '+nn(U)+' / '+f4(R))+' = '+f4(In)+' A · ΔU<sub>màx</sub> = '+f4(dUm)+' V · S = ρ·L·I/ΔU = '+nn(rho)+' · '+f4(L2)+' · '+f4(In)+' / '+f4(dUm)+' = '+RES(f4(Smin)+' mm²')+' → secció comercial '+RES(nn(Sc)+' mm²'));
-   G.ap.splice(0,0);G.extraAp='Calculeu la secció mínima del cable perquè la caiguda de tensió no superi el '+nn(o.dUmax)+' %, trieu la secció comercial (1,5 · 2,5 · 4 · 6 · 10 · 16 · 25 mm²) i digueu si la de '+nn(S)+' mm² és suficient.'}}
+   G.secFn=()=>{PS('Secció: intensitat nominal i caiguda màxima','Per dimensionar el cable es fa servir la intensitat nominal del receptor i la caiguda màxima admesa.','I = '+(o.rmode==='P'?'P / U':'U / R')+' ; ΔU<sub>màx</sub> = % · U / 100','I = '+(o.rmode==='P'?nn(o.Pn)+' / '+nn(U):nn(U)+' / '+f4(R))+' · ΔU<sub>màx</sub> = '+nn(o.dUmax)+' · '+nn(U)+' / 100','I = '+f4(In)+' A · ΔU<sub>màx</sub> = '+f4(dUm)+' V');
+    PS('Secció mínima i secció comercial','Aïllem S de ΔU = R<sub>L</sub>·I amb R<sub>L</sub> = ρ·L/S, i triem la comercial immediatament superior.','S = ρ · L · I / ΔU<sub>màx</sub>','S = '+nn(rho)+' · '+f4(L2)+' · '+f4(In)+' / '+f4(dUm)+' = '+f4(Smin)+' mm²','S<sub>comercial</sub> = '+nn(Sc)+' mm²'+(S>=Smin-1e-9?' (la de '+nn(S)+' mm² és suficient)':' (la de '+nn(S)+' mm² no és suficient)'))};
+   G.extraAp='Calculeu la secció mínima del cable perquè la caiguda de tensió no superi el '+nn(o.dUmax)+' %, trieu la secció comercial (1,5 · 2,5 · 4 · 6 · 10 · 16 · 25 mm²) i digueu si la de '+nn(S)+' mm² és suficient.'}}
 
  else if(type==='kirch'){const X1=120,X2=380,X3=640,{E1,E2,R1,R2,R3}=o;
-  const det=(R1+R3)*(R2+R3)-R3*R3,i1=(E1*(R2+R3)-R3*E2)/det,i2=((R1+R3)*E2-R3*E1)/det,i3=i1+i2;Object.assign(G.cur,{I1:i1,I2:i2,I3:i3});
-  G.segs.push(seg([X1,YB],[X1,YT],'I1'),seg([X1,YT],[X2,YT],'I1'),seg([X3,YB],[X3,YT],'I2'),seg([X3,YT],[X2,YT],'I2'),seg([X2,YT],[X2,YB],'I3'),seg([X2,YB],[X1,YB],'I1'),seg([X2,YB],[X3,YB],'I2'));
+  const d1=o.d1==='avall'?-1:1,d2=o.d2==='avall'?-1:1,d3=o.d3==='amunt'?1:-1,s1=o.m1==='anti'?-1:1,s2=o.m2==='anti'?-1:1;
+  const det=(R1+R3)*(R2+R3)-R3*R3,a1=(E1*(R2+R3)-R3*E2)/det,a2=((R1+R3)*E2-R3*E1)/det,u1=a1,u2=a2,u3=-(a1+a2);
+  const I1=d1*u1,I2=d2*u2,I3=d3*u3;Object.assign(G.cur,{K1:u1,K2:u2,K3:-u3});
+  G.segs.push(seg([X1,YB],[X1,YT],'K1'),seg([X1,YT],[X2,YT],'K1'),seg([X3,YB],[X3,YT],'K2'),seg([X3,YT],[X2,YT],'K2'),seg([X2,YT],[X2,YB],'K3'),seg([X2,YB],[X1,YB],'K1'),seg([X2,YB],[X3,YB],'K2'));
   G.comps.push({t:'U',x:X1,y:240,lab:'ε₁ = '+nn(E1)+' V'},{t:'U',x:X3,y:240,lab:'ε₂ = '+nn(E2)+' V',right:1},{t:'R',x:X1,y:125,o:'v',lab:plainR(1,R1)},{t:'R',x:X3,y:125,o:'v',lab:plainR(2,R2),right:1},{t:'R',x:X2,y:YM,o:'v',lab:plainR(3,R3)});G.nodes=[[X2,YT],[X2,YB]];
-  G.steps.push('Sentits triats: I₁ i I₂ pugen per les fonts; I₃ baixa per R₃.');
-  G.steps.push('Nus superior: I₁ + I₂ = I₃');
-  G.steps.push('Malla 1: '+nn(E1)+' = '+nn(R1)+'·I₁ + '+nn(R3)+'·I₃ · Malla 2: '+nn(E2)+' = '+nn(R2)+'·I₂ + '+nn(R3)+'·I₃');
-  G.steps.push('Substituint I₃: '+nn(E1)+' = '+nn(R1+R3)+'·I₁ + '+nn(R3)+'·I₂ i '+nn(E2)+' = '+nn(R3)+'·I₁ + '+nn(R2+R3)+'·I₂');
-  G.steps.push('Resolent el sistema: '+RES('I₁ = '+f4(i1)+' A')+' '+RES('I₂ = '+f4(i2)+' A')+' '+RES('I₃ = '+f4(i3)+' A'));
-  [['I₁',i1],['I₂',i2],['I₃',i3]].forEach(a=>{if(a[1]<-1e-9)G.steps.push(a[0]+' és negativa: el sentit real és el contrari del triat.')});
-  const p1=E1*i1,p2=E2*i2,pr=R1*i1*i1+R2*i2*i2+R3*i3*i3;
-  G.steps.push('Potències de les fonts: P(ε₁) = '+f4(p1)+' W ('+(p1>=0?'generador':'receptor')+') · P(ε₂) = '+f4(p2)+' W ('+(p2>=0?'generador':'receptor')+') · Balanç: '+f4(p1+p2)+' W = '+f4(pr)+' W ✔');
-  G.rows.push(['R1',f4(R1*i1)+' V',f4(i1)+' A',f4(R1*i1*i1)+' W'],['R2',f4(R2*i2)+' V',f4(i2)+' A',f4(R2*i2*i2)+' W'],['R3',f4(R3*i3)+' V',f4(i3)+' A',f4(R3*i3*i3)+' W'],['ε₁',nn(E1)+' V',f4(i1)+' A',f4(p1)+' W'],['ε₂',nn(E2)+' V',f4(i2)+' A',f4(p2)+' W']);
-  G.enun='Un circuit de dues malles té, a la branca esquerra, una font ε₁ = '+nn(E1)+' V en sèrie amb '+rlab(1,R1)+'; a la branca dreta, una font ε₂ = '+nn(E2)+' V en sèrie amb '+rlab(2,R2)+', i a la branca central, '+rlab(3,R3)+'. Els pols positius de les dues fonts estan connectats al nus superior.';
-  G.ap=['Plantegeu l\'equació del nus superior i les equacions de les dues malles.','Calculeu I<sub>1</sub>, I<sub>2</sub> i I<sub>3</sub> i indiqueu-ne el sentit real.','Calculeu la potència de cada font, digueu si actua com a generador o com a receptor i comproveu el balanç.'];
+  G.noAuto=true;G.arrows=[[X1+22,150,d1,'I₁'],[X3-22,150,d2,'I₂',1],[X2+22,250,d3,'I₃']];G.meshes=[[250,190,s1,'M1'],[510,190,s2,'M2']];G.top=['A',X2,YT];G.bot=['B',X2,YB];
+  const NM=['I₁','I₂','I₃'],dTxt=d=>d>0?'cap amunt':'cap avall',mTxt=m=>m>0?'horari ↻':'antihorari ↺';
+  const sgn=(c,first)=>c<0?(first?'−':' − '):(first?'':' + ');
+  const fmtEq=(row)=>{let t='',f=true;for(let k=0;k<3;k++){const c=row[k];if(Math.abs(c)<1e-12)continue;t+=sgn(c,f)+(Math.abs(Math.abs(c)-1)<1e-12?'':f4(Math.abs(c))+'·')+NM[k];f=false}return (t||'0')+' = '+f4(row[3])};
+  // files del sistema: [I1, I2, I3 | terme independent]
+  const rowN=[d1,d2,d3,0];
+  const rowM1=[s1*d1*R1,0,-s1*d3*R3,s1*E1];
+  const rowM2=[0,-s2*d2*R2,s2*d3*R3,-s2*E2];
+  PS('Sentits triats','Pots triar qualsevol sentit. Si una intensitat et surt negativa, només vol dir que el sentit real és el contrari.','','','I₁ '+dTxt(d1)+' · I₂ '+dTxt(d2)+' · I₃ '+dTxt(d3)+' · malla 1 '+mTxt(s1)+' · malla 2 '+mTxt(s2));
+  const inA=[],outA=[];[[d1,'I₁'],[d2,'I₂'],[d3,'I₃']].forEach(x=>(x[0]>0?inA:outA).push(x[1]));
+  PS('Equació del nus A (1a llei)','Mira les fletxes: les que apunten cap al nus A hi entren; les que se n\'allunyen en surten.','Σ I<sub>entren</sub> = Σ I<sub>surten</sub>',(inA.join(' + ')||'0')+' = '+(outA.join(' + ')||'0'),'');
+  PS('Criteri de signes per a les malles','Recorre la malla en el sentit que has triat i, element a element: <b>fem</b>: + si passes del − al + de la pila; <b>R·I</b>: + si la fletxa de la intensitat va en el mateix sentit que el recorregut, − si va al contrari.','Σ ε = Σ R·I','','');
+  const t1=[(s1>0?'Recorrent la malla 1 en sentit horari, puges per la branca de ε₁ i baixes per R₃.':'Recorrent la malla 1 en sentit antihorari, puges per R₃ i baixes per la branca de ε₁.'),
+   'ε₁: hi passes '+(s1>0?'del − al +':'del + al −')+' → '+(s1>0?'+':'−')+nn(E1)+' · R₁·I₁: I₁ va '+(s1*d1>0?'igual':'al contrari')+' que el recorregut → '+(s1*d1>0?'+':'−')+' · R₃·I₃: I₃ va '+(-s1*d3>0?'igual':'al contrari')+' → '+(-s1*d3>0?'+':'−')];
+  PS('Equació de la malla 1 (2a llei)',t1[0]+'<br>'+t1[1],'Σ ε = Σ R·I',fmtEq(rowM1).replace(/(.*) = (.*)/,'$2 = $1'),'');
+  const t2=[(s2>0?'Recorrent la malla 2 en sentit horari, puges per R₃ i baixes per la branca de ε₂.':'Recorrent la malla 2 en sentit antihorari, puges per la branca de ε₂ i baixes per R₃.'),
+   'ε₂: hi passes '+(s2>0?'del + al −':'del − al +')+' → '+(s2>0?'−':'+')+nn(E2)+' · R₂·I₂: I₂ va '+(-s2*d2>0?'igual':'al contrari')+' que el recorregut → '+(-s2*d2>0?'+':'−')+' · R₃·I₃: I₃ va '+(s2*d3>0?'igual':'al contrari')+' → '+(s2*d3>0?'+':'−')];
+  PS('Equació de la malla 2 (2a llei)',t2[0]+'<br>'+t2[1],'Σ ε = Σ R·I',fmtEq(rowM2).replace(/(.*) = (.*)/,'$2 = $1'),'');
+  if(o.met==='gauss'){
+   const mxHTML=M=>'<table class="mx">'+M.map(rw=>'<tr>'+rw.map((c,j)=>'<td'+(j===3?' class="sep"':'')+'>'+f4(Math.abs(c)<1e-10?0:c)+'</td>').join('')+'</tr>').join('')+'</table>';
+   let M=[rowN.slice(),rowM1.slice(),rowM2.slice()];
+   PS('Sistema en forma de matriu','Ordenem les tres equacions amb les incògnites en ordre (I₁, I₂, I₃) i el terme independent a la dreta. Posem el nus a la primera fila perquè té uns.','','Nus: '+fmtEq(rowN)+'<br>Malla 1: '+fmtEq(rowM1)+'<br>Malla 2: '+fmtEq(rowM2)+mxHTML(M),'');
+   const F=['F₁','F₂','F₃'];
+   for(let c=0;c<2;c++){
+    if(Math.abs(M[c][c])<1e-12){let k=c+1;while(k<3&&Math.abs(M[k][c])<1e-12)k++;if(k<3){[M[c],M[k]]=[M[k],M[c]];PS('Intercanvi de files','El pivot és zero: canviem '+F[c]+' per '+F[k]+'.','','',mxHTML(M).replace(/<[^>]+>/g,' ')&&'');G.steps.push(mxHTML(M))}}
+    for(let rr=c+1;rr<3;rr++){const k=M[rr][c]/M[c][c];if(Math.abs(k)<1e-12)continue;
+     const old=M[rr].slice();M[rr]=M[rr].map((v,j)=>v-k*M[c][j]);
+     PS('Fem zero a la fila '+(rr+1)+', columna de '+NM[c],'Volem un 0 sota el pivot '+f4(M[c][c])+'. Restem a '+F[rr]+' la '+F[c]+' multiplicada per k = '+f4(old[c])+' / '+f4(M[c][c])+' = '+f4(k)+'.',F[rr]+' → '+F[rr]+' − ('+f4(k)+')·'+F[c],'['+old.map(v=>f4(v)).join(', ')+'] − ('+f4(k)+')·['+M[c].map(v=>f4(v)).join(', ')+']',null);
+     G.steps.push(mxHTML(M))}}
+   const z=M[2][3]/M[2][2],y=(M[1][3]-M[1][2]*z)/M[1][1],x=(M[0][3]-M[0][1]*y-M[0][2]*z)/M[0][0];
+   PS('Substitució enrere: I₃','La darrera fila només té I₃.',f4(M[2][2])+'·I₃ = '+f4(M[2][3]),'I₃ = '+f4(M[2][3])+' / '+f4(M[2][2]),'I₃ = '+f4(z)+' A');
+   PS('Substitució enrere: I₂','A la fila 2 substituïm I₃.',f4(M[1][1])+'·I₂ '+(M[1][2]<0?'− ':'+ ')+f4(Math.abs(M[1][2]))+'·I₃ = '+f4(M[1][3]),'I₂ = ('+f4(M[1][3])+' − ('+f4(M[1][2])+')·('+f4(z)+')) / '+f4(M[1][1]),'I₂ = '+f4(y)+' A');
+   PS('Substitució enrere: I₁','A la fila 1 substituïm I₂ i I₃.',fmtEq(M[0]),'I₁ = ('+f4(M[0][3])+' − ('+f4(M[0][1])+')·('+f4(y)+') − ('+f4(M[0][2])+')·('+f4(z)+')) / '+f4(M[0][0]),'I₁ = '+f4(x)+' A');
+  } else {
+   // substitució: aïllem I3 del nus
+   const p=-d1/d3,q=-d2/d3; // I3 = p·I1 + q·I2
+   const exI3=(p>0?'':'−')+'I₁'+(q>0?' + ':' − ')+'I₂';
+   PS('Aïllem I₃ de l\'equació del nus','Així el sistema passa a tenir només dues incògnites (I₁ i I₂).','','I₃ = '+exI3,'');
+   const sub=(row,name)=>{const a=row[0],b=row[1],c=row[2],A=a+c*p,B=b+c*q;
+    const orig=fmtEq(row).replace(/(.*) = (.*)/,'$2 = $1');
+    const withS=f4(row[3])+' = '+(a?f4(a)+'·I₁ ':'')+(b?(b<0?'− ':(a?'+ ':''))+f4(Math.abs(b))+'·I₂ ':'')+(c<0?'− ':'+ ')+f4(Math.abs(c))+'·('+exI3+')';
+    const exp=f4(row[3])+' = '+[[a,'I₁'],[b,'I₂'],[c*p,'I₁'],[c*q,'I₂']].filter(t=>Math.abs(t[0])>1e-12).map((t,i)=>(t[0]<0?(i?' − ':'−'):(i?' + ':''))+f4(Math.abs(t[0]))+'·'+t[1]).join('');
+    const fin=f4(row[3])+' = '+(A<0?'−':'')+f4(Math.abs(A))+'·I₁'+(B<0?' − ':' + ')+f4(Math.abs(B))+'·I₂';
+    PS('Substituïm I₃ a la '+name,'Posem l\'expressió de I₃ entre parèntesis, multipliquem i agrupem els termes de I₁ i de I₂.',orig,withS+'<br>'+exp,fin);return [A,B,row[3]]};
+   const e1=sub(rowM1,'malla 1'),e2=sub(rowM2,'malla 2');
+   // aïllem I1 de e1
+   const kI=e1[2]/e1[0],kc=e1[1]/e1[0];
+   PS('Aïllem I₁ de la primera equació','Passem el terme de I₂ a l\'altre costat i dividim pel coeficient de I₁.',f4(e1[2])+' = '+f4(e1[0])+'·I₁ '+(e1[1]<0?'− ':'+ ')+f4(Math.abs(e1[1]))+'·I₂','I₁ = ('+f4(e1[2])+' '+(e1[1]<0?'+ ':'− ')+f4(Math.abs(e1[1]))+'·I₂) / '+f4(e1[0]),'I₁ = '+f4(kI)+(kc<0?' + ':' − ')+f4(Math.abs(kc))+'·I₂');
+   const A2=e2[1]-e2[0]*kc,B2=e2[2]-e2[0]*kI,y=B2/A2,x=kI-kc*y;
+   PS('Substituïm I₁ a la segona equació','Ara només queda I₂.',f4(e2[2])+' = '+f4(e2[0])+'·I₁ '+(e2[1]<0?'− ':'+ ')+f4(Math.abs(e2[1]))+'·I₂',f4(e2[2])+' = '+f4(e2[0])+'·('+f4(kI)+(kc<0?' + ':' − ')+f4(Math.abs(kc))+'·I₂) '+(e2[1]<0?'− ':'+ ')+f4(Math.abs(e2[1]))+'·I₂<br>'+f4(e2[2])+' = '+f4(e2[0]*kI)+(-e2[0]*kc<0?' − ':' + ')+f4(Math.abs(e2[0]*kc))+'·I₂ '+(e2[1]<0?'− ':'+ ')+f4(Math.abs(e2[1]))+'·I₂<br>'+f4(e2[2])+' − ('+f4(e2[0]*kI)+') = '+f4(A2)+'·I₂ → I₂ = '+f4(B2)+' / '+f4(A2),'I₂ = '+f4(y)+' A');
+   PS('Calculem I₁','Substituïm I₂ a l\'expressió de I₁.','I₁ = '+f4(kI)+(kc<0?' + ':' − ')+f4(Math.abs(kc))+'·I₂','I₁ = '+f4(kI)+(kc<0?' + ':' − ')+f4(Math.abs(kc))+'·('+f4(y)+')','I₁ = '+f4(x)+' A');
+   PS('Calculem I₃','Fem servir l\'equació del nus.','I₃ = '+exI3,'I₃ = '+(p>0?'':'−')+'('+f4(x)+')'+(q>0?' + ':' − ')+'('+f4(y)+')','I₃ = '+f4(p*x+q*y)+' A');
+  }
+  const negs=[['I₁',I1],['I₂',I2],['I₃',I3]].filter(a=>a[1]<-1e-9);
+  PS('Interpretació dels signes',negs.length?negs.map(a=>a[0]).join(' i ')+(negs.length>1?' surten negatives':' surt negativa')+': el sentit real és el contrari del que has triat. El valor numèric és correcte.':'Totes surten positives: els sentits que has triat són els reals.','','',NM.map((n,i)=>n+' = '+f4([I1,I2,I3][i])+' A').join(' · '));
+  const p1=E1*u1,p2=E2*u2,pr=R1*u1*u1+R2*u2*u2+R3*u3*u3;
+  PS('Potència de les fonts i balanç','Amb el sentit real: si el corrent surt pel + de la pila, entrega energia (generador); si hi entra pel +, en rep (receptor).','P = ε · I','P(ε₁) = '+nn(E1)+' · '+f4(Math.abs(u1))+' · P(ε₂) = '+nn(E2)+' · '+f4(Math.abs(u2))+' · Consum de les R: '+f4(R1*u1*u1)+' + '+f4(R2*u2*u2)+' + '+f4(R3*u3*u3)+' = '+f4(pr)+' W','ε₁: '+f4(Math.abs(p1))+' W ('+(p1>=0?'generador':'receptor')+') · ε₂: '+f4(Math.abs(p2))+' W ('+(p2>=0?'generador':'receptor')+') · balanç '+f4(p1+p2)+' W = '+f4(pr)+' W ✔');
+  G.rows.push(['R1',f4(Math.abs(R1*u1))+' V',f4(Math.abs(u1))+' A',f4(R1*u1*u1)+' W'],['R2',f4(Math.abs(R2*u2))+' V',f4(Math.abs(u2))+' A',f4(R2*u2*u2)+' W'],['R3',f4(Math.abs(R3*u3))+' V',f4(Math.abs(u3))+' A',f4(R3*u3*u3)+' W'],['ε₁',nn(E1)+' V',f4(Math.abs(u1))+' A',f4(Math.abs(p1))+' W ('+(p1>=0?'gen.':'rec.')+')'],['ε₂',nn(E2)+' V',f4(Math.abs(u2))+' A',f4(Math.abs(p2))+' W ('+(p2>=0?'gen.':'rec.')+')']);
+  G.enun='Al circuit de la figura, considereu els sentits d\'intensitat i de recorregut de les malles dibuixats. La branca esquerra té una font ε₁ = '+nn(E1)+' V en sèrie amb '+rlab(1,R1)+'; la branca dreta, una font ε₂ = '+nn(E2)+' V en sèrie amb '+rlab(2,R2)+', i la branca central, '+rlab(3,R3)+'. Els pols positius de les dues fonts estan connectats al nus A.';
+  G.ap=['Plantegeu l\'equació del nus A i les equacions de les dues malles amb els sentits dibuixats.','Calculeu I<sub>1</sub>, I<sub>2</sub> i I<sub>3</sub> i indiqueu el sentit real de cada intensitat.','Calculeu la potència de cada font, digueu si actua com a generador o com a receptor i comproveu el balanç.'];
   G.pts=[0.75,1,0.75];G.Pf=0}
 
  // energia i cost
+ if(G.lastFn)G.lastFn();
  if(type!=='kirch'&&o.t>0){const P=G.Pf,E=P/1000*o.t,cost=E*o.preu;
-  G.steps.push('Energia en '+nn(o.t)+' h: E = P·t = '+f4(P/1000)+' kW · '+nn(o.t)+' h = '+RES(f4(E)+' kWh')+' = '+f4(E*3.6)+' MJ · Cost = '+f4(E)+' · '+nn(o.preu)+' = '+RES(f4(cost)+' €'));
+  G.PS('Energia i cost','L\'energia és la potència pel temps. Amb P en kW i t en h, surt en kWh (1 kWh = 3,6 MJ).','E = P · t ; cost = E · preu','E = '+f4(P/1000)+' kW · '+nn(o.t)+' h · cost = '+f4(E)+' kWh · '+nn(o.preu)+' €/kWh','E = '+f4(E)+' kWh = '+f4(E*3.6)+' MJ · cost = '+f4(cost)+' €');
   G.energ='Si el circuit funciona '+nn(o.t)+' h, calculeu l\'energia '+(type==='linia'?'que consumeix el receptor':'que entrega la font')+', en kWh, i el cost si el preu és '+nn(o.preu)+' €/kWh.'}
- if(G.lastSol)G.steps.splice(G.energ?G.steps.length-1:G.steps.length,0,G.lastSol);
+ if(G.secFn)G.secFn();
  if(G.last)G.ap.push(G.last);
  if(G.energ)G.ap.push(G.energ);
  if(G.extraAp)G.ap.push(G.extraAp);
@@ -279,8 +350,15 @@ function draw(G){svg.innerHTML='';const W=el('g',{stroke:'currentColor','stroke-
    else{el('rect',{x:c.x-T/2,y:c.y-L/2,width:T,height:L,fill:'var(--card)',stroke:'currentColor','stroke-width':3,rx:2},svg);
     el('text',{x:c.right?c.x+T/2+8:c.x+T/2+8,y:c.y+5,fill:'currentColor','font-size':c.s?15:18,'font-weight':600},svg,c.lab)}}});
  if(G.dim){el('line',{x1:150,y1:30,x2:570,y2:30,stroke:'currentColor','stroke-width':1.2,'stroke-dasharray':'4 4'},svg);el('text',{x:360,y:22,'text-anchor':'middle',fill:'currentColor','font-size':17},svg,G.dim)}
+ if(G.arrows){G.arrows.forEach(a=>{const[x,y,d,t,right]=a,y0=y+18*d,y1=y-18*d;el('line',{x1:x,y1:y0,x2:x,y2:y1,stroke:'#c0392b','stroke-width':2.6},svg);el('path',{d:'M'+(x-6)+','+(y1+8*d)+' L'+x+','+y1+' L'+(x+6)+','+(y1+8*d)+' Z',fill:'#c0392b'},svg);el('text',{x:right?x-10:x+10,y:y+5,'text-anchor':right?'end':'start',fill:'#c0392b','font-size':18,'font-weight':700},svg,t)});
+  G.meshes.forEach(m=>{const[cx,cy,sg,t]=m,r=36,a0=-60*Math.PI/180,a1=230*Math.PI/180,p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],P0=p(a0),P1=p(a1);
+   el('path',{d:'M'+P0[0]+','+P0[1]+' A'+r+','+r+' 0 1,1 '+P1[0]+','+P1[1],fill:'none',stroke:'#6b7a8c','stroke-width':2,'stroke-dasharray':'5 4'},svg);
+   const E=sg>0?P1:P0,ang=sg>0?a1+Math.PI/2:a0-Math.PI/2,h=[E[0]+10*Math.cos(ang),E[1]+10*Math.sin(ang)],q=ang+Math.PI,w=a=>[E[0]+6*Math.cos(a),E[1]+6*Math.sin(a)];
+   el('path',{d:'M'+h[0]+','+h[1]+' L'+w(q+Math.PI/2)[0]+','+w(q+Math.PI/2)[1]+' L'+w(q-Math.PI/2)[0]+','+w(q-Math.PI/2)[1]+' Z',fill:'#6b7a8c'},svg);
+   el('text',{x:cx,y:cy+6,'text-anchor':'middle',fill:'#6b7a8c','font-size':16,'font-weight':700},svg,t+(sg>0?' ↻':' ↺'))});
+  [G.top,G.bot].forEach((n,i)=>el('text',{x:n[1]-10,y:n[2]+(i?26:-10),'text-anchor':'end',fill:'currentColor','font-size':17,'font-weight':700},svg,n[0]))}
  // etiquetes d'intensitat
- const shown={};G.segs.forEach(s=>{const k=s.c;if(shown[k]||/^S/.test(k))return;shown[k]=1;
+ const shown={};if(!G.noAuto)G.segs.forEach(s=>{const k=s.c;if(shown[k]||/^S/.test(k))return;shown[k]=1;
   const vx=s.a[0]===s.b[0];const mx=(s.a[0]+s.b[0])/2,my=(s.a[1]+s.b[1])/2;let x,y;
   if(vx){x=s.a[0]+16;y=Math.max(s.a[1],s.b[1])-22}else{x=mx;y=s.a[1]+22}
   if(k==='I'&&!vx){x=(s.a[0]+s.b[0])/2+(type==='linia'?-140:0);y=s.a[1]+24}
