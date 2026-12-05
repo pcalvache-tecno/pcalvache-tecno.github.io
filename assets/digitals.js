@@ -84,6 +84,10 @@ test:[
  ['Una rentadora que fa un programa de temps fix sense mesurar el resultat és un sistema…',['de llaç obert','de llaç tancat','amb realimentació','proporcional'],0],
  ['Un sistema té G = 20 i una realimentació negativa H = 0,05. La funció de transferència és:',['10','20','1','400'],0],
  ['Quin element d\'un sistema de control mesura la variable de sortida?',['El sensor o transductor','L\'actuador','El comparador','El controlador'],0],
- ['La funció XOR de dues variables val 1 quan…',['les dues entrades són diferents','les dues entrades valen 1','les dues entrades valen 0','almenys una entrada val 1'],0]
+ ['La funció XOR de dues variables val 1 quan…',['les dues entrades són diferents','les dues entrades valen 1','les dues entrades valen 0','almenys una entrada val 1'],0],
+ ['La funció NAND de dues variables val 0 només quan…',['les dues entrades valen 1','les dues entrades valen 0','les entrades són diferents','una entrada val 1'],0],
+ ['En un mapa de Karnaugh de 4 variables, les quatre cantonades…',['són adjacents i poden formar un grup','no es poden agrupar mai','només s\'agrupen de dues en dues','formen sempre un 0'],0],
+ ['Amb 5 bits es poden representar…',['32 combinacions','10 combinacions','25 combinacions','16 combinacions'],0],
+ ['A la PAU, les portes lògiques s\'han de dibuixar…',['amb els símbols normalitzats rectangulars (&, ≥1, 1)','amb els símbols arrodonits americans','amb qualsevol símbol','només amb text'],0]
 ]};
 })();

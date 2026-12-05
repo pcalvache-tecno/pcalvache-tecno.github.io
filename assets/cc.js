@@ -119,11 +119,21 @@ var BANK=[
  ['Si a un circuit hi afegim una resistència en paral·lel, la resistència equivalent:',['Disminueix','Augmenta','No canvia','Es duplica'],0],
  ['Per una resistència de 47 Ω amb una tensió de 9,4 V hi passa una intensitat de:',['0,2 A','5 A','441,8 A','2 A'],0],
  ['Dues resistències de 10 Ω i 40 Ω en sèrie connectades a 100 V. La tensió de la de 40 Ω és:',['80 V','20 V','50 V','100 V'],0],
- ['Un generador real (ε = 4,5 V, r = 0,8 Ω) en circuit obert té als borns una tensió de:',['4,5 V','3,7 V','0 V','5,3 V'],0]
+ ['Un generador real (ε = 4,5 V, r = 0,8 Ω) en circuit obert té als borns una tensió de:',['4,5 V','3,7 V','0 V','5,3 V'],0],
+['Dues resistències de 6 Ω en paral·lel equivalen a:',['3 Ω','12 Ω','6 Ω','36 Ω'],0],
+['Un voltímetre ideal es connecta…',['en paral·lel i té resistència infinita','en sèrie i té resistència nul·la','en sèrie i té resistència infinita','en paral·lel i té resistència nul·la'],0],
+['Si es duplica la longitud d\'un cable, la seva resistència…',['es duplica','es redueix a la meitat','no canvia','es quadruplica'],0],
+['Un aparell de 1000 W funciona 30 min. Consumeix:',['0,5 kWh','30 kWh','2 kWh','500 kWh'],0]
 ];
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var cur=null;
-function newTest(){var qs=shuffle(BANK.slice()).slice(0,8).map(function(q){var o=q[1].map(function(t,i){return {t:t,c:i===q[2]}});return {q:q[0],o:shuffle(o)}});cur=qs;
+function pick8(bank){var key='tq_'+location.pathname,st;try{st=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){st=null}
+ if(!st||!st.pool||st.n!==bank.length)st={n:bank.length,pool:[],last:[]};var idx=function(a){return a.filter(function(i){return i<bank.length})};st.pool=idx(st.pool);st.last=idx(st.last);
+ var sel=[],fresh=function(i){return sel.indexOf(i)<0&&st.last.indexOf(i)<0};st.pool=st.pool.filter(fresh);
+ while(sel.length<8){var cand=st.pool.filter(fresh);if(!cand.length){var all=[];for(var i=0;i<bank.length;i++)if(fresh(i))all.push(i);if(!all.length){for(var k=0;k<bank.length;k++)if(sel.indexOf(k)<0)all.push(k)}if(!all.length)break;st.pool=shuffle(all);continue}
+  var x=cand[0];st.pool.splice(st.pool.indexOf(x),1);sel.push(x)}
+ st.last=sel;try{sessionStorage.setItem(key,JSON.stringify(st))}catch(e){}return sel.map(function(i){return bank[i]})}
+function newTest(){var qs=pick8(BANK).map(function(q){var o=q[1].map(function(t,i){return {t:t,c:i===q[2]}});return {q:q[0],o:shuffle(o)}});cur=qs;
  var h='';qs.forEach(function(q,i){h+='<div class="q"><b>'+(i+1)+'.</b> '+q.q;q.o.forEach(function(o,j){h+='<label><input type="radio" name="tq'+i+'" value="'+j+'"> '+String.fromCharCode(97+j)+') '+o.t+'</label>'});h+='<div id="tf'+i+'"></div></div>'});
  h+='<button class="btn" id="btnCorr">Corregeix</button><div id="tRes" class="card" hidden></div>';$('testOut').innerHTML=h;$('btnCorr').onclick=corr}
 function markQ(i,q,s){document.querySelectorAll('input[name=tq'+i+']').forEach(function(inp,j){var l=inp.parentNode,old=l.querySelector('.mk');if(old)old.remove();l.classList.remove('opt-ok','opt-bad');

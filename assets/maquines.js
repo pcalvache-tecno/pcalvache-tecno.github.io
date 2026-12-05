@@ -76,6 +76,14 @@ test:[
  ['La potència interna (electromagnètica) d\'un motor de c.c. és:',['ε\'·I<sub>i</sub>','U·I','R<sub>i</sub>·I<sub>i</sub>²','M·n'],0],
  ['En un motor de c.c. d\'excitació independent, si el corrent de l\'induït disminueix (flux constant), la velocitat…',['augmenta una mica','disminueix molt','es fa zero','no canvia gens'],0],
  ['Quina funció tenen el col·lector i les escombretes d\'un motor de c.c.?',['Invertir el sentit del corrent a l\'induït perquè el parell no canviï de sentit','Crear el camp magnètic de l\'estator','Reduir les pèrdues al ferro','Mesurar la velocitat'],0],
- ['Un motor trifàsic de 400 V consumeix 10 A amb cos φ = 0,8. La potència absorbida és:',['5543 W','3200 W','4000 W','9600 W'],0]
+ ['Un motor trifàsic de 400 V consumeix 10 A amb cos φ = 0,8. La potència absorbida és:',['5543 W','3200 W','4000 W','9600 W'],0],
+ ['En un motor de c.c., la potència perduda per efecte Joule als debanats s\'anomena…',['pèrdues al coure','pèrdues al ferro','pèrdues mecàniques','potència útil'],0],
+ ['Un motor sèrie de c.c. té el parell d\'arrencada…',['molt gran','molt petit','nul','igual al nominal'],0],
+ ['La velocitat de sincronisme d\'un motor de 2 pols a 50 Hz és:',['3000 min⁻¹','1500 min⁻¹','50 min⁻¹','6000 min⁻¹'],0],
+ ['Un motor asíncron de 4 pols a 50 Hz que gira a 1500 min⁻¹ tindria un lliscament de…',['0 %, i no podria fer parell','4 %','100 %','50 %'],0],
+ ['Per limitar el corrent d\'arrencada d\'un motor de c.c. es fa servir…',['un reòstat d\'arrencada en sèrie amb l\'induït','un condensador en paral·lel','un transformador','més tensió'],0],
+ ['La potència útil d\'un motor que dona 30 N·m a 1000 min⁻¹ és aproximadament:',['3,14 kW','30 kW','1,59 kW','314 W'],0],
+ ['L\'inductor d\'un motor de c.c. està a…',['l\'estator','el rotor','el col·lector','les escombretes'],0],
+ ['Un motor que absorbeix 5 kW i té η = 0,8 perd:',['1 kW','4 kW','0,8 kW','6,25 kW'],0]
 ]};
 })();

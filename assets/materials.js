@@ -78,6 +78,14 @@ test:[
  ['En un ajustatge amb serratge…',['l\'eix és més gros que el forat','el forat és més gros que l\'eix','les peces poden lliscar','no hi ha toleràncies'],0],
  ['Quin procés de fabricació és per deformació plàstica?',['La forja','El fresat','La impressió 3D','La soldadura'],0],
  ['Un termoplàstic es caracteritza perquè…',['es pot escalfar, refondre i reciclar','no es pot reciclar mai','és un material ceràmic','és un metall lleuger'],0],
- ['La velocitat de tall en un torn amb una peça de 50 mm que gira a 600 min⁻¹ és aproximadament:',['94,2 m/min','30 m/min','942 m/min','9,4 m/min'],0]
+ ['La velocitat de tall en un torn amb una peça de 50 mm que gira a 600 min⁻¹ és aproximadament:',['94,2 m/min','30 m/min','942 m/min','9,4 m/min'],0],
+ ['La duresa és la resistència d\'un material a…',['ser ratllat o penetrat','trencar-se per impacte','deformar-se elàsticament','conduir el corrent'],0],
+ ['Un material fràgil es caracteritza perquè…',['es trenca gairebé sense deformar-se','s\'estira molt abans de trencar-se','és molt tenaç','té molta resiliència'],0],
+ ['La deformació unitària d\'una proveta de 100 mm que s\'allarga 0,1 mm és:',['0,001','0,1','1','0,01'],0],
+ ['L\'estricció es produeix…',['després de la resistència màxima, abans del trencament','a la zona elàstica','al límit elàstic exacte','abans de carregar la proveta'],0],
+ ['Quin instrument té millor apreciació?',['El micròmetre (0,01 mm)','El peu de rei (0,05 mm)','El regle (1 mm)','La cinta mètrica'],0],
+ ['La precisió d\'un aparell de mesura indica…',['que les mesures repetides donen valors molt semblants','que la mesura és igual al valor real','la mida màxima que pot mesurar','el preu de l\'aparell'],0],
+ ['Quin procés és de mecanització per arrencament de material?',['El tornejat','L\'extrusió','La forja','La injecció'],0],
+ ['Un forat de 30,000 a 30,021 mm i un eix de 29,980 a 29,993 mm formen un ajustatge…',['amb joc','amb serratge','indeterminat','impossible'],0]
 ]};
 })();

@@ -59,6 +59,16 @@ test:[
  ['Un cos de 50 kg sobre un terra amb μ = 0,4. La força horitzontal màxima sense que llisqui és:',['196,2 N','20 N','490,5 N','125 N'],0],
  ['Les condicions d\'equilibri d\'un sòlid rígid en el pla són…',['ΣFx = 0, ΣFy = 0 i ΣM = 0','només ΣF = 0','només ΣM = 0','ΣF = m·a'],0],
  ['Una força de 100 N forma 30° amb l\'horitzontal. La component vertical és:',['50 N','86,6 N','100 N','57,7 N'],0],
- ['Un cable o una corda només poden fer forces de…',['tracció','compressió','flexió','torsió'],0]
+ ['Un cable o una corda només poden fer forces de…',['tracció','compressió','flexió','torsió'],0],
+ ['Un cos està en equilibri estàtic si…',['no es trasllada ni gira','només no es trasllada','té velocitat constant i gira','no té forces aplicades'],0],
+ ['El moment d\'una força de 200 N amb un braç perpendicular de 0,5 m és:',['100 N·m','400 N·m','200,5 N·m','0,0025 N·m'],0],
+ ['Una biga de 4 m recolzada als extrems té 800 N al centre. Cada reacció val:',['400 N','800 N','200 N','1600 N'],0],
+ ['El diagrama del sòlid lliure mostra…',['el cos aïllat amb totes les forces que hi actuen, incloses les reaccions','només les càrregues exteriors','només les reaccions','la deformació del cos'],0],
+ ['Una barra articulada als dos extrems i sense càrregues intermèdies només transmet forces…',['en la direcció de la barra','perpendiculars a la barra','en qualsevol direcció','de moment'],0],
+ ['El pes d\'una massa de 20 kg (g = 9,81 m/s²) és:',['196,2 N','20 N','2,04 N','981 N'],0],
+ ['Una estructura plana isostàtica té…',['tantes reaccions desconegudes com equacions d\'equilibri (3)','més reaccions que equacions','cap reacció','només reaccions verticals'],0],
+ ['Una força de 60 N forma 60° amb l\'horitzontal. La component horitzontal és:',['30 N','51,96 N','60 N','34,64 N'],0],
+ ['Una palanca de primer grau té el punt de suport…',['entre la força i la resistència','a un extrem, amb la resistència al mig','a un extrem, amb la força al mig','fora de la palanca'],0],
+ ['Un tirant de 20 mm² de secció suporta 5 kN. La tensió és:',['250 MPa','100 MPa','4 MPa','2,5 MPa'],0]
 ]};
 })();

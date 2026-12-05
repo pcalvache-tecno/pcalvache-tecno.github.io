@@ -60,6 +60,10 @@ test:[
  ['Respecte de la pneumàtica, l\'oleohidràulica:',['Fa forces més grans a menys velocitat','És més ràpida i fa menys força','Treballa a pressions més baixes','Retorna el fluid a l\'atmosfera'],0],
  ['Un cilindre de simple efecte torna a la posició inicial gràcies a:',['Una molla','L\'aire de la cambra anterior','La tija','Una vàlvula selectora'],0],
  ['Amb el mateix cabal, el retrocés d\'un cilindre de doble efecte és:',['Més ràpid que l\'avanç','Més lent que l\'avanç','Igual de ràpid','Impossible de calcular'],0],
- ['Un electroimant que commuta una vàlvula és propi de:',['L\'electropneumàtica','La premsa de Pascal','Els cilindres de simple efecte manuals','La compressió isotèrmica'],0]
+ ['Un electroimant que commuta una vàlvula és propi de:',['L\'electropneumàtica','La premsa de Pascal','Els cilindres de simple efecte manuals','La compressió isotèrmica'],0],
+ ['En un cilindre de doble efecte, la força de retrocés és més petita que la d\'avanç perquè…',['la tija redueix la superfície útil','la pressió és més baixa','l\'aire surt més ràpid','la molla resta força'],0],
+ ['La vàlvula de simultaneïtat realitza la funció…',['I (AND)','O (OR)','NO (NOT)','de memòria'],0],
+ ['1 bar equival a:',['10⁵ Pa','10³ Pa','1 Pa','10⁶ Pa'],0],
+ ['Amb el mateix cabal, el cilindre de doble efecte retrocedeix…',['més ràpid que avança','més lent que avança','a la mateixa velocitat','no retrocedeix'],0]
 ]};
 })();

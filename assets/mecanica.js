@@ -71,6 +71,16 @@ test:[
  ['Un vehicle de 1000 kg accelera a 2 m/s². La força neta és:',['2000 N','500 N','9810 N','1000 N'],0],
  ['La força per pujar un vehicle de 100 kg per un pendent de 30° a velocitat constant (sense fregaments) és:',['490,5 N','981 N','849,6 N','100 N'],0],
  ['Un cargol sense fi d\'una entrada que engrana amb una roda de 40 dents té una relació de transmissió de:',['1/40','40','1/20','1'],0],
- ['Un motor dóna 50 N·m a 3000 min⁻¹. La seva potència és aproximadament:',['15,7 kW','150 kW','2,5 kW','157 W'],0]
+ ['Un motor dóna 50 N·m a 3000 min⁻¹. La seva potència és aproximadament:',['15,7 kW','150 kW','2,5 kW','157 W'],0],
+ ['Una transmissió amb i = n₂/n₁ = 0,25 és…',['un reductor','un multiplicador','una transmissió directa','impossible'],0],
+ ['La velocitat lineal d\'una corretja és la mateixa a les dues politges perquè…',['no llisca','les politges són iguals','giren al mateix sentit','té rendiment 1'],0],
+ ['Un pinyó de 20 dents a 900 min⁻¹ engrana amb una roda de 60 dents. Aquesta gira a:',['300 min⁻¹','2700 min⁻¹','900 min⁻¹','60 min⁻¹'],0],
+ ['La potència d\'una força de 500 N que mou un cos a 2 m/s és:',['1000 W','250 W','500 W','2,5 W'],0],
+ ['Un vehicle de 1200 kg a 20 m/s té una energia cinètica de:',['240 kJ','24 kJ','480 kJ','12 kJ'],0],
+ ['Si un reductor té pèrdues, el parell de sortida és…',['més petit que M₁/i','exactament M₁/i','més gran que M₁/i','igual a M₁'],0],
+ ['Per elevar 50 kg a 3 m d\'alçada cal una energia potencial de:',['1471,5 J','150 J','490,5 J','14,7 J'],0],
+ ['Un motor de 1500 W funciona 2 h. Consumeix:',['3 kWh','0,75 kWh','3000 kWh','750 Wh'],0],
+ ['36 km/h equivalen a:',['10 m/s','3,6 m/s','129,6 m/s','36 m/s'],0],
+ ['La força tractora d\'un vehicle que avança a velocitat constant en pla i sense resistències és:',['zero','igual al pes','igual a m·a','màxima'],0]
 ]};
 })();

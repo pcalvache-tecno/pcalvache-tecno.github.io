@@ -85,11 +85,21 @@ var BANK=[
  ['Un circuit RLC sèrie amb X<sub>L</sub> &gt; X<sub>C</sub> té caràcter:',['Inductiu','Capacitiu','Resistiu pur','Depèn de R'],0],
  ['En paral·lel, I<sub>R</sub> = 3 A, I<sub>L</sub> = 4 A i no hi ha condensador. La intensitat total és:',['5 A','7 A','1 A','12 A'],0],
  ['La pulsació d\'un senyal de 50 Hz és:',['314,2 rad/s','50 rad/s','157,1 rad/s','100 rad/s'],0],
- ['Si en compensar una instal·lació el cos φ passa de 0,8 a 1, la potència activa:',['No canvia','Augmenta','Disminueix','Es fa zero'],0]
+ ['Si en compensar una instal·lació el cos φ passa de 0,8 a 1, la potència activa:',['No canvia','Augmenta','Disminueix','Es fa zero'],0],
+['En un circuit purament resistiu de c.a., el factor de potència és:',['1','0','0,5','depèn de la freqüència'],0],
+['La reactància inductiva XL = 2·π·f·L, si augmenta la freqüència…',['augmenta','disminueix','no canvia','es fa zero'],0],
+['La potència aparent es mesura en…',['VA','W','var','J'],0],
+['Per compensar el factor de potència d\'una instal·lació inductiva s\'afegeixen…',['condensadors en paral·lel','bobines en sèrie','resistències en sèrie','transformadors'],0]
 ];
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var cur=null;
-function newTest(){var qs=shuffle(BANK.slice()).slice(0,8).map(function(q){return {q:q[0],o:shuffle(q[1].map(function(t,i){return {t:t,c:i===q[2]}}))}});cur=qs;
+function pick8(bank){var key='tq_'+location.pathname,st;try{st=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){st=null}
+ if(!st||!st.pool||st.n!==bank.length)st={n:bank.length,pool:[],last:[]};var idx=function(a){return a.filter(function(i){return i<bank.length})};st.pool=idx(st.pool);st.last=idx(st.last);
+ var sel=[],fresh=function(i){return sel.indexOf(i)<0&&st.last.indexOf(i)<0};st.pool=st.pool.filter(fresh);
+ while(sel.length<8){var cand=st.pool.filter(fresh);if(!cand.length){var all=[];for(var i=0;i<bank.length;i++)if(fresh(i))all.push(i);if(!all.length){for(var k=0;k<bank.length;k++)if(sel.indexOf(k)<0)all.push(k)}if(!all.length)break;st.pool=shuffle(all);continue}
+  var x=cand[0];st.pool.splice(st.pool.indexOf(x),1);sel.push(x)}
+ st.last=sel;try{sessionStorage.setItem(key,JSON.stringify(st))}catch(e){}return sel.map(function(i){return bank[i]})}
+function newTest(){var qs=pick8(BANK).map(function(q){return {q:q[0],o:shuffle(q[1].map(function(t,i){return {t:t,c:i===q[2]}}))}});cur=qs;
  var h='';qs.forEach(function(q,i){h+='<div class="q"><b>'+(i+1)+'.</b> '+q.q;q.o.forEach(function(o,j){h+='<label><input type="radio" name="tq'+i+'" value="'+j+'"> '+String.fromCharCode(97+j)+') '+o.t+'</label>'});h+='<div id="tf'+i+'"></div></div>'});
  h+='<button class="btn" id="btnCorr">Corregeix</button><div id="tRes" class="card" hidden></div>';$('testOut').innerHTML=h;$('btnCorr').onclick=corr}
 function markQ(i,q,s){document.querySelectorAll('input[name=tq'+i+']').forEach(function(inp,j){var l=inp.parentNode,old=l.querySelector('.mk');if(old)old.remove();l.classList.remove('opt-ok','opt-bad');

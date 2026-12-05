@@ -72,6 +72,10 @@ test:[
  ['El poder calorífic d\'un combustible s\'expressa en:',['J/kg','J/K','W/kg','kg/J'],0],
  ['Si una màquina tèrmica real té un rendiment més gran que el de Carnot:',['Hi ha un error en les dades o en els càlculs','És un bon motor','Treballa a temperatura baixa','És una bomba de calor'],0],
  ['Durant un canvi d\'estat d\'una substància pura, la temperatura:',['Es manté constant','Augmenta sempre','Disminueix sempre','Depèn de la massa'],0],
- ['El treball d\'un gas en un diagrama p-V és:',['L\'àrea sota la corba','El pendent de la corba','La pressió final','El volum final'],0]
+ ['El treball d\'un gas en un diagrama p-V és:',['L\'àrea sota la corba','El pendent de la corba','La pressió final','El volum final'],0],
+ ['En una transformació isotèrmica d\'un gas ideal…',['ΔU = 0 i Q = W','W = 0','Q = 0','la pressió és constant'],0],
+ ['El cicle teòric d\'un motor de gasolina és el…',['cicle Otto','cicle Diesel','cicle de Carnot','cicle frigorífic'],0],
+ ['Una bomba de calor amb COP = 4 que consumeix 2 kW aporta:',['8 kW de calor','2 kW de calor','0,5 kW de calor','6 kW de calor'],0],
+ ['Un motor de quatre temps fa un cicle cada…',['dues voltes del cigonyal','una volta del cigonyal','quatre voltes del cigonyal','mitja volta'],0]
 ]};
 })();
