@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màquines tèrmiques · 3r ESO</title>
+<link rel="stylesheet" href="../assets/estil.css?v=3">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html">Tecnologia i Digitalització · 3r ESO</a>
+  <nav><a href="index.html">Inici</a><a href="index.html#simuladors">Simuladors</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">Tecnologia</a> / <a href="index.html">3r ESO</a> / Màquines tèrmiques</p>
+  <div class="hero">
+    <h1>Màquines tèrmiques</h1>
+    <p>La màquina de vapor, el motor de gasolina de 4 temps, el motor dièsel, el motor de 2 temps, cilindrada, relació de compressió, potència i el motor a reacció.</p>
+  </div>
+  <nav class="toc noprint" aria-label="Apartats">
+    <a href="#teoria">1. Teoria</a><a href="#formules">2. Fórmules</a><a href="#exemples">3. Exemples resolts</a><a href="#exercicis">4. Exercicis</a><a href="#generador">5. Generador</a><a href="#test">6. Test</a>
+  </nav>
+
+<section class="blk" id="teoria"><h2>1. Teoria</h2>
+<h3>1.1 Què és una màquina tèrmica?</h3>
+<div class="card"><p style="margin-top:0">Una màquina tèrmica aprofita l'<b>energia tèrmica</b> dels combustibles (carbó, gas, gasolina, gasoil…). En la <b>combustió</b>, una reacció química allibera calor, i la màquina la transforma en <b>energia mecànica</b> (moviment).</p>
+<ul><li><b>Combustió externa</b>: el combustible crema fora del cilindre (màquina de vapor).</li><li><b>Combustió interna</b>: el combustible crema dins del cilindre (motors de gasolina, dièsel i a reacció).</li></ul></div>
+
+<h3>1.2 La màquina de vapor</h3>
+<div class="card"><ul>
+<li>Va ser el pilar de la <b>Revolució Industrial</b> (segle XVIII). James Watt la va millorar el 1769. Al segle XIX movia fàbriques tèxtils, locomotores i vaixells; al segle XX la van substituir els motors de combustió interna.</li>
+<li><b>Funcionament</b>: la <b>caldera</b> crema carbó i escalfa aigua, que es converteix en vapor a alta pressió. El vapor arriba al <b>cilindre</b> i empeny el <b>pistó</b>. El <b>distribuïdor</b> (una vàlvula corredissa) envia el vapor a un costat o a l'altre del pistó, que fa un moviment de vaivé. El mecanisme <b>biela-manovella</b> transforma aquest moviment alternatiu en rotació.</li>
+<li>El <b>regulador centrífug de Watt</b> manté constant la velocitat: com més ràpid gira, més se separen les boles i menys vapor deixa passar.</li>
+</ul></div>
+
+<h3>1.3 El motor de gasolina de 4 temps</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 640 210" width="640" role="img" aria-label="Els quatre temps del motor de gasolina">
+ <defs><marker id="ta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+ <g id="cil">
+ </g>
+ <g font-size="13" font-weight="700" text-anchor="middle" fill="currentColor"><text x="80" y="200">1. Admissió</text><text x="240" y="200">2. Compressió</text><text x="400" y="200">3. Explosió</text><text x="560" y="200">4. Escapament</text></g>
+ <!-- 4 cilindres -->
+ <g stroke="currentColor" stroke-width="2.5" fill="none"><path d="M45,30 V170 M115,30 V170 M205,30 V170 M275,30 V170 M365,30 V170 M435,30 V170 M525,30 V170 M595,30 V170"/><path d="M45,30 H115 M205,30 H275 M365,30 H435 M525,30 H595"/></g>
+ <!-- mescla i gasos -->
+ <rect x="47" y="32" width="66" height="98" fill="#dbeaf5"/><rect x="207" y="32" width="66" height="38" fill="#9cc3e0"/><rect x="367" y="32" width="66" height="98" fill="#f6b99f"/><rect x="527" y="32" width="66" height="38" fill="#cfcfcf"/>
+ <!-- pistons -->
+ <rect x="47" y="130" width="66" height="22" fill="#8a8a8a"/><rect x="207" y="70" width="66" height="22" fill="#8a8a8a"/><rect x="367" y="130" width="66" height="22" fill="#8a8a8a"/><rect x="527" y="70" width="66" height="22" fill="#8a8a8a"/>
+ <!-- bugia -->
+ <g fill="#c0392b"><rect x="76" y="18" width="8" height="14"/><rect x="236" y="18" width="8" height="14"/><rect x="396" y="18" width="8" height="14"/><rect x="556" y="18" width="8" height="14"/></g>
+ <path d="M392,40 l8,-6 l-2,10 l10,-6" stroke="#f1c40f" stroke-width="3" fill="none"/>
+ <!-- vàlvules oberta -->
+ <path d="M30,22 L52,34" stroke="#1e7a46" stroke-width="4"/><text x="18" y="18" font-size="11" fill="#1e7a46">entra</text>
+ <path d="M610,22 L588,34" stroke="#1e7a46" stroke-width="4"/><text x="598" y="18" font-size="11" fill="#1e7a46">surt</text>
+ <!-- fletxes pistó -->
+ <path d="M80,100 V120" stroke="currentColor" stroke-width="2" marker-end="url(#ta)"/><path d="M240,120 V100" stroke="currentColor" stroke-width="2" marker-end="url(#ta)"/><path d="M400,100 V120" stroke="currentColor" stroke-width="2" marker-end="url(#ta)"/><path d="M560,120 V100" stroke="currentColor" stroke-width="2" marker-end="url(#ta)"/>
+ <g font-size="11" text-anchor="middle" fill="var(--mute)"><text x="80" y="185">baixa (PMI)</text><text x="240" y="185">puja (PMS)</text><text x="400" y="185">baixa: treball</text><text x="560" y="185">puja</text></g>
+</svg>
+<ul>
+<li>Inventat per <b>Nikolaus Otto</b> (1876). És de <b>combustió interna</b> i d'<b>encesa per guspira</b>: la <b>bugia</b> encén la mescla d'aire i gasolina. S'utilitza en cotxes, motos, karts i màquines de jardí.</li>
+<li><b>Parts</b>: culata (vàlvules d'admissió i d'escapament, bugia), bloc (cilindre, pistó, biela i cigonyal), càrter (oli), carburador o injecció, refrigeració (radiador) i lubricació.</li>
+<li><b>Els 4 temps</b>: 1) <b>admissió</b>: s'obre la vàlvula d'admissió, entra la mescla i el pistó baixa fins al punt mort inferior (PMI); 2) <b>compressió</b>: es tanquen les vàlvules i el pistó puja fins al punt mort superior (PMS); 3) <b>explosió</b>: la bugia fa la guspira i els gasos empenyen el pistó avall, l'únic temps que fa treball; 4) <b>escapament</b>: s'obre la vàlvula d'escapament i el pistó puja i expulsa els gasos.</li>
+<li>Un cicle complet (4 temps) són <b>2 voltes</b> del cigonyal. El <b>volant d'inèrcia</b> acumula energia a l'explosió i mou el pistó la resta de temps.</li>
+<li>Configuracions: monocilíndric, 4 cilindres en línia, en V i en oposició (bòxer).</li>
+</ul></div>
+
+<h3>1.4 El motor dièsel i el motor de 2 temps</h3>
+<div class="card"><div class="tablewrap"><table class="ftab">
+<tr><th></th><th>Gasolina (Otto, 4T)</th><th>Dièsel (4T)</th><th>2 temps</th></tr>
+<tr><td>Encesa</td><td>per guspira (bugia)</td><td>per compressió: l'aire s'escalfa tant que el gasoil s'encén sol</td><td>per guspira</td></tr>
+<tr><td>Què entra</td><td>mescla aire + gasolina</td><td>només aire; el gasoil l'injecta l'<b>injector</b></td><td>gasolina amb un 2-4 % d'oli</td></tr>
+<tr><td>Relació de compressió</td><td>de 7:1 a 10:1</td><td>de 14:1 a 22:1</td><td>—</td></tr>
+<tr><td>Característiques</td><td>motor petit, combustible barat</td><td>més rendiment, menys consum, més robust; treballa a més pressió</td><td>senzill, lleuger i barat (sense vàlvules); més desgast i menys rendiment</td></tr>
+<tr><td>Usos</td><td>turismes, motos</td><td>camions, autobusos, tractors, vaixells, grups electrògens</td><td>ciclomotors, motoserres, tallagespes, motors fora borda</td></tr>
+</table></div>
+<p style="margin-bottom:0">El dièsel el va inventar <b>Rudolf Diesel</b> (1892). El <b>biodièsel</b> s'obté d'olis vegetals (colza, gira-sol, soja). El motor de 2 temps fa el cicle en una sola volta: 1r temps, admissió i compressió (el pistó puja); 2n temps, explosió i escapament (el pistó baixa).</p></div>
+
+<h3>1.5 Característiques dels motors</h3>
+<div class="card">
+<ul>
+<li><b>Cilindrada unitària</b>: volum que recorre el pistó entre el PMS i el PMI: <span class="f">V<sub>c</sub> = π · r² · c</span> (r: radi del cilindre, c: cursa, en cm → cm³). <b>Cilindrada total</b>: <span class="f">V<sub>t</sub> = V<sub>c</sub> · n</span> (n: nombre de cilindres). A més cilindrada, més potència.</li>
+<li><b>Relació de compressió</b>: quantes vegades es comprimeix el gas: <span class="f">r = (V<sub>c</sub> + V<sub>mín</sub>) / V<sub>mín</sub></span>, on V<sub>mín</sub> és el volum de la cambra de combustió. Otto: de 7:1 a 10:1 · dièsel: de 14:1 a 22:1.</li>
+<li><b>Potència</b>: <span class="f">P = W / t</span> (W). 1 CV = 736 W. La potència i el parell depenen de la velocitat de gir (rpm).</li>
+<li><b>Consum</b>: en litres cada 100 km, l/h o kg/h.</li>
+</ul>
+<div class="note">Compte amb les unitats: el diàmetre és el doble del radi, i els mm s'han de passar a cm (÷ 10) per obtenir cm³. Fes servir la tecla π de la calculadora.</div></div>
+
+<h3>1.6 El motor a reacció</h3>
+<div class="card"><ul>
+<li>El fan servir la majoria d'avions. El van desenvolupar als anys 30 Frank Whittle (Regne Unit) i Hans von Ohain (Alemanya). Dona molta potència amb poc pes.</li>
+<li><b>Parts</b>: <b>compressor</b> (aspira i comprimeix l'aire) → <b>cambra de combustió</b> (crema el combustible) → <b>turbina</b> (els gasos la fan girar i mou el compressor) → <b>tovera</b> (expulsa els gasos cap enrere a gran velocitat).</li>
+<li>Funciona per la <b>3a llei de Newton</b> (acció i reacció): el motor empeny els gasos cap enrere i els gasos empenyen l'avió cap endavant.</li>
+<li>Tipus: <b>turboreactor</b>, <b>turboventilador</b> (un gran ventilador mou aire al voltant del nucli) i <b>turbopropulsor</b> (la turbina fa girar una hèlice).</li>
+</ul></div>
+</section>
+
+<section class="blk" id="formules"><h2>2. Fórmules</h2>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Concepte</th><th>Fórmula</th><th>Unitats</th></tr>
+<tr><td>Cilindrada unitària</td><td class="f">V<sub>c</sub> = π · r² · c</td><td>cm³ (r i c en cm)</td></tr>
+<tr><td>Cilindrada total</td><td class="f">V<sub>t</sub> = V<sub>c</sub> · n</td><td>cm³</td></tr>
+<tr><td>Relació de compressió</td><td class="f">r = (V<sub>c</sub> + V<sub>mín</sub>) / V<sub>mín</sub></td><td>— (s'escriu r:1)</td></tr>
+<tr><td>Potència</td><td class="f">P = W / t</td><td>W · 1 kW = 1000 W · 1 CV = 736 W</td></tr>
+<tr><td>Cicle de 4 temps</td><td class="f">1 cicle = 2 voltes del cigonyal</td><td>—</td></tr>
+</table></div>
+</section>
+
+<section class="blk" id="exemples"><h2>3. Exemples resolts</h2>
+<div class="card"><h3 style="margin-top:0">Exemple 1. Cilindrada d'un monocilíndric <span class="lvl b">bàsic</span></h3>
+<p>Un motor monocilíndric té 70 mm de diàmetre i 78 mm de cursa. Calcula'n la cilindrada en cm³.</p>
+<div class="step"><span class="k">Dades:</span> d = 70 mm → r = 35 mm = 3,5 cm · c = 78 mm = 7,8 cm</div>
+<div class="step"><span class="k">Càlcul:</span> V<sub>c</sub> = π · 3,5² · 7,8 → <span class="res">V<sub>c</sub> = 300,2 cm³</span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 2. Cilindrada total i compressió <span class="lvl p">mitjà</span></h3>
+<p>Un motor de 4 cilindres té 76 mm de diàmetre, 88 mm de cursa i una cambra de combustió de 45 cm³.</p>
+<div class="step"><span class="k">Unitària:</span> r = 3,8 cm, c = 8,8 cm → V<sub>c</sub> = π · 3,8² · 8,8 → <span class="res">399,2 cm³</span></div>
+<div class="step"><span class="k">Total:</span> V<sub>t</sub> = 399,2 · 4 → <span class="res">1597 cm³</span> (un motor «1.6»)</div>
+<div class="step"><span class="k">Compressió:</span> r = (399,2 + 45)/45 → <span class="res">9,87 → 9,87:1</span>. Està entre 7:1 i 10:1: és un <b>motor Otto</b> (gasolina).</div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 3. Potència <span class="lvl b">bàsic</span></h3>
+<p>Un motor fa un treball de 315 000 J en 25 s.</p>
+<div class="step"><span class="k">Potència:</span> P = 315 000/25 → <span class="res">12 600 W = 12,6 kW</span> · en CV: 12 600/736 → <span class="res">17,12 CV</span></div>
+</div>
+</section>
+
+<section class="blk" id="exercicis"><h2>4. Exercicis</h2>
+<div class="card"><h3 style="margin-top:0">Exercici 1. La moto de 150 <span class="lvl b">bàsic</span></h3>
+<p>Una moto té un motor monocilíndric de 58 mm de diàmetre i 56,6 mm de cursa. Calcula la cilindrada i comprova que és una «150».</p>
+<details class="sol"><summary>Solució</summary><div><div class="step">r = 2,9 cm · c = 5,66 cm · V<sub>c</sub> = π · 2,9² · 5,66 → <span class="res">149,5 cm³</span> ≈ 150 cm³</div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 2. Motor de 6 cilindres <span class="lvl p">mitjà</span></h3>
+<p>Un motor de 6 cilindres té un diàmetre de 84 mm, una cursa de 90 mm i una cambra de combustió de 30 cm³.</p>
+<ol class="ap" type="a"><li>Calcula la cilindrada unitària i la total.</li><li>Calcula la relació de compressió.</li><li>És un Otto o un dièsel? Justifica-ho.</li></ol>
+<details class="sol"><summary>Solució</summary><div><div class="step"><span class="k">a)</span> r = 4,2 cm, c = 9 cm → V<sub>c</sub> = π · 4,2² · 9 → <span class="res">498,8 cm³</span> · V<sub>t</sub> = 498,8 · 6 → <span class="res">2993 cm³</span></div><div class="step"><span class="k">b)</span> r = (498,8 + 30)/30 → <span class="res">17,63:1</span></div><div class="step"><span class="k">c)</span> Està entre 14:1 i 22:1 → <span class="res">dièsel</span>. Un Otto no passa de 10:1.</div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 3. La mescla del tallagespes <span class="lvl p">mitjà</span></h3>
+<p>El motor de 2 temps d'un tallagespes funciona amb gasolina amb un 3 % d'oli. Quants mL d'oli cal afegir a 5 L de gasolina? Per què aquest motor necessita oli a la gasolina?</p>
+<details class="sol"><summary>Solució</summary><div><div class="step">3 % de 5 L = 0,03 · 5 → <span class="res">0,15 L = 150 mL</span>. No té càrter amb oli com un 4T: la mescla passa pel càrter i l'oli lubrica el pistó, la biela i el cigonyal.</div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 4. Potència i cicles <span class="lvl s">repte</span></h3>
+<p>Un motor de gasolina de 4 temps fa 1 260 000 J de treball en 1 minut i gira a 3000 rpm.</p>
+<ol class="ap" type="a"><li>Calcula la potència en W, kW i CV.</li><li>Quantes explosions fa cada cilindre en un minut?</li><li>Quin és l'únic temps que fa treball? Què fa que el motor continuï girant la resta de temps?</li></ol>
+<details class="sol"><summary>Solució</summary><div><div class="step"><span class="k">a)</span> P = 1 260 000/60 → <span class="res">21 000 W = 21 kW</span> · 21 000/736 → <span class="res">28,53 CV</span></div><div class="step"><span class="k">b)</span> Un cicle (i una explosió) cada 2 voltes: 3000/2 → <span class="res">1500 explosions/min</span></div><div class="step"><span class="k">c)</span> L'<b>explosió</b>. El <b>volant d'inèrcia</b> acumula energia i fa girar el cigonyal la resta de temps.</div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 5. Quin motor triaries? <span class="lvl s">repte</span></h3>
+<p>Una empresa de transport necessita un motor per a un camió que fa molts quilòmetres, i un jardiner necessita un motor per a una motoserra lleugera. Quin tipus de motor triaries per a cadascun? Justifica-ho.</p>
+<details class="sol"><summary>Solució</summary><div><div class="step">Camió: <span class="res">dièsel</span>, perquè té més rendiment, consumeix menys i és més robust. Motoserra: <span class="res">2 temps</span>, perquè és senzill, lleuger i barat, encara que gasta més i es desgasta més.</div></div></details></div>
+</section>
+
+<section class="blk" id="generador"><h2>5. Generador d'exercicis</h2>
+<div class="card noprint"><p style="margin-top:0">Cada clic genera un exercici nou. Escriu els resultats i prem <b>Comprova</b>. Fes servir la tecla π de la calculadora.</p><div id="genBtns"></div></div>
+<div id="genOut"></div>
+<div class="card noprint"><b>Fitxa per imprimir:</b> un exercici de cada tipus amb la solució al final. <button class="btn sec" id="btnFitxa">Genera la fitxa</button> <button class="btn sec" id="btnPrint">Imprimeix / desa en PDF</button></div>
+<div id="fitxaOut"></div>
+</section>
+
+<section class="blk" id="test"><h2>6. Test</h2>
+<div class="card noprint"><p style="margin-top:0">10 preguntes. Cada encert suma 1 punt i els errors no resten.</p><button class="btn" id="btnTest">Nou test</button></div>
+<div id="testOut"></div>
+</section>
+<footer>Web creada per <b>Paco Calvache</b>, professor de Tecnologia de l'INS Montserrat Roig, amb l'ajuda de Claude (IA).</footer>
+</main>
+<script src="../assets/tq.js?v=3"></script>
+<script src="../assets/bloc.js?v=3"></script>
+<script src="termiques.js?v=3"></script>
+</body>
+</html>

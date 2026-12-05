@@ -44,7 +44,7 @@ window.BLOC={titol:'Mecanismes · 3r ESO',eso:true,capca:'Tecnologia i Digitalit
    sol:[P('Velocitat de la roda','A cada volta del cargol, la roda avança una sola dent: el cargol compta com un engranatge d\'1 dent.','Z<sub>m</sub>·N<sub>m</sub> = Z<sub>s</sub>·N<sub>s</sub> amb Z<sub>m</sub> = 1','1·'+nm+'/'+z,f4(ns)+' rpm'),P('Relació','És un reductor molt gran.','i = 1/Z<sub>s</sub>','1/'+z,f4(1/z))]};
  }},
  bici:{nom:'Velocitat de la bicicleta',nivell:'s',gen:function(){
-  var pl=rnd([36,38,42,46,50,52]),pi=rnd([12,14,15,18,21,26]),np=rnd([50,55,60,75,80]),r=rnd([0.3,0.31,0.34,0.35]),nr=np*pl/pi,Pm=2*3.14*r,v=nr*Pm/60;
+  var pl=rnd([38,42,46,50,52]),pi=rnd([13,15,17,19,22,26]),np=rnd([50,55,65,75,80]),r=rnd([0.31,0.32,0.33,0.34]),nr=np*pl/pi,Pm=2*3.14*r,v=nr*Pm/60;
   return {tit:'Velocitat d\'una bicicleta',enun:'Una bicicleta té un plat de <b>'+pl+' dents</b> i un pinyó de <b>'+pi+' dents</b>. Pedalem a <b>'+np+' rpm</b> i la roda té <b>'+n(r*100)+' cm</b> de radi (π = 3,14).',
    ans:[['Velocitat de la roda','rpm',nr],['Perímetre de la roda','m',Pm],['Velocitat','m/s',v],['Velocitat','km/h',v*3.6]],
    sol:[P('Roda','La roda gira amb el pinyó (mateix eix).','Z<sub>plat</sub>·N<sub>pedals</sub> = Z<sub>pinyó</sub>·N<sub>roda</sub>',pl+'·'+np+'/'+pi,f4(nr)+' rpm'),P('Perímetre','Passem el radi a metres: r = '+n(r)+' m.','P = 2·π·r','2·3,14·'+n(r),f4(Pm)+' m'),
@@ -68,6 +68,9 @@ test:[
  ['En una bicicleta, per pujar una pendent és millor…',['plat petit i pinyó gran','plat gran i pinyó petit','plat gran i pinyó gran','no importa'],0],
  ['El perímetre d\'una roda de radi r és…',['2·π·r','π·r²','2·r','π/r'],0],
  ['La roda posterior d\'una bicicleta gira a la mateixa velocitat que…',['el pinyó','el plat','els pedals','la cadena'],0],
+ ['Els engranatges cònics serveixen per transmetre el gir entre…',['eixos que es tallen (perpendiculars)','eixos paral·lels','una roda i una barra dentada','dos eixos alineats'],0],
+ ['Els engranatges de dents helicoïdals, comparats amb els de dents rectes…',['fan menys soroll i van més suaus','fan més soroll','no poden transmetre el gir','només serveixen per a bicicletes'],0],
+ ['Quina massa és 750 g?',['0,75 kg','7,5 kg','75 kg','0,075 kg'],0],
  function(){var T=TQ,p=T.pick,zm=p([20,30,40]),zs=p([10,15,60,80]),nm=p([300,600,900]);return T.q('Engranatge motriu de '+zm+' dents a '+nm+' rpm; sortida de '+zs+' dents. N<sub>s</sub> = ?',nm*zm/zs,[nm*zs/zm,nm,nm*zm*zs/100],'rpm')},
  function(){var T=TQ,p=T.pick,zm=p([12,15,18,24]),zs=p([36,45,48,60]);return T.q('Quina és la relació de transmissió d\'un motriu de '+zm+' dents amb una sortida de '+zs+' dents?',zm/zs,[zs/zm,zs-zm,zm*zs/100],'')},
  function(){var T=TQ,p=T.pick,dm=p([5,8,10]),ds=p([20,25,40]),nm=p([1000,1200,1600]);return T.q('Politja motriu de '+dm+' cm a '+nm+' rpm i politja de sortida de '+ds+' cm. N<sub>s</sub> = ?',nm*dm/ds,[nm*ds/dm,nm/dm,nm-ds],'rpm')},

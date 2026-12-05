@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pneumàtica i hidràulica · 3r ESO</title>
+<link rel="stylesheet" href="../assets/estil.css?v=3">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html">Tecnologia i Digitalització · 3r ESO</a>
+  <nav><a href="index.html">Inici</a><a href="index.html#simuladors">Simuladors</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">Tecnologia</a> / <a href="index.html">3r ESO</a> / Pneumàtica i hidràulica</p>
+  <div class="hero">
+    <h1>Pneumàtica i hidràulica</h1>
+    <p>L'aire comprimit, els actuadors i les vàlvules, els circuits bàsics, l'automatització pneumàtica i la hidràulica.</p>
+  </div>
+  <nav class="toc noprint" aria-label="Apartats">
+    <a href="#teoria">1. Teoria</a><a href="#simbols">2. Símbols</a><a href="#exemples">3. Exemples resolts</a><a href="#exercicis">4. Exercicis</a><a href="#generador">5. Generador</a><a href="#test">6. Test</a>
+  </nav>
+
+<section class="blk" id="teoria"><h2>1. Teoria</h2>
+<h3>1.1 La pneumàtica i l'aire comprimit</h3>
+<div class="card"><ul>
+<li>La <b>pneumàtica</b> és la tecnologia que utilitza <b>aire comprimit</b> per generar moviment. S'usa a la indústria, a les portes d'autobusos i trens, als frens dels camions i a les eines pneumàtiques.</li>
+<li><b>Avantatges</b>: és segura (no fa espurnes) i fa moviments ràpids. <b>Inconvenients</b>: fa soroll i l'equip és més car.</li>
+<li><b>Generació de l'aire comprimit</b>: <b>compressor</b> (comprimeix l'aire) → <b>dipòsit</b> o acumulador (el guarda) → <b>unitat de manteniment</b> → <b>conduccions</b> (tubs que el porten fins als cilindres).</li>
+<li>La <b>unitat de manteniment</b> té un <b>filtre</b> (neteja l'aire), un <b>regulador de pressió amb manòmetre</b> (controla la pressió) i un <b>lubricador</b> (hi posa oli per protegir les peces i evitar l'oxidació).</li>
+</ul></div>
+
+<h3>1.2 Actuadors</h3>
+<div class="card"><p style="margin-top:0">Els <b>actuadors</b> transformen l'energia de l'aire en moviment.</p><ul>
+<li><b>Cilindre d'efecte simple</b>: l'aire fa avançar l'èmbol i una <b>molla</b> el fa tornar. Només fa força en un sentit.</li>
+<li><b>Cilindre de doble efecte</b>: l'aire fa moure l'èmbol en els <b>dos sentits</b> (avanç i retrocés). Té dues entrades d'aire.</li>
+<li><b>Cilindre rotatiu</b>: fa un gir d'un angle determinat. <b>Motor pneumàtic</b>: gira de manera contínua (pistoles i claus pneumàtiques).</li>
+</ul></div>
+
+<h3>1.3 Vàlvules</h3>
+<div class="card"><ul>
+<li>Les <b>vàlvules</b> controlen el pas de l'aire. Es nomenen amb dos números: <b>vies/posicions</b>. Les <b>vies</b> són els orificis (entrades i sortides) i les <b>posicions</b>, els estats que pot tenir (cada quadre del símbol).</li>
+<li><b>2/2</b>: 2 vies (1 entrada + 1 sortida) i 2 posicions. <b>3/2</b>: 3 vies (entrada, sortida i escapament) i 2 posicions; serveix per a cilindres d'efecte simple. <b>4/2</b>: 4 vies i 2 posicions; serveix per a cilindres de doble efecte.</li>
+<li>Una <b>electrovàlvula</b> és una vàlvula que es mou amb un <b>solenoide</b>: una bobina que, quan hi passa corrent, es comporta com un imant i mou una peça metàl·lica que obre o tanca el pas de l'aire.</li>
+<li>El <b>regulador de cabal</b> controla quant aire passa i, per tant, la <b>velocitat</b> del cilindre. La <b>vàlvula selectora</b> (funció O) deixa passar l'aire que li arriba per qualsevol de les dues entrades.</li>
+</ul></div>
+
+<h3>1.4 Circuits bàsics</h3>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Circuit</th><th>Què cal</th><th>Com funciona</th></tr>
+<tr><td>Efecte simple</td><td>cilindre d'efecte simple + vàlvula 3/2</td><td>en prémer, l'aire fa sortir l'èmbol; en deixar-la, la molla el torna</td></tr>
+<tr><td>Doble efecte</td><td>cilindre de doble efecte + vàlvula 4/2 (o dues 3/2)</td><td>una posició fa sortir l'èmbol i l'altra el fa entrar</td></tr>
+<tr><td>Regulació de velocitat</td><td>circuit anterior + regulador de cabal</td><td>com menys aire passa, més lent va el cilindre</td></tr>
+<tr><td>Funció I (AND)</td><td>2 vàlvules 3/2 en sèrie</td><td>el cilindre només surt si es premen les dues alhora (seguretat: les dues mans)</td></tr>
+<tr><td>Funció O (OR)</td><td>2 vàlvules 3/2 + vàlvula selectora</td><td>el cilindre surt si es prem una o l'altra (accionar des de dos llocs)</td></tr>
+</table></div>
+
+<h3>1.5 Automatització pneumàtica</h3>
+<div class="card"><p style="margin-top:0">En un sistema automàtic les màquines funcionen sense que ningú hi intervingui: els <b>sensors</b> capten informació → el <b>controlador</b> (un autòmat o PLC) decideix → els <b>actuadors</b> (electrovàlvules i cilindres) executen. Exemple: en una línia d'envasament, un sensor detecta una ampolla i un cilindre la mou.</p></div>
+
+<h3>1.6 La hidràulica</h3>
+<div class="card"><ul>
+<li>La <b>hidràulica</b> utilitza <b>líquids</b> (oli) per transmetre força i moviment: excavadores, grues, frens dels cotxes, maquinària industrial.</li>
+<li><b>Avantatges</b>: fa molta força i moviments precisos. <b>Inconvenients</b>: hi pot haver fuites d'oli i els sistemes són més complexos.</li>
+<li><b>Components</b>: dipòsit d'oli → <b>bomba</b> (genera pressió) → vàlvules → actuadors (cilindres o motors).</li>
+<li><b>Llei de Pascal</b>: la pressió que fem en un punt d'un líquid tancat es transmet igual a tot el líquid. Per això, en una <b>premsa hidràulica</b>, amb una força petita en un èmbol petit aconseguim una força gran en un èmbol gran: <span class="f">F₁ / S₁ = F₂ / S₂</span>.</li>
+</ul>
+<svg class="fig" viewBox="0 0 440 170" width="440" role="img" aria-label="Premsa hidràulica amb un èmbol petit i un de gran">
+ <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+ <path d="M80,60 V140 H340 V60" fill="none" stroke="currentColor" stroke-width="3"/><path d="M120,60 V110 H280 V60" fill="none" stroke="currentColor" stroke-width="3"/>
+ <path d="M82,80 H118 V112 H282 V80 H338 V138 H82 Z" fill="#f6d55c" opacity=".8"/>
+ <rect x="82" y="68" width="36" height="12" fill="#8a8a8a"/><rect x="282" y="68" width="56" height="12" fill="#8a8a8a"/>
+ <path d="M100,20 V62" stroke="#c0392b" stroke-width="4" marker-end="url(#pa)"/><path d="M310,66 V22" stroke="#c0392b" stroke-width="5" marker-end="url(#pa)"/>
+ <g font-size="14" font-weight="700" fill="currentColor"><text x="108" y="36">F₁</text><text x="320" y="36">F₂</text><text x="86" y="160">S₁ petita</text><text x="282" y="160">S₂ gran</text></g>
+</svg></div>
+</section>
+
+<section class="blk" id="simbols"><h2>2. Símbols</h2>
+<div class="card">
+<svg class="fig" viewBox="0 0 700 180" width="700" role="img" aria-label="Símbols de cilindre d'efecte simple, de doble efecte i vàlvules 3/2 i 4/2">
+ <defs><marker id="va" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+ <g stroke="currentColor" stroke-width="2" fill="none">
+  <!-- simple efecte amb molla -->
+  <rect x="20" y="50" width="120" height="36"/><path d="M60,50 V86 M60,68 H170"/><path d="M70,58 l8,20 l8,-20 l8,20 l8,-20 l8,20 l8,-20"/><path d="M28,86 V104"/>
+  <!-- doble efecte -->
+  <rect x="200" y="50" width="120" height="36"/><path d="M240,50 V86 M240,68 H350"/><path d="M208,86 V104 M312,86 V104"/>
+  <!-- 3/2 NC -->
+  <rect x="390" y="50" width="50" height="40"/><rect x="440" y="50" width="50" height="40"/>
+  <path d="M405,90 L415,58" marker-end="url(#va)"/><path d="M425,90 v-10 M419,80 h12"/>
+  <path d="M465,50 L475,82" marker-end="url(#va)"/><path d="M455,90 v-10 M449,80 h12"/>
+  <path d="M455,90 V102 M475,90 V102 M465,50 V38"/>
+  <path d="M378,60 h12 M378,80 h12 M378,60 v20"/><path d="M490,70 l5,-8 l5,16 l5,-16 l5,16 l5,-8"/>
+  <!-- 4/2 -->
+  <rect x="550" y="50" width="56" height="40"/><rect x="606" y="50" width="56" height="40"/>
+  <path d="M562,90 L594,50" marker-end="url(#va)"/><path d="M562,50 L594,90" marker-end="url(#va)"/>
+  <path d="M620,90 V50" marker-end="url(#va)"/><path d="M648,50 V90" marker-end="url(#va)"/>
+  <path d="M620,90 V102 M648,90 V102 M620,50 V38 M648,50 V38"/>
+ </g>
+ <g font-size="12" text-anchor="middle" fill="currentColor" font-weight="700"><text x="90" y="130">Cilindre d'efecte simple</text><text x="270" y="130">Cilindre de doble efecte</text><text x="445" y="130">Vàlvula 3/2 (polsador i molla)</text><text x="606" y="130">Vàlvula 4/2</text></g>
+ <g font-size="11" text-anchor="middle" fill="var(--mute)"><text x="90" y="148">torna amb molla</text><text x="270" y="148">dues entrades d'aire</text><text x="440" y="148">3 vies, 2 posicions (quadres)</text><text x="606" y="148">4 vies, 2 posicions</text></g>
+</svg>
+<p style="margin-bottom:0">Cada <b>quadre</b> d'una vàlvula és una posició. Les fletxes indiquen per on passa l'aire i el símbol ⊥ indica una via tancada. Els orificis es compten en un sol quadre. A la 3/2, en repòs (quadre de la molla) el cilindre està connectat a l'escapament; en prémer el polsador, l'aire passa cap al cilindre.</p>
+</div>
+</section>
+
+<section class="blk" id="exemples"><h2>3. Exemples resolts</h2>
+<div class="card"><h3 style="margin-top:0">Exemple 1. Porta d'un autobús <span class="lvl b">bàsic</span></h3>
+<p>La porta d'un autobús s'ha d'obrir i tancar amb aire. Quin cilindre i quina vàlvula faries servir?</p>
+<div class="step">Cal força en els dos sentits (obrir i tancar) → <span class="res">cilindre de doble efecte</span> amb una <span class="res">vàlvula 4/2</span>. Si el conductor l'acciona amb un botó elèctric, serà una <b>electrovàlvula</b>. Amb un regulador de cabal farem que es tanqui a poc a poc.</div></div>
+<div class="card"><h3 style="margin-top:0">Exemple 2. Premsa hidràulica <span class="lvl p">mitjà</span></h3>
+<p>Una premsa té un èmbol petit de 5 cm² i un de gran de 200 cm². Fem 40 N a l'èmbol petit. Quina força fa el gran?</p>
+<div class="step"><span class="k">Llei de Pascal:</span> F₁/S₁ = F₂/S₂ → F₂ = 40 · 200/5 → <span class="res">F₂ = 1600 N</span> (40 vegades més)</div></div>
+</section>
+
+<section class="blk" id="exercicis"><h2>4. Exercicis</h2>
+<div class="card"><h3 style="margin-top:0">Exercici 1. Vies i posicions <span class="lvl b">bàsic</span></h3>
+<p>Què vol dir una vàlvula 5/2? Per a quin cilindre faries servir una vàlvula 3/2?</p>
+<details class="sol"><summary>Solució</summary><div><div class="step">5/2: <span class="res">5 vies i 2 posicions</span>. La 3/2 serveix per a un <span class="res">cilindre d'efecte simple</span>: una posició hi envia aire i l'altra el deixa escapar perquè la molla el torni.</div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 2. Màquina de tallar <span class="lvl p">mitjà</span></h3>
+<p>Una guillotina de paper només ha de baixar si l'operari prem dos botons alhora, un amb cada mà. La fulla puja sola. Quin cilindre, quines vàlvules i quina funció lògica cal?</p>
+<details class="sol"><summary>Solució</summary><div><div class="step"><span class="res">Cilindre d'efecte simple</span> (torna amb molla), <span class="res">dues vàlvules 3/2 en sèrie</span>: funció <span class="res">I (AND)</span>. És una mesura de seguretat: les mans no poden ser a sota de la fulla.</div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 3. Porta d'un magatzem <span class="lvl p">mitjà</span></h3>
+<p>Una porta s'ha de poder obrir des de dins o des de fora del magatzem. Quina funció i quins elements calen?</p>
+<details class="sol"><summary>Solució</summary><div><div class="step">Funció <span class="res">O (OR)</span>: dues vàlvules 3/2 (una a cada costat) i una <span class="res">vàlvula selectora</span> que deixa passar l'aire de qualsevol de les dues.</div></div></details></div>
+<div class="card"><h3 style="margin-top:0">Exercici 4. Elevador de cotxes <span class="lvl s">repte</span></h3>
+<p>Un elevador hidràulic té un èmbol petit de 8 cm² i un de gran de 640 cm². Quina força cal fer per aixecar un cotxe de 1200 kg? Per què es fa amb oli i no amb aire?</p>
+<details class="sol"><summary>Solució</summary><div><div class="step">Pes: 1200 · 9,8 = <span class="res">11 760 N</span> · F₁ = 11 760 · 8/640 → <span class="res">147 N</span></div><div class="step">L'oli gairebé no es comprimeix: dona <b>molta força</b> i un moviment <b>precís</b>. L'aire es comprimiria i el cotxe pujaria a batzegades.</div></div></details></div>
+</section>
+
+<section class="blk" id="generador"><h2>5. Generador d'exercicis</h2>
+<div class="card noprint"><p style="margin-top:0">Cada clic genera un exercici nou. Escriu els resultats i prem <b>Comprova</b>.</p><div id="genBtns"></div></div>
+<div id="genOut"></div>
+<div class="card noprint"><b>Fitxa per imprimir:</b> <button class="btn sec" id="btnFitxa">Genera la fitxa</button> <button class="btn sec" id="btnPrint">Imprimeix / desa en PDF</button></div>
+<div id="fitxaOut"></div>
+</section>
+
+<section class="blk" id="test"><h2>6. Test</h2>
+<div class="card noprint"><p style="margin-top:0">10 preguntes. Cada encert suma 1 punt i els errors no resten.</p><button class="btn" id="btnTest">Nou test</button></div>
+<div id="testOut"></div>
+</section>
+<footer>Web creada per <b>Paco Calvache</b>, professor de Tecnologia de l'INS Montserrat Roig, amb l'ajuda de Claude (IA).</footer>
+</main>
+<script src="../assets/tq.js?v=3"></script>
+<script src="../assets/bloc.js?v=3"></script>
+<script src="pneumatica.js?v=3"></script>
+</body>
+</html>
