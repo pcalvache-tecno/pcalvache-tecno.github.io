@@ -52,7 +52,7 @@ details.sol>div{padding:4px 14px 12px}
 ol.ap{padding-left:22px}
 ol.ap li{margin:6px 0}
 .pts{color:var(--mute);font-size:.88rem;white-space:nowrap}
-.btn{border:1px solid var(--acc);background:var(--acc);color:#ffffff;padding:7px 14px;border-radius:8px;font:inherit;font-size:.93rem;cursor:pointer;margin:3px 4px 3px 0}
+.btn{border:1px solid var(--acc);background:var(--acc);color:var(--card);padding:7px 14px;border-radius:8px;font:inherit;font-size:.93rem;cursor:pointer;margin:3px 4px 3px 0}
 .btn.sec{background:var(--card);color:var(--acc)}
 .btn:hover{filter:brightness(1.08)}
 .inp{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:120px}
@@ -62,3 +62,14 @@ ol.ap li{margin:6px 0}
 .fig{display:block;max-width:100%;height:auto;margin:8px auto}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:16px 0;color:var(--mute);font-size:.85rem}
 @media print{.top,.toc,.noprint,footer{display:none!important}details.sol{border:none}details.sol>div{display:block}body{background:#ffffff;color:#000000}.card{break-inside:avoid}}
+.pas{border-left:3px solid var(--acc);padding:4px 12px;margin:12px 0;background:var(--bg);border-radius:0 8px 8px 0}
+.pas .pt{font-weight:700;margin-bottom:2px}.pas .why{color:var(--mute);font-size:.93rem;margin-bottom:4px}.pas .lb{color:var(--mute);font-size:.9rem}
+.fld{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 64px;gap:8px;align-items:center;margin:6px 0}
+.fld[hidden]{display:none}
+.fld input,.fld select{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.fld span.u{color:var(--mute);font-size:.9rem}
+.tg{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:.93rem;cursor:pointer}
+.tg[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.meter{flex:1;min-width:120px;background:#111;color:#f2f2f2;border-radius:10px;padding:8px 12px;font:600 1.3rem/1.2 ui-monospace,Consolas,monospace}
+.meter small{display:block;color:#bbb;font:600 .8rem system-ui,sans-serif}
+.meters{display:flex;gap:10px;flex-wrap:wrap}

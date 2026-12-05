@@ -1,11 +1,13 @@
 # Tecnologia i Enginyeria II · 2n BAT · Web d'estudi PAU
 
-Web estàtica (HTML + CSS + JS, sense dependències de compilació) per a l'alumnat de 2n de Batxillerat de l'INS Montserrat Roig.
+Web estàtica en blanc, negre i grisos (HTML + CSS + JS, sense dependències de compilació) per a l'alumnat de 2n de Batxillerat de l'INS Montserrat Roig.
 
 ## Estructura
 
 ```
 index.html              Portada i llista de blocs
+pneumatica.html         Bloc: pneumàtica i oleohidràulica
+termodinamica.html      Bloc: termodinàmica i màquines tèrmiques
 cc.html                 Bloc: circuits de corrent continu
 ca.html                 Bloc: circuits de corrent altern
 pau.html                Com és la PAU i on trobar exàmens
@@ -15,10 +17,15 @@ simuladors/
   kirchhoff.html        Simulador de Kirchhoff (esquema + 3D)
   crea-exercici-cc.html Crea el teu exercici de CC
   rlc.html              Simulador RLC sèrie i paral·lel (esquema + 3D)
+  cilindre.html         Simulador de cilindres pneumàtics i oleohidràulics
+  maquina-termica.html  Simulador de motors, frigorífics i bombes de calor
 assets/
   estil.css             Estil comú (blau #215f89, mode fosc automàtic)
   cc.js                 Generador d'exercicis i test del bloc CC
   ca.js                 Generador d'exercicis i test del bloc CA
+  bloc.js               Motor comú (generador, test, passos) dels blocs nous
+  pneumatica.js         Dades del bloc de pneumàtica
+  termodinamica.js      Dades del bloc de termodinàmica
 ```
 
 Cada bloc segueix la mateixa estructura: 1) teoria, 2) fórmules amb unitats, 3) exemples resolts, 4) exercicis tipus PAU amb solució, 5) generador d'exercicis, 6) test tipus PAU, 7) simuladors.
@@ -40,8 +47,8 @@ Per actualitzar-la, torna a pujar només els fitxers modificats (substitueixen e
 - [x] Corrent continu
 - [x] Corrent altern (simulador RLC esquema + 3D)
 - [ ] Màquines elèctriques de c.c.
-- [ ] Pneumàtica, oleohidràulica i electropneumàtica (simuladors esquema + 3D)
-- [ ] Termodinàmica i màquines tèrmiques
+- [x] Pneumàtica i oleohidràulica (simulador de cilindres esquema + 3D)
+- [x] Termodinàmica i màquines tèrmiques (simulador esquema + 3D)
 - [ ] Sistemes digitals i de control
 - [ ] Estàtica · Cinemàtica i dinàmica de màquines · Materials i fabricació
 - [ ] Exàmens de mostra amb estructura PAU (test + 3 problemes) i generador d'exàmens

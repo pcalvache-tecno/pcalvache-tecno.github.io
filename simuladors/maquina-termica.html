@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de màquines tèrmiques</title>
+<link rel="stylesheet" href="../assets/estil.css">
+<style>
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.row2{grid-template-columns:minmax(0,1fr)}}
+svg#sch{width:100%;max-width:760px;margin:0 auto;height:auto;display:block;color:var(--ink)}
+td,th{font-variant-numeric:tabular-nums}
+.bar{height:16px;background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:4px 0 10px}.bar>div{height:100%;background:var(--acc)}
+</style>
+</head>
+<body>
+<header class="top noprint"><div class="in">
+  <a class="brand" href="../index.html">Tecnologia i Enginyeria II · 2n BAT</a>
+  <nav><a href="../index.html">Inici</a><a href="../pneumatica.html">Pneumàtica</a><a href="../termodinamica.html">Termodinàmica</a><a href="../cc.html">Corrent continu</a><a href="../ca.html">Corrent altern</a><a href="../simuladors.html" aria-current="page">Simuladors</a><a href="../pau.html">PAU</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb noprint"><a href="../index.html">Inici</a> / <a href="../simuladors.html">Simuladors</a> / Màquines tèrmiques</p>
+<div class="hero"><h1>Simulador de màquines tèrmiques</h1>
+<p>Motor tèrmic, màquina frigorífica o bomba de calor. Posa les temperatures i les dades del teu exercici: veuràs els fluxos d'energia, la comparació amb Carnot, la resolució pas a pas i un enunciat tipus PAU.</p></div>
+
+<section class="card">
+ <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap"><button class="tg" id="mM" aria-pressed="true">Motor tèrmic</button><button class="tg" id="mF" aria-pressed="false">Frigorífic</button><button class="tg" id="mB" aria-pressed="false">Bomba de calor</button>
+ <span style="flex:1"></span><button class="tg" id="vEsq" aria-pressed="true">Esquema</button><button class="tg" id="v3d" aria-pressed="false">Vista 3D</button></div>
+ <svg id="sch" viewBox="0 0 760 360" role="img" aria-label="Diagrama de fluxos d'energia de la màquina"></svg>
+ <div id="v3w" hidden><div id="v3c" style="height:400px;border-radius:10px;overflow:hidden;background:var(--soft);touch-action:none;margin-top:8px"></div><p id="v3msg" style="margin:6px 0 0;color:var(--bad);font-size:.9rem"></p></div>
+ <p class="noprint" style="margin:6px 0 0;color:var(--mute);font-size:.86rem">L'amplada de cada fletxa és proporcional a l'energia (o potència) que transporta.</p>
+</section>
+
+<div class="row2">
+<section class="card noprint"><h2 style="margin-top:0;font-size:1.05rem">Dades</h2><div id="form"></div></section>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Resultats</h2>
+ <div class="meters"><div class="meter"><small id="l1"></small><span id="v1"></span></div><div class="meter"><small id="l2"></small><span id="v2"></span></div></div>
+ <div style="margin-top:10px"><span id="lr"></span><div class="bar"><div id="br"></div></div><span id="lc"></span><div class="bar"><div id="bc" style="opacity:.45"></div></div></div>
+ <div id="tab" class="tablewrap"></div></section>
+</div>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Enunciat tipus PAU</h2><div id="enun"></div>
+<div class="noprint"><button class="btn sec" id="bCopy">Copia l'enunciat</button><button class="btn sec" id="bLink">Copia l'enllaç d'aquest exercici</button><button class="btn sec" id="bPrint">Imprimeix / desa en PDF</button></div><p id="msg" style="color:var(--mute);font-size:.88rem;margin:4px 0 0"></p></section>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Resolució pas a pas</h2><details class="sol" id="solBox"><summary>Mostra la resolució</summary><div id="sol"></div></details></section>
+<footer class="noprint">Simulador del bloc de <a href="../termodinamica.html">termodinàmica i màquines tèrmiques</a>.</footer>
+</main>
+<script src="../assets/bloc.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',U=window.U,f4=U.f4,nn=U.n,PS=U.pas,K=273.15,fK=x=>x.toFixed(2).replace('.',',');
+let mode='m';
+const F={m:[['t1','Temperatura del focus calent','°C',480],['t2','Temperatura del focus fred','°C',30],['P1','Potència calorífica rebuda (Q₁ per segon)','kW',120],['eta','Rendiment real','%',28],['h','Hores de funcionament (0 = no)','h',0]],
+ f:[['t1','Temperatura exterior (focus calent)','°C',28],['t2','Temperatura interior (focus fred)','°C',-18],['W','Potència elèctrica consumida','kW',0.4],['cop','COP real','',2.4],['h','Hores de funcionament (0 = no)','h',10],['preu','Preu de l\'energia','€/kWh',0.18]],
+ b:[['t1','Temperatura interior (focus calent)','°C',21],['t2','Temperatura exterior (focus fred)','°C',4],['W','Potència elèctrica consumida','kW',1.8],['cop','COP real','',3.6],['h','Hores de funcionament (0 = no)','h',8],['preu','Preu de l\'energia','€/kWh',0.18]]};
+function field(k,l,u,def){return '<div class="fld" id="w_'+k+'"><label for="f_'+k+'">'+l+'</label><input id="f_'+k+'" inputmode="decimal" autocomplete="off" value="'+nn(def)+'"><span class="u">'+u+'</span></div>'}
+function form(keep){$('form').innerHTML=F[mode].map(a=>field(...a)).join('');if(keep)Object.keys(keep).forEach(k=>{const e=$('f_'+k);if(e)e.value=keep[k]});$('form').querySelectorAll('input').forEach(e=>e.addEventListener('change',calc))}
+const num=k=>{const e=$('f_'+k);return e?parseFloat(String(e.value).replace(',','.').replace('−','-')):0};
+let O,R;
+function solve(){const T1=O.t1+K,T2=O.t2+K,r={T1,T2};
+ if(mode==='m'){r.etaC=1-T2/T1;r.Q1=O.P1;r.W=O.P1*O.eta/100;r.Q2=r.Q1-r.W;r.real=O.eta/100;r.max=r.etaC}
+ else{r.copC=mode==='f'?T2/(T1-T2):T1/(T1-T2);r.W=O.W;if(mode==='f'){r.Q2=O.cop*O.W;r.Q1=r.Q2+O.W}else{r.Q1=O.cop*O.W;r.Q2=r.Q1-O.W}r.real=O.cop;r.max=r.copC}
+ r.ok=T1>T2&&r.real<=r.max+1e-9;return r}
+
+/* ---------- diagrama ---------- */
+const sch=$('sch');let flows=[];
+function el(n,a,p,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e}
+function draw(){sch.innerHTML='';flows=[];const r=R,mx=Math.max(r.Q1,r.Q2,r.W,1e-9),wd=v=>4+46*v/mx;const cx=300,cy=180;
+ el('rect',{x:120,y:16,width:360,height:52,rx:10,fill:'var(--soft)',stroke:'currentColor','stroke-width':2.4},sch);
+ el('text',{x:cx,y:48,'text-anchor':'middle',fill:'currentColor','font-size':17,'font-weight':700},sch,'Focus calent · T₁ = '+nn(O.t1)+' °C ('+fK(r.T1)+' K)');
+ el('rect',{x:120,y:292,width:360,height:52,rx:10,fill:'var(--card)',stroke:'currentColor','stroke-width':2.4,'stroke-dasharray':'6 4'},sch);
+ el('text',{x:cx,y:324,'text-anchor':'middle',fill:'currentColor','font-size':17,'font-weight':700},sch,'Focus fred · T₂ = '+nn(O.t2)+' °C ('+fK(r.T2)+' K)');
+ const up=mode!=='m';
+ // fletxes amples
+ const arrowV=(x,y1,y2,w,lab,val)=>{const dir=y2>y1?1:-1,head=14;el('path',{d:'M'+(x-w/2)+','+y1+' V'+(y2-dir*head)+' H'+(x-w/2-8)+' L'+x+','+y2+' L'+(x+w/2+8)+','+(y2-dir*head)+' H'+(x+w/2)+' V'+y1+' Z',fill:'var(--soft)',stroke:'currentColor','stroke-width':2},sch);
+  el('text',{x:x+w/2+14,y:(y1+y2)/2+5,fill:'currentColor','font-size':16,'font-weight':700},sch,lab+' = '+f4(val)+' kW');flows.push({x,y1,y2,w})};
+ if(!up){arrowV(cx,68,cy-36,wd(r.Q1),'Q₁',r.Q1);arrowV(cx,cy+36,292,wd(r.Q2),'Q₂',r.Q2)}else{arrowV(cx,cy-36,68,wd(r.Q1),'Q₁',r.Q1);arrowV(cx,292,cy+36,wd(r.Q2),'Q₂',r.Q2)}
+ el('circle',{cx,cy,r:36,fill:'var(--card)',stroke:'currentColor','stroke-width':2.6},sch);
+ const g=el('g',{id:'rot'},sch);for(let i=0;i<6;i++){const a=i*Math.PI/3;el('line',{x1:cx,y1:cy,x2:cx+28*Math.cos(a),y2:cy+28*Math.sin(a),stroke:'currentColor','stroke-width':2},g)}
+ el('text',{x:cx-50,y:cy+5,'text-anchor':'end',fill:'currentColor','font-size':16,'font-weight':700},sch,mode==='m'?'Motor':mode==='f'?'Frigorífic':'Bomba de calor');
+ const w=wd(r.W),x1=cx+36,x2=560;
+ if(mode==='m')el('path',{d:'M'+x1+','+(cy-w/2)+' H'+(x2-14)+' V'+(cy-w/2-8)+' L'+x2+','+cy+' L'+(x2-14)+','+(cy+w/2+8)+' V'+(cy+w/2)+' H'+x1+' Z',fill:'var(--acc)',stroke:'currentColor','stroke-width':2},sch);
+ else el('path',{d:'M'+x2+','+(cy-w/2)+' H'+(x1+14)+' V'+(cy-w/2-8)+' L'+x1+','+cy+' L'+(x1+14)+','+(cy+w/2+8)+' V'+(cy+w/2)+' H'+x2+' Z',fill:'var(--acc)',stroke:'currentColor','stroke-width':2},sch);
+ el('text',{x:x2+10,y:cy+6,fill:'currentColor','font-size':16,'font-weight':700},sch,'W = '+f4(r.W)+' kW');
+ el('text',{x:x2+10,y:cy+26,fill:'var(--mute)','font-size':13},sch,mode==='m'?'treball útil':'energia elèctrica');
+ if(!r.ok)el('text',{x:cx,y:cy+70,'text-anchor':'middle',fill:'currentColor','font-size':15,'font-weight':700},sch,'⚠ Impossible: supera el límit de Carnot o T₁ ≤ T₂')}
+let ang=0,last=0;function tick(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(R){ang+=dt*(40+200*Math.min(1,R.W/Math.max(R.Q1,1e-9)));const g=$('rot');if(g)g.setAttribute('transform','rotate('+ang+' 300 180)')}if(V3.on&&V3.ready)V3.render(dt);requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* ---------- càlcul ---------- */
+function calc(){O={};F[mode].forEach(a=>O[a[0]]=num(a[0]));R=solve();const r=R;draw();
+ if(mode==='m'){$('l1').textContent='Treball útil (potència)';$('v1').textContent=f4(r.W)+' kW';$('l2').textContent='Calor cedida';$('v2').textContent=f4(r.Q2)+' kW';
+  $('lr').textContent='Rendiment real: '+f4(r.real*100)+' %';$('lc').textContent='Rendiment de Carnot (màxim): '+f4(r.etaC*100)+' %';$('br').style.width=Math.min(100,r.real*100)+'%';$('bc').style.width=Math.min(100,r.etaC*100)+'%'}
+ else{$('l1').textContent=mode==='f'?'Calor extreta (Q₂)':'Calor aportada (Q₁)';$('v1').textContent=f4(mode==='f'?r.Q2:r.Q1)+' kW';$('l2').textContent=mode==='f'?'Calor expulsada (Q₁)':'Calor de l\'exterior (Q₂)';$('v2').textContent=f4(mode==='f'?r.Q1:r.Q2)+' kW';
+  const m=Math.max(r.copC,r.real);$('lr').textContent='COP real: '+f4(r.real);$('lc').textContent='COP de Carnot (màxim): '+f4(r.copC);$('br').style.width=(100*r.real/m)+'%';$('bc').style.width=(100*r.copC/m)+'%'}
+ const rows=[['T₁ / T₂',fK(r.T1)+' K / '+fK(r.T2)+' K'],['Q₁ (per segon)',f4(r.Q1)+' kW'],['W',f4(r.W)+' kW'],['Q₂ (per segon)',f4(r.Q2)+' kW']];
+ if(O.h>0){rows.push(['Energia en '+nn(O.h)+' h',f4((mode==='m'?r.W:r.W)*O.h)+' kWh'+(mode==='m'?' de treball':' elèctrics')]);if(mode!=='m')rows.push(['Cost',f4(r.W*O.h*O.preu)+' €'])}
+ $('tab').innerHTML='<table class="ftab">'+rows.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table>';
+ // passos
+ let h='',k=0;const st=(t,...a)=>{h+=PS('Pas '+(++k)+'. '+t,...a)};
+ st('Temperatures en kelvin','A les fórmules de Carnot sempre es fan servir kelvin.','T(K) = T(°C) + 273,15','T₁ = '+nn(O.t1)+' + 273,15 · T₂ = '+nn(O.t2)+' + 273,15','T₁ = '+fK(r.T1)+' K · T₂ = '+fK(r.T2)+' K');
+ if(mode==='m'){
+  st('Treball útil','El rendiment diu quina part de la calor rebuda es converteix en treball.','W = η · Q₁',nn(O.eta/100)+' · '+nn(O.P1),'W = '+f4(r.W)+' kW');
+  st('Calor cedida al focus fred','Balanç: tot el que entra surt.','Q₂ = Q₁ − W',nn(O.P1)+' − '+f4(r.W),'Q₂ = '+f4(r.Q2)+' kW');
+  st('Rendiment de Carnot','És el màxim possible entre aquestes temperatures.','η<sub>C</sub> = 1 − T₂/T₁','1 − '+fK(r.T2)+' / '+fK(r.T1),'η<sub>C</sub> = '+f4(r.etaC*100)+' %');
+  st('Comprovació',r.ok?'El rendiment real és més petit que el de Carnot: la màquina és possible.':'El rendiment real supera Carnot: aquesta màquina és impossible. Revisa les dades.','η<sub>real</sub> ≤ η<sub>C</sub>',f4(r.real*100)+' % ≤ '+f4(r.etaC*100)+' %',r.ok?'✔ possible':'✘ impossible');
+  if(O.h>0)st('Energia produïda','','E = P · t',f4(r.W)+' kW · '+nn(O.h)+' h','E = '+f4(r.W*O.h)+' kWh = '+f4(r.W*O.h*3.6)+' MJ');
+ } else {
+  const f=mode==='f';
+  st('COP de Carnot',f?'Al frigorífic interessa la calor que es treu del focus fred (T₂).':'A la bomba de calor interessa la calor que es dóna al focus calent (T₁).',f?'COP<sub>C</sub> = T₂/(T₁ − T₂)':'COP<sub>C</sub> = T₁/(T₁ − T₂)',(f?fK(r.T2):fK(r.T1))+' / ('+fK(r.T1)+' − '+fK(r.T2)+') = '+(f?fK(r.T2):fK(r.T1))+' / '+fK(r.T1-r.T2),'COP<sub>C</sub> = '+f4(r.copC));
+  st(f?'Calor extreta del focus fred':'Calor aportada al focus calent','',f?'Q₂ = COP · W':'Q₁ = COP · W',nn(O.cop)+' · '+nn(O.W),f?'Q₂ = '+f4(r.Q2)+' kW':'Q₁ = '+f4(r.Q1)+' kW');
+  st('Balanç energètic','Q₁ = Q₂ + W',f?'Q₁ = Q₂ + W':'Q₂ = Q₁ − W',f?f4(r.Q2)+' + '+nn(O.W):f4(r.Q1)+' − '+nn(O.W),f?'Q₁ = '+f4(r.Q1)+' kW':'Q₂ = '+f4(r.Q2)+' kW');
+  st('Comprovació',r.ok?'El COP real no supera el de Carnot: la màquina és possible.':'El COP real supera el de Carnot: impossible. Revisa les dades.','COP<sub>real</sub> ≤ COP<sub>C</sub>',f4(r.real)+' ≤ '+f4(r.copC),r.ok?'✔ possible':'✘ impossible');
+  if(O.h>0)st('Energia elèctrica i cost','Només es paga l\'energia elèctrica W.','E = W · t ; cost = E · preu',nn(O.W)+' · '+nn(O.h)+' = '+f4(O.W*O.h)+' kWh · '+nn(O.preu),'cost = '+f4(O.W*O.h*O.preu)+' €');
+ }
+ $('sol').innerHTML=h;
+ // enunciat
+ let en,ap;
+ if(mode==='m'){en='Un motor tèrmic treballa entre un focus calent a '+nn(O.t1)+' °C i un focus fred a '+nn(O.t2)+' °C. Rep una potència calorífica de '+nn(O.P1)+' kW i té un rendiment del '+nn(O.eta)+' %.';ap=[['Calculeu la potència útil del motor.',0.5],['Calculeu la potència calorífica que cedeix al focus fred.',0.5],['Calculeu el rendiment d\'un motor de Carnot que treballés entre les mateixes temperatures i compareu-lo amb el real.',1]];if(O.h>0)ap.push(['Calculeu l\'energia útil que produeix en '+nn(O.h)+' h, en kWh.',0.5]);else ap[2][1]=1.5}
+ else{const f=mode==='f';en=(f?'Una cambra frigorífica es manté a '+nn(O.t2)+' °C en un local a '+nn(O.t1)+' °C':'Una bomba de calor manté un habitatge a '+nn(O.t1)+' °C quan a l\'exterior hi ha '+nn(O.t2)+' °C')+'. Consumeix '+nn(O.W)+' kW elèctrics i té un COP real de '+nn(O.cop)+'.';
+  ap=[['Calculeu el COP de la màquina ideal de Carnot que treballés entre aquestes temperatures.',0.5],[f?'Calculeu la potència calorífica que extreu de la cambra.':'Calculeu la potència calorífica que aporta a l\'habitatge.',0.75],[f?'Calculeu la potència calorífica que expulsa al local.':'Calculeu la potència calorífica que extreu de l\'exterior.',0.5]];if(O.h>0)ap.push(['Calculeu el cost de '+nn(O.h)+' h de funcionament si el preu és '+nn(O.preu)+' €/kWh.',0.75]);else ap[1][1]=1.5}
+ $('enun').innerHTML='<p>'+en+'</p><ol class="ap" type="a">'+ap.map(a=>'<li>'+a[0]+' <span class="pts">['+nn(a[1])+' punts]</span></li>').join('')+'</ol>';
+ if(V3.ready)V3.rebuild()}
+
+function setMode(m,keep){mode=m;$('mM').setAttribute('aria-pressed',m==='m');$('mF').setAttribute('aria-pressed',m==='f');$('mB').setAttribute('aria-pressed',m==='b');form(keep);calc()}
+$('mM').onclick=()=>setMode('m');$('mF').onclick=()=>setMode('f');$('mB').onclick=()=>setMode('b');
+$('bCopy').onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText($('enun').innerText).then(()=>$('msg').textContent='Enunciat copiat.')};
+$('bLink').onclick=()=>{const vals={};$('form').querySelectorAll('input').forEach(e=>vals[e.id.slice(2)]=e.value);const url=location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify({m:mode,v:vals}));try{history.replaceState(null,'',url)}catch(e){}
+ if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>$('msg').textContent='Enllaç copiat. Qui l\'obri veurà aquest mateix exercici.',()=>$('msg').textContent=url);else $('msg').textContent=url};
+$('bPrint').onclick=()=>{$('solBox').open=true;window.print()};
+
+/* ---------- 3D ---------- */
+const V3={ready:false,on:false},CDN='https://cdn.jsdelivr.net/npm/three@0.128.0/';
+function load(src,ok,bad){const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)}
+function ensure(cb){const m=$('v3msg');if(window.THREE&&THREE.OrbitControls){cb();return}m.textContent='Carregant el motor 3D…';const bad=()=>{m.textContent='No s\'ha pogut carregar el motor 3D (cal connexió a internet).'};load(CDN+'build/three.min.js',()=>load(CDN+'examples/js/controls/OrbitControls.js',()=>{m.textContent='';cb()},bad),bad)}
+function label(T,t){const cv=document.createElement('canvas');cv.width=420;cv.height=96;const c=cv.getContext('2d');c.fillStyle='rgba(255,255,255,.94)';c.strokeStyle='#222';c.lineWidth=3;c.beginPath();if(c.roundRect)c.roundRect(4,12,412,72,14);else c.rect(4,12,412,72);c.fill();c.stroke();c.fillStyle='#222';c.font='700 32px system-ui,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,210,50);
+ const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),transparent:true,depthTest:false}));sp.scale.set(2.6,.6,1);sp.renderOrder=5;return sp}
+function init3d(){const T=THREE,host=$('v3c'),w=host.clientWidth||600,h=host.clientHeight||400;
+ const rd=new T.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.setSize(w,h);rd.shadowMap.enabled=true;host.appendChild(rd.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,w/h,.1,100);cam.position.set(6,4.5,8);const ctl=new T.OrbitControls(cam,rd.domElement);ctl.enableDamping=true;ctl.target.set(0,1.6,0);
+ sc.add(new T.AmbientLight(0xffffff,.65));const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(4,9,6);dl.castShadow=true;sc.add(dl);
+ const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.15},o||{}));
+ const base=new T.Mesh(new T.BoxGeometry(10,.3,6),M(0xe2e2e2,{roughness:.9}));base.position.y=-.15;base.receiveShadow=true;sc.add(base);
+ let grp=new T.Group(),wheel,parts=[];sc.add(grp);
+ V3.rebuild=()=>{sc.remove(grp);grp=new T.Group();sc.add(grp);parts=[];const r=R;
+  const hot=new T.Mesh(new T.BoxGeometry(3,1,2),M(0xf4f4f4,{emissive:0x333333}));hot.position.set(0,3.6,0);hot.castShadow=true;grp.add(hot);
+  const cold=new T.Mesh(new T.BoxGeometry(3,1,2),M(0x555555));cold.position.set(0,.5,0);cold.castShadow=true;grp.add(cold);
+  const l1=label(T,'Focus calent '+nn(O.t1)+' °C');l1.position.set(0,4.5,0);grp.add(l1);const l2=label(T,'Focus fred '+nn(O.t2)+' °C');l2.position.set(0,-.1,1.6);grp.add(l2);
+  wheel=new T.Group();const rim=new T.Mesh(new T.TorusGeometry(.6,.08,12,40),M(0x333333,{metalness:.6}));wheel.add(rim);for(let i=0;i<3;i++){const sp=new T.Mesh(new T.BoxGeometry(1.2,.08,.08),M(0x333333));sp.rotation.z=i*Math.PI/3;wheel.add(sp)}
+  wheel.position.set(0,2.05,0);grp.add(wheel);
+  const shaft=new T.Mesh(new T.CylinderGeometry(.06,.06,2.6,12),M(0x777777,{metalness:.7}));shaft.rotation.z=Math.PI/2;shaft.position.set(1.3,2.05,0);grp.add(shaft);
+  const out=new T.Mesh(new T.BoxGeometry(.8,.8,.8),M(0x222222));out.position.set(2.9,2.05,0);grp.add(out);
+  const lw=label(T,(mode==='m'?'W útil ':'W elèctric ')+f4(r.W)+' kW');lw.position.set(2.9,2.9,0);grp.add(lw);
+  const mx=Math.max(r.Q1,r.Q2,1e-9);
+  // partícules de calor: Q1 entre focus calent i màquina, Q2 entre màquina i focus fred
+  const mk=(y0,y1,amt)=>{const nP=Math.max(3,Math.round(18*amt/mx));for(let i=0;i<nP;i++){const s=new T.Mesh(new T.SphereGeometry(.07+.05*amt/mx,10,8),M(0x888888));grp.add(s);parts.push({s,y0,y1,o:i/nP,x:(Math.random()-.5)*.8,z:(Math.random()-.5)*.8})}};
+  if(mode==='m'){mk(3.1,2.4,r.Q1);mk(1.7,1.0,r.Q2)}else{mk(2.4,3.1,r.Q1);mk(1.0,1.7,r.Q2)}};
+ let t=0;V3.render=dt=>{t+=dt||0;if(wheel)wheel.rotation.z+= (dt||0)*(1+6*Math.min(1,R.W/Math.max(R.Q1,1e-9)))*(mode==='m'?-1:1);parts.forEach(p=>{const u=((p.o+t*.5)%1);p.s.position.set(p.x,p.y0+(p.y1-p.y0)*u,p.z)});ctl.update();rd.render(sc,cam)};
+ V3.resize=()=>{const a=host.clientWidth,b=host.clientHeight;if(!a||!b)return;rd.setSize(a,b);cam.aspect=a/b;cam.updateProjectionMatrix()};
+ addEventListener('resize',V3.resize);V3.ready=true;V3.rebuild()}
+function view(v){const is3=v==='3d';$('vEsq').setAttribute('aria-pressed',!is3);$('v3d').setAttribute('aria-pressed',is3);sch.style.display=is3?'none':'block';$('v3w').hidden=!is3;
+ if(!is3){V3.on=false;return}ensure(()=>{if(!V3.ready)init3d();V3.on=true;V3.resize()})}
+$('vEsq').onclick=()=>view('esq');$('v3d').onclick=()=>view('3d');
+
+let sm='m',keep=null;try{if(location.hash.length>1){const d=JSON.parse(decodeURIComponent(location.hash.slice(1)));if('mfb'.includes(d.m)){sm=d.m;keep=d.v}}}catch(e){}
+setMode(sm,keep);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de cilindres pneumàtics i oleohidràulics</title>
+<link rel="stylesheet" href="../assets/estil.css">
+<style>
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.row2{grid-template-columns:minmax(0,1fr)}}
+svg#sch{width:100%;max-width:820px;margin:0 auto;height:auto;display:block;color:var(--ink)}
+td,th{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="top noprint"><div class="in">
+  <a class="brand" href="../index.html">Tecnologia i Enginyeria II · 2n BAT</a>
+  <nav><a href="../index.html">Inici</a><a href="../pneumatica.html">Pneumàtica</a><a href="../termodinamica.html">Termodinàmica</a><a href="../cc.html">Corrent continu</a><a href="../ca.html">Corrent altern</a><a href="../simuladors.html" aria-current="page">Simuladors</a><a href="../pau.html">PAU</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb noprint"><a href="../index.html">Inici</a> / <a href="../simuladors.html">Simuladors</a> / Cilindres</p>
+<div class="hero"><h1>Simulador de cilindres pneumàtics i oleohidràulics</h1>
+<p>Tria el tipus d'instal·lació, posa les dades del teu exercici i acciona la vàlvula. Obtens les forces, el consum, les velocitats, la potència, la resolució pas a pas i un enunciat tipus PAU.</p></div>
+
+<section class="card">
+ <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap"><button class="tg" id="mPn" aria-pressed="true">Pneumàtica</button><button class="tg" id="mHi" aria-pressed="false">Oleohidràulica</button>
+ <span style="flex:1"></span><button class="tg" id="vEsq" aria-pressed="true">Esquema</button><button class="tg" id="v3d" aria-pressed="false">Vista 3D</button></div>
+ <svg id="sch" viewBox="0 0 820 330" role="img" aria-label="Esquema del cilindre amb vàlvula 5/2"></svg>
+ <div id="v3w" hidden><div id="v3c" style="height:400px;border-radius:10px;overflow:hidden;background:var(--soft);touch-action:none;margin-top:8px"></div><p id="v3msg" style="margin:6px 0 0;color:var(--bad);font-size:.9rem"></p></div>
+ <div class="noprint" style="margin-top:8px"><button class="btn" id="bA">Avança</button><button class="btn" id="bR">Retrocedeix</button><button class="btn sec" id="bAuto">Cicles automàtics</button><span id="st" style="color:var(--mute);margin-left:8px"></span></div>
+</section>
+
+<div class="row2">
+<section class="card noprint"><h2 style="margin-top:0;font-size:1.05rem">Dades</h2><div id="form"></div></section>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Resultats</h2>
+ <div class="meters"><div class="meter"><small>Força d'avanç</small><span id="mFa"></span></div><div class="meter"><small>Força de retrocés</small><span id="mFr"></span></div><div class="meter"><small id="m3l"></small><span id="m3"></span></div></div>
+ <div id="tab" class="tablewrap" style="margin-top:8px"></div></section>
+</div>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Enunciat tipus PAU</h2><div id="enun"></div>
+<div class="noprint"><button class="btn sec" id="bCopy">Copia l'enunciat</button><button class="btn sec" id="bLink">Copia l'enllaç d'aquest exercici</button><button class="btn sec" id="bPrint">Imprimeix / desa en PDF</button></div><p id="msg" style="color:var(--mute);font-size:.88rem;margin:4px 0 0"></p></section>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Resolució pas a pas</h2><details class="sol" id="solBox"><summary>Mostra la resolució</summary><div id="sol"></div></details></section>
+<footer class="noprint">Simulador del bloc de <a href="../pneumatica.html">pneumàtica i oleohidràulica</a>.</footer>
+</main>
+<script src="../assets/bloc.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',U=window.U,f4=U.f4,nn=U.n,PS=U.pas,PI=Math.PI;
+let mode='pn';
+const F={pn:[['tipus','Tipus de cilindre','',0,'tipus'],['D','Diàmetre de l\'èmbol D','mm',63],['d','Diàmetre de la tija d','mm',20],['c','Cursa c','mm',250],['p','Pressió de treball (relativa)','bar',6.5],['eta','Rendiment del cilindre η','',0.9],['Fm','Força de la molla','N',80],['nc','Cicles per minut','cicles/min',12]],
+ hi:[['D','Diàmetre de l\'èmbol D','mm',80],['d','Diàmetre de la tija d','mm',40],['c','Cursa c','mm',300],['p','Pressió de l\'oli','bar',80],['eta','Rendiment del cilindre η','',1],['Q','Cabal de la bomba','L/min',15],['etab','Rendiment de la bomba','',0.85]]};
+const V={};
+function field(k,l,u,def,kind){const inp=kind==='tipus'?'<select id="f_'+k+'"><option value="doble">Doble efecte</option><option value="simple">Simple efecte (molla)</option></select>':'<input id="f_'+k+'" inputmode="decimal" autocomplete="off" value="'+nn(def)+'">';
+ return '<div class="fld" id="w_'+k+'"><label for="f_'+k+'">'+l+'</label>'+inp+'<span class="u">'+u+'</span></div>'}
+function form(keep){$('form').innerHTML=F[mode].map(a=>field(...a)).join('');if(keep)Object.keys(keep).forEach(k=>{const e=$('f_'+k);if(e)e.value=keep[k]});
+ $('form').querySelectorAll('input,select').forEach(e=>e.addEventListener('change',()=>{vis();calc()}));vis()}
+function vis(){if(mode==='pn'){const s=$('f_tipus').value==='simple';$('w_Fm').hidden=!s;$('w_d').hidden=s}}
+function num(k){return parseFloat(String($('f_'+k).value).replace(',','.'))}
+function read(){const o={};F[mode].forEach(a=>{if(a[4]==='tipus'){o.tipus=$('f_tipus').value;return}o[a[0]]=num(a[0])});return o}
+
+function solve(o){const D=o.D/1000,c=o.c/1000,S=PI*D*D/4,simple=mode==='pn'&&o.tipus==='simple',d=simple?0:o.d/1000,s=PI*d*d/4,p=o.p*1e5,eta=o.eta||1;
+ const r={S,s,Sr:S-s,p,simple};
+ r.Fa=eta*p*S-(simple?o.Fm:0);r.Fr=simple?o.Fm:eta*p*(S-s);
+ if(mode==='pn'){r.Va=S*c;r.Vr=simple?0:(S-s)*c;r.V=r.Va+r.Vr;r.Vl=r.V*(o.p+1);r.Qc=r.Vl*o.nc;r.tc=60/o.nc}
+ else{const Q=o.Q/60000;r.Q=Q;r.va=Q/S;r.vr=Q/(S-s);r.ta=c/r.va;r.tr=c/r.vr;r.Ph=p*Q;r.Pm=r.Ph/o.etab}
+ return r}
+
+/* ---------- esquema ---------- */
+const sch=$('sch');let x=0,target=0,auto=false,parts={},R=null,O=null;
+function el(n,a,p,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e}
+const CX=120,CY=70,CW=240,CH=60;
+function draw(){sch.innerHTML='';const g=el('g',{stroke:'currentColor','stroke-width':2.4,fill:'none'},sch);
+ const simple=mode==='pn'&&O.tipus==='simple';
+ // cilindre
+ el('rect',{x:CX,y:CY,width:CW,height:CH},g);
+ parts.pist=el('rect',{x:CX,y:CY+3,width:12,height:CH-6,fill:'currentColor'},sch);
+ parts.rod=el('rect',{x:CX+12,y:CY+CH/2-5,width:CW+48,height:10,fill:'var(--card)',stroke:'currentColor','stroke-width':2},sch);
+ parts.load=el('rect',{x:CX+CW+50,y:CY-10,width:46,height:CH+20,fill:'var(--soft)',stroke:'currentColor','stroke-width':2},sch);
+ el('text',{x:CX+CW/2,y:CY-12,'text-anchor':'middle',fill:'currentColor','font-size':14},sch,'D = '+nn(O.D)+' mm · '+(simple?'simple efecte':'d = '+nn(O.d)+' mm')+' · c = '+nn(O.c)+' mm');
+ if(simple){let d='M'+(CX+CW-6)+','+(CY+8);for(let i=0;i<8;i++)d+=' l-10,'+(i%2?-44:44);parts.spring=el('path',{d,stroke:'currentColor','stroke-width':1.6,fill:'none'},sch)}
+ // vàlvula 5/2
+ const VX=230,VY=200,VW=60,VH=50;parts.valve=el('g',{},sch);
+ const box=(ox,act)=>{const b=el('g',{transform:'translate('+ox+',0)'},parts.valve);el('rect',{x:VX,y:VY,width:VW,height:VH,fill:'var(--card)',stroke:'currentColor','stroke-width':2.4},b);
+  const ar=(x1,y1,x2,y2)=>{el('line',{x1:VX+x1,y1:VY+y1,x2:VX+x2,y2:VY+y2,stroke:'currentColor','stroke-width':1.8},b);const a=Math.atan2(y2-y1,x2-x1);el('path',{d:'M'+(VX+x2)+','+(VY+y2)+' l'+(-7*Math.cos(a-0.4))+','+(-7*Math.sin(a-0.4))+' M'+(VX+x2)+','+(VY+y2)+' l'+(-7*Math.cos(a+0.4))+','+(-7*Math.sin(a+0.4)),stroke:'currentColor','stroke-width':1.8},b)};
+  if(act){ar(30,VH,15,0);ar(45,0,52,VH)}else{ar(30,VH,45,0);ar(15,0,8,VH)}return b};
+ box(0,true);box(VW,false);
+ parts.vtag=el('text',{x:VX+VW,y:VY+VH+42,'text-anchor':'middle',fill:'var(--mute)','font-size':13},sch,'vàlvula 5/2');
+ // conduccions (ports 4 i 2 a dalt de la vàlvula -> cambres)
+ parts.l1=el('path',{d:'',stroke:'currentColor','stroke-width':2.2,fill:'none'},sch);parts.l2=el('path',{d:'',stroke:'currentColor','stroke-width':2.2,fill:'none'},sch);
+ // font
+ const hy=mode==='hi';el('path',{d:'M'+(VX+VW+18)+','+(VY+VH+30)+' l12,-20 l12,20 z',fill:hy?'currentColor':'none',stroke:'currentColor','stroke-width':2},sch);
+ el('line',{x1:VX+VW+30,y1:VY+VH+10,x2:VX+VW+30,y2:VY+VH,stroke:'currentColor','stroke-width':2},sch);
+ el('text',{x:VX+VW+50,y:VY+VH+28,fill:'currentColor','font-size':13},sch,hy?'bomba · '+nn(O.p)+' bar · '+nn(O.Q)+' L/min':'aire · '+nn(O.p)+' bar');
+ el('text',{x:VX-10,y:VY+VH+28,'text-anchor':'end',fill:'var(--mute)','font-size':13},sch,hy?'retorn al dipòsit':'escapament');
+ parts.fa=el('text',{x:0,y:CY-22,'text-anchor':'middle',fill:'currentColor','font-size':15,'font-weight':700},sch,'');
+ upd2d()}
+function upd2d(){if(!parts.pist)return;const simple=mode==='pn'&&O.tipus==='simple',px=CX+(CW-20)*x;parts.pist.setAttribute('x',px);parts.rod.setAttribute('x',px+12);parts.load.setAttribute('x',px+12+CW+48);parts.fa.setAttribute('x',px+12+CW+48+23);
+ if(parts.spring){let d='M'+(CX+CW-6)+','+(CY+8);const len=(CX+CW-6)-(px+12),st=len/8;for(let i=0;i<8;i++)d+=' l'+(-st)+','+(i%2?-44:44);parts.spring.setAttribute('d',d)}
+ const VX=230,VY=200,VW=60,adv=target===1;parts.valve.setAttribute('transform','translate('+(adv?VW:0)+',0)');
+ // ports a la casella activa (sempre la que queda a VX+VW .. VX+2VW visualment): connexions a les cambres
+ const p4=VX+VW+15,p2=VX+VW+45;
+ parts.l1.setAttribute('d','M'+p4+','+VY+' V160 H'+(CX+10)+' V'+(CY+CH));
+ parts.l2.setAttribute('d',simple?'':'M'+p2+','+VY+' V175 H'+(CX+CW-10)+' V'+(CY+CH));
+ parts.l1.setAttribute('stroke-dasharray',adv?'':'6 4');parts.l2.setAttribute('stroke-dasharray',adv?'6 4':'');
+ parts.fa.textContent=(target===1?'→ F = '+f4(R.Fa)+' N':'← F = '+f4(R.Fr)+' N')}
+let last=0;function tick(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
+ if(R){let T=1.2;if(mode==='hi')T=Math.min(8,Math.max(.4,target===1?R.ta:R.tr));if(x!==target){const step=dt/T;x=target>x?Math.min(target,x+step):Math.max(target,x-step);upd2d();if(V3.ready)V3.pos(x)}
+  else if(auto){target=1-target;upd2d();$('st').textContent=target?'Avançant…':'Retrocedint…'}else $('st').textContent=x===1?'Tija fora':x===0?'Tija dins':''}
+ if(V3.on&&V3.ready)V3.render();requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* ---------- càlcul i textos ---------- */
+function calc(){O=read();R=solve(O);draw();const r=R,simple=mode==='pn'&&O.tipus==='simple';
+ $('mFa').textContent=f4(r.Fa)+' N';$('mFr').textContent=simple?'molla':f4(r.Fr)+' N';
+ if(mode==='pn'){$('m3l').textContent='Consum d\'aire lliure';$('m3').textContent=f4(r.Qc*1000)+' L/min'}else{$('m3l').textContent='Potència del motor';$('m3').textContent=f4(r.Pm)+' W'}
+ const rows=[['S (avanç)',f4(r.S*1e4)+' cm²']];if(!simple)rows.push(['S − s (retrocés)',f4(r.Sr*1e4)+' cm²']);
+ if(mode==='pn'){rows.push(['Volum per cicle (a '+nn(O.p)+' bar)',f4(r.V*1000)+' L'],['Aire lliure per cicle',f4(r.Vl*1000)+' L'],['Consum',f4(r.Qc*1000)+' L/min'],['Temps per cicle',f4(r.tc)+' s'])}
+ else rows.push(['Velocitat d\'avanç',f4(r.va)+' m/s'],['Velocitat de retrocés',f4(r.vr)+' m/s'],['Temps d\'avanç',f4(r.ta)+' s'],['Temps de retrocés',f4(r.tr)+' s'],['Potència hidràulica',f4(r.Ph)+' W'],['Potència del motor',f4(r.Pm)+' W']);
+ $('tab').innerHTML='<table class="ftab">'+rows.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table>';
+ // passos
+ let h='',k=0;const st=(t,...a)=>{h+=PS('Pas '+(++k)+'. '+t,...a)};
+ st('Unitats','Passem els mm a m i els bar a Pa abans de calcular.','','D = '+nn(O.D/1000)+' m'+(simple?'':' · d = '+nn(O.d/1000)+' m')+' · c = '+nn(O.c/1000)+' m · p = '+nn(O.p)+' bar = '+nn(O.p)+'·10⁵ Pa','');
+ st('Superfícies',simple?'Només hi ha l\'avanç amb aire.':'A l\'avanç l\'aire empeny tota la cara de l\'èmbol; al retrocés, la tija ocupa part de la superfície.',simple?'S = π·D²/4':'S = π·D²/4 ; s = π·d²/4 ; S<sub>r</sub> = S − s','S = π·'+nn(O.D/1000)+'²/4'+(simple?'':' · s = π·'+nn(O.d/1000)+'²/4'),'S = '+f4(r.S)+' m²'+(simple?'':' · S − s = '+f4(r.Sr)+' m²'));
+ if(simple)st('Força d\'avanç','L\'aire ha de vèncer també la molla.','F<sub>a</sub> = η·p·S − F<sub>molla</sub>',nn(O.eta)+'·'+nn(O.p)+'·10⁵·'+f4(r.S)+' − '+nn(O.Fm),'F<sub>a</sub> = '+f4(r.Fa)+' N (el retrocés el fa la molla: '+nn(O.Fm)+' N)');
+ else st('Forces','Multipliquem per η per tenir en compte els fregaments.','F<sub>a</sub> = η·p·S ; F<sub>r</sub> = η·p·(S − s)','F<sub>a</sub> = '+nn(O.eta)+'·'+nn(O.p)+'·10⁵·'+f4(r.S)+' · F<sub>r</sub> = '+nn(O.eta)+'·'+nn(O.p)+'·10⁵·'+f4(r.Sr),'F<sub>a</sub> = '+f4(r.Fa)+' N · F<sub>r</sub> = '+f4(r.Fr)+' N');
+ if(mode==='pn'){
+  st('Volum per cicle',simple?'Només s\'omple la cambra posterior.':'Un cicle = avanç (S·c) + retrocés ((S − s)·c).',simple?'V = S·c':'V = S·c + (S − s)·c',simple?f4(r.S)+'·'+nn(O.c/1000):f4(r.S)+'·'+nn(O.c/1000)+' + '+f4(r.Sr)+'·'+nn(O.c/1000),'V = '+f4(r.V)+' m³ = '+f4(r.V*1000)+' L');
+  st('Aire lliure (llei de Boyle)','A temperatura constant p₁·V₁ = p₂·V₂. L\'aire passa de 1 bar a '+nn(O.p+1)+' bar absoluts.','V<sub>lliure</sub> = V·(p<sub>rel</sub> + p<sub>atm</sub>)/p<sub>atm</sub>',f4(r.V*1000)+'·('+nn(O.p)+' + 1)/1','V<sub>lliure</sub> = '+f4(r.Vl*1000)+' L per cicle');
+  st('Consum per minut','','Consum = V<sub>lliure</sub> · n',f4(r.Vl*1000)+' · '+nn(O.nc),f4(r.Qc*1000)+' L/min');
+ } else {
+  st('Cabal en unitats del SI','1 L/min = 1/60 000 m³/s.','Q = L/min / 60 000',nn(O.Q)+' / 60 000','Q = '+f4(r.Q)+' m³/s');
+  st('Velocitats','Amb el mateix cabal, on hi ha menys superfície l\'èmbol va més ràpid.','v = Q / S','v<sub>a</sub> = '+f4(r.Q)+' / '+f4(r.S)+' · v<sub>r</sub> = '+f4(r.Q)+' / '+f4(r.Sr),'v<sub>a</sub> = '+f4(r.va)+' m/s · v<sub>r</sub> = '+f4(r.vr)+' m/s');
+  st('Temps de cada cursa','','t = c / v','t<sub>a</sub> = '+nn(O.c/1000)+' / '+f4(r.va)+' · t<sub>r</sub> = '+nn(O.c/1000)+' / '+f4(r.vr),'t<sub>a</sub> = '+f4(r.ta)+' s · t<sub>r</sub> = '+f4(r.tr)+' s');
+  st('Potència hidràulica i del motor','La bomba perd una part de l\'energia (rendiment).','P = p·Q ; P<sub>motor</sub> = P / η<sub>bomba</sub>',nn(O.p)+'·10⁵ · '+f4(r.Q)+' · P<sub>motor</sub> = '+f4(r.Ph)+' / '+nn(O.etab),'P = '+f4(r.Ph)+' W · P<sub>motor</sub> = '+f4(r.Pm)+' W');
+ }
+ $('sol').innerHTML=h;
+ // enunciat
+ let en,ap;
+ if(mode==='pn'){en='Un cilindre pneumàtic de '+(simple?'simple efecte amb retorn per molla ('+nn(O.Fm)+' N)':'doble efecte')+' té un èmbol de '+nn(O.D)+' mm de diàmetre'+(simple?'':', una tija de '+nn(O.d)+' mm')+' i una cursa de '+nn(O.c)+' mm. Treballa a una pressió relativa de '+nn(O.p)+' bar'+(O.eta<1?', amb un rendiment del '+f4(O.eta*100)+' %':'')+', i fa '+nn(O.nc)+' cicles per minut. Preneu p<sub>atm</sub> = 1 bar.';
+  ap=[[simple?'Calculeu la superfície de l\'èmbol.':'Calculeu la superfície útil en l\'avanç i en el retrocés.',0.5],[simple?'Calculeu la força útil d\'avanç.':'Calculeu la força real d\'avanç i de retrocés.',0.75],['Calculeu el volum d\'aire a la pressió de treball que consumeix en un cicle, en litres.',0.5],['Calculeu el consum d\'aire lliure, en L/min.',0.75]]}
+ else{en='Un cilindre oleohidràulic de doble efecte té un èmbol de '+nn(O.D)+' mm, una tija de '+nn(O.d)+' mm i una cursa de '+nn(O.c)+' mm. La bomba dona un cabal de '+nn(O.Q)+' L/min a '+nn(O.p)+' bar, amb un rendiment del '+f4(O.etab*100)+' %.';
+  ap=[['Calculeu la força d\'avanç i de retrocés.',0.75],['Calculeu la velocitat d\'avanç i de retrocés.',0.75],['Calculeu el temps que dura un cicle complet.',0.5],['Calculeu la potència hidràulica i la del motor que mou la bomba.',0.5]]}
+ $('enun').innerHTML='<p>'+en+'</p><ol class="ap" type="a">'+ap.map(a=>'<li>'+a[0]+' <span class="pts">['+nn(a[1])+' punts]</span></li>').join('')+'</ol>';
+ if(V3.ready)V3.rebuild()}
+
+function setMode(m,keep){mode=m;$('mPn').setAttribute('aria-pressed',m==='pn');$('mHi').setAttribute('aria-pressed',m==='hi');form(keep);x=0;target=0;auto=false;$('bAuto').textContent='Cicles automàtics';calc()}
+$('mPn').onclick=()=>setMode('pn');$('mHi').onclick=()=>setMode('hi');
+$('bA').onclick=()=>{auto=false;$('bAuto').textContent='Cicles automàtics';target=1;upd2d()};$('bR').onclick=()=>{auto=false;$('bAuto').textContent='Cicles automàtics';target=0;upd2d()};
+$('bAuto').onclick=()=>{auto=!auto;$('bAuto').textContent=auto?'Atura':'Cicles automàtics';if(auto&&x===target)target=1-target}
+$('bCopy').onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText($('enun').innerText).then(()=>$('msg').textContent='Enunciat copiat.')};
+$('bLink').onclick=()=>{const vals={};$('form').querySelectorAll('input,select').forEach(e=>vals[e.id.slice(2)]=e.value);const url=location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify({m:mode,v:vals}));try{history.replaceState(null,'',url)}catch(e){}
+ if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>$('msg').textContent='Enllaç copiat. Qui l\'obri veurà aquest mateix exercici.',()=>$('msg').textContent=url);else $('msg').textContent=url};
+$('bPrint').onclick=()=>{$('solBox').open=true;window.print()};
+
+/* ---------- 3D ---------- */
+const V3={ready:false,on:false},CDN='https://cdn.jsdelivr.net/npm/three@0.128.0/';
+function load(src,ok,bad){const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)}
+function ensure(cb){const m=$('v3msg');if(window.THREE&&THREE.OrbitControls){cb();return}m.textContent='Carregant el motor 3D…';const bad=()=>{m.textContent='No s\'ha pogut carregar el motor 3D (cal connexió a internet).'};load(CDN+'build/three.min.js',()=>load(CDN+'examples/js/controls/OrbitControls.js',()=>{m.textContent='';cb()},bad),bad)}
+function init3d(){const T=THREE,host=$('v3c'),w=host.clientWidth||600,h=host.clientHeight||400;
+ const rd=new T.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.setSize(w,h);rd.shadowMap.enabled=true;host.appendChild(rd.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,w/h,.1,100);cam.position.set(1.5,4.2,7.5);const ctl=new T.OrbitControls(cam,rd.domElement);ctl.enableDamping=true;ctl.target.set(1,0.6,0);
+ sc.add(new T.AmbientLight(0xffffff,.65));const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(4,8,6);dl.castShadow=true;sc.add(dl);
+ const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.2},o||{}));
+ const base=new T.Mesh(new T.BoxGeometry(11,.3,4),M(0xdedede,{roughness:.9}));base.position.set(1,-.15,0);base.receiveShadow=true;sc.add(base);
+ let grp=new T.Group();sc.add(grp);let piston,rod,load;
+ V3.rebuild=()=>{sc.remove(grp);grp=new T.Group();sc.add(grp);
+  const Lc=3.6,R0=0.35+0.25*(O.D/100),rr=Math.max(.06,R0*(mode==='pn'&&O.tipus==='simple'?0.3:O.d/O.D));V3.Lc=Lc;
+  const tube=new T.Mesh(new T.CylinderGeometry(R0,R0,Lc,40,1,true),M(0xbbbbbb,{transparent:true,opacity:.35,metalness:.6,side:T.DoubleSide}));tube.rotation.z=Math.PI/2;tube.position.set(0,.9,0);grp.add(tube);
+  [-Lc/2,Lc/2].forEach((xx,i)=>{const cap=new T.Mesh(new T.BoxGeometry(.25,R0*2.3,R0*2.3),M(0x555555));cap.position.set(xx,.9,0);cap.castShadow=true;grp.add(cap)});
+  piston=new T.Mesh(new T.CylinderGeometry(R0*.95,R0*.95,.18,32),M(0x333333));piston.rotation.z=Math.PI/2;grp.add(piston);
+  rod=new T.Mesh(new T.CylinderGeometry(rr,rr,Lc,24),M(0xd8d8d8,{metalness:.9,roughness:.2}));rod.rotation.z=Math.PI/2;grp.add(rod);
+  load=new T.Mesh(new T.BoxGeometry(.8,1.2,1.2),M(0x9a9a9a));load.castShadow=true;grp.add(load);
+  const valve=new T.Mesh(new T.BoxGeometry(1.4,.5,.6),M(0x444444));valve.position.set(0,.25,1.3);grp.add(valve);
+  const hose=(x0)=>{const c=new T.CatmullRomCurve3([new T.Vector3(x0,.5,1.3),new T.Vector3(x0,.6,.9),new T.Vector3(x0>0?Lc/2-.3:-Lc/2+.3,.9+R0*.6,.2)]);grp.add(new T.Mesh(new T.TubeGeometry(c,20,.05,8),M(0x222222)))};
+  hose(-.4);if(!(mode==='pn'&&O.tipus==='simple'))hose(.4);V3.pos(x)};
+ V3.pos=u=>{if(!piston)return;const Lc=V3.Lc,px=-Lc/2+.2+(Lc-.4)*u;piston.position.set(px,.9,0);rod.position.set(px+Lc/2,.9,0);load.position.set(px+Lc+.4,.6,0)};
+ V3.render=()=>{ctl.update();rd.render(sc,cam)};
+ V3.resize=()=>{const a=host.clientWidth,b=host.clientHeight;if(!a||!b)return;rd.setSize(a,b);cam.aspect=a/b;cam.updateProjectionMatrix()};
+ addEventListener('resize',V3.resize);V3.ready=true;V3.rebuild()}
+function view(v){const is3=v==='3d';$('vEsq').setAttribute('aria-pressed',!is3);$('v3d').setAttribute('aria-pressed',is3);sch.style.display=is3?'none':'block';$('v3w').hidden=!is3;
+ if(!is3){V3.on=false;return}ensure(()=>{if(!V3.ready)init3d();V3.on=true;V3.resize()})}
+$('vEsq').onclick=()=>view('esq');$('v3d').onclick=()=>view('3d');
+
+let sm='pn',keep=null;try{if(location.hash.length>1){const d=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(d.m==='pn'||d.m==='hi'){sm=d.m;keep=d.v}}}catch(e){}
+setMode(sm,keep);
+}
+</script>
+</body>
+</html>

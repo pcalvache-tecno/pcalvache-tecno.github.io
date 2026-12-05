@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termodinàmica i màquines tèrmiques · Tecnologia i Enginyeria II</title>
+<link rel="stylesheet" href="assets/estil.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html">Tecnologia i Enginyeria II · 2n BAT</a>
+  <nav><a href="index.html">Inici</a><a href="pneumatica.html">Pneumàtica</a><a href="termodinamica.html" aria-current="page">Termodinàmica</a><a href="cc.html">Corrent continu</a><a href="ca.html">Corrent altern</a><a href="simuladors.html">Simuladors</a><a href="pau.html">PAU</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="crumb"><a href="index.html">Inici</a> / Termodinàmica i màquines tèrmiques</p>
+  <div class="hero">
+    <h1>Termodinàmica i màquines tèrmiques</h1>
+    <p>Bloc 2 · Repàs. Calor i temperatura, primer principi, transformacions d'un gas, motors tèrmics, frigorífics i bombes de calor, cicle de Carnot i motors de combustió interna.</p>
+  </div>
+  <nav class="toc noprint" aria-label="Apartats">
+    <a href="#teoria">1. Teoria</a><a href="#formules">2. Fórmules</a><a href="#exemples">3. Exemples resolts</a><a href="#exercicis">4. Exercicis tipus PAU</a><a href="#generador">5. Generador</a><a href="#test">6. Test</a><a href="#simuladors">7. Simuladors</a>
+  </nav>
+
+<section class="blk" id="teoria"><h2>1. Teoria</h2>
+
+<h3>1.1 Calor i temperatura</h3>
+<div class="card">
+<ul>
+<li>La <b>temperatura</b> absoluta es mesura en kelvin: <span class="f">T(K) = T(°C) + 273,15</span>. A les fórmules de màquines tèrmiques, <b>sempre en K</b>.</li>
+<li><b>Calor sensible</b> (canvia la temperatura): <span class="f">Q = m · c · ΔT</span>. Aigua: c = 4180 J/(kg·K).</li>
+<li><b>Calor latent</b> (canvi d'estat, temperatura constant): <span class="f">Q = m · L</span>. Fusió del gel: L<sub>f</sub> ≈ 334 kJ/kg.</li>
+<li><b>Calor d'un combustible</b>: <span class="f">Q = m · P<sub>c</sub></span> (P<sub>c</sub>: poder calorífic, J/kg). Si et donen litres: m = ρ · V.</li>
+<li>Unitats d'energia: J · kJ · MJ · <b>1 kWh = 3,6 MJ</b> · 1 cal = 4,18 J.</li>
+</ul>
+</div>
+
+<h3>1.2 Primer principi de la termodinàmica</h3>
+<div class="card">
+<p>L'energia es conserva: la calor que rep un sistema serveix per augmentar-ne l'energia interna i per fer treball.</p>
+<p style="text-align:center"><span class="f">Q = ΔU + W</span></p>
+<ul>
+<li>Conveni de signes: Q &gt; 0 si el sistema <b>absorbeix</b> calor; W &gt; 0 si el sistema <b>fa</b> treball (el gas s'expandeix).</li>
+<li>Treball d'un gas a pressió constant: <span class="f">W = p · ΔV</span>. En un diagrama p-V, el treball és l'<b>àrea</b> sota la corba.</li>
+<li>Gas ideal: <span class="f">p · V = n · R · T</span>, amb R = 8,314 J/(mol·K).</li>
+</ul>
+<div class="tablewrap"><table class="ftab">
+<tr><th>Transformació</th><th>Què es manté</th><th>Conseqüència</th></tr>
+<tr><td>Isòcora</td><td>Volum</td><td>W = 0 → Q = ΔU</td></tr>
+<tr><td>Isòbara</td><td>Pressió</td><td>W = p·ΔV</td></tr>
+<tr><td>Isoterma</td><td>Temperatura</td><td>ΔU = 0 → Q = W ; p₁·V₁ = p₂·V₂</td></tr>
+<tr><td>Adiabàtica</td><td>No hi ha intercanvi de calor</td><td>Q = 0 → W = −ΔU</td></tr>
+</table></div>
+</div>
+
+<h3>1.3 Màquines tèrmiques</h3>
+<div class="card">
+<svg class="fig" viewBox="0 0 560 190" width="560" role="img" aria-label="Esquema energètic d'un motor tèrmic i d'una màquina frigorífica">
+ <g stroke="currentColor" stroke-width="2.2" fill="none">
+  <rect x="40" y="10" width="170" height="34" rx="6"/><rect x="40" y="146" width="170" height="34" rx="6"/><circle cx="125" cy="95" r="26"/>
+  <line x1="125" y1="44" x2="125" y2="66"/><line x1="125" y1="121" x2="125" y2="146"/><line x1="151" y1="95" x2="205" y2="95"/>
+  <rect x="340" y="10" width="170" height="34" rx="6"/><rect x="340" y="146" width="170" height="34" rx="6"/><circle cx="425" cy="95" r="26"/>
+  <line x1="425" y1="66" x2="425" y2="44"/><line x1="425" y1="146" x2="425" y2="121"/><line x1="505" y1="95" x2="451" y2="95"/>
+ </g>
+ <g fill="currentColor"><path d="M119,60 l6,8 l6,-8 z"/><path d="M119,140 l6,8 l6,-8 z"/><path d="M199,89 l8,6 l-8,6 z"/><path d="M419,50 l6,-8 l6,8 z"/><path d="M419,127 l6,-8 l6,8 z"/><path d="M459,89 l-8,6 l8,6 z"/></g>
+ <g fill="currentColor" font-size="13" font-family="system-ui,sans-serif" text-anchor="middle">
+  <text x="125" y="32">Focus calent T₁</text><text x="125" y="168">Focus fred T₂</text><text x="125" y="99">motor</text>
+  <text x="140" y="60" text-anchor="start">Q₁</text><text x="140" y="140" text-anchor="start">Q₂</text><text x="185" y="86">W</text>
+  <text x="425" y="32">Focus calent T₁</text><text x="425" y="168">Focus fred T₂</text><text x="425" y="99">frigorífic</text>
+  <text x="440" y="60" text-anchor="start">Q₁</text><text x="440" y="140" text-anchor="start">Q₂</text><text x="480" y="86">W</text>
+ </g>
+</svg>
+<ul>
+<li><b>Motor tèrmic</b>: agafa Q₁ del focus calent, en converteix una part en treball W i cedeix Q₂ al focus fred. <span class="f">Q₁ = W + Q₂</span> · <span class="f">η = W / Q₁ = 1 − Q₂ / Q₁</span>.</li>
+<li><b>Màquina frigorífica</b>: amb el treball W, treu Q₂ del focus fred (l'interior de la nevera). <span class="f">COP<sub>f</sub> = Q₂ / W</span>.</li>
+<li><b>Bomba de calor</b>: és la mateixa màquina, però el que interessa és la calor Q₁ que dóna al focus calent (la casa). <span class="f">COP<sub>bc</sub> = Q₁ / W</span>. Sempre COP<sub>bc</sub> = COP<sub>f</sub> + 1.</li>
+<li>Les mateixes fórmules valen amb potències (W en J per segon = W): <span class="f">η = P<sub>útil</sub> / P<sub>calor</sub></span>.</li>
+</ul>
+</div>
+
+<h3>1.4 Cicle de Carnot: el límit màxim</h3>
+<div class="card">
+<p>Cap màquina real que treballi entre T₁ i T₂ pot superar la màquina de Carnot (temperatures en K):</p>
+<p style="text-align:center"><span class="f">η<sub>C</sub> = 1 − T₂ / T₁</span> &nbsp;&nbsp; <span class="f">COP<sub>f,C</sub> = T₂ / (T₁ − T₂)</span> &nbsp;&nbsp; <span class="f">COP<sub>bc,C</sub> = T₁ / (T₁ − T₂)</span></p>
+<div class="warn">Si et surt un rendiment real més gran que el de Carnot, hi ha un error (o les temperatures no estan en kelvin).</div>
+</div>
+
+<h3>1.5 Motors de combustió interna</h3>
+<div class="card">
+<ul>
+<li><b>Quatre temps</b>: admissió, compressió, explosió (expansió) i escapament. Una explosió per cilindre cada 2 voltes del cigonyal.</li>
+<li><b>Cilindrada unitària</b>: <span class="f">V<sub>u</sub> = π·D²/4 · L</span> (D: diàmetre del cilindre o alesatge, L: cursa). <b>Cilindrada total</b>: <span class="f">V<sub>T</sub> = z · V<sub>u</sub></span> (z cilindres).</li>
+<li><b>Relació de compressió</b>: <span class="f">r = (V<sub>u</sub> + V<sub>c</sub>) / V<sub>c</sub></span> (V<sub>c</sub>: volum de la cambra de combustió). D'aquí, <span class="f">V<sub>c</sub> = V<sub>u</sub> / (r − 1)</span>.</li>
+<li><b>Potència i parell</b>: <span class="f">P = M · ω</span>, amb <span class="f">ω = 2·π·n / 60</span> (n en min⁻¹).</li>
+<li><b>Consum i rendiment</b>: potència del combustible <span class="f">P<sub>q</sub> = ṁ · P<sub>c</sub></span> (ṁ en kg/s) i <span class="f">η = P / P<sub>q</sub></span>.</li>
+<li><b>Treball per accelerar un vehicle</b> (sense fregaments): <span class="f">W = ½ · m · v²</span>; per pujar un pendent, a més, <span class="f">m · g · h</span>.</li>
+</ul>
+</div>
+</section>
+
+<section class="blk" id="formules"><h2>2. Fórmules clau amb unitats</h2>
+<div class="card tablewrap"><table class="ftab">
+<tr><th>Concepte</th><th>Fórmula</th><th>Unitats</th></tr>
+<tr><td>Temperatura absoluta</td><td class="f">T(K) = T(°C) + 273,15</td><td>K</td></tr>
+<tr><td>Calor sensible</td><td class="f">Q = m·c·ΔT</td><td>J (c en J/(kg·K))</td></tr>
+<tr><td>Calor latent</td><td class="f">Q = m·L</td><td>J</td></tr>
+<tr><td>Calor d'un combustible</td><td class="f">Q = m·P<sub>c</sub> ; m = ρ·V</td><td>J (P<sub>c</sub> en J/kg)</td></tr>
+<tr><td>Primer principi</td><td class="f">Q = ΔU + W</td><td>J</td></tr>
+<tr><td>Treball a p constant</td><td class="f">W = p·ΔV</td><td>J (Pa·m³)</td></tr>
+<tr><td>Gas ideal</td><td class="f">p·V = n·R·T</td><td>R = 8,314 J/(mol·K)</td></tr>
+<tr><td>Motor tèrmic</td><td class="f">Q₁ = W + Q₂ ; η = W/Q₁</td><td>—</td></tr>
+<tr><td>Frigorífic / bomba de calor</td><td class="f">COP<sub>f</sub> = Q₂/W ; COP<sub>bc</sub> = Q₁/W</td><td>—</td></tr>
+<tr><td>Carnot</td><td class="f">η = 1 − T₂/T₁ ; COP<sub>f</sub> = T₂/(T₁−T₂) ; COP<sub>bc</sub> = T₁/(T₁−T₂)</td><td>T en K</td></tr>
+<tr><td>Cilindrada</td><td class="f">V<sub>u</sub> = π·D²/4·L ; V<sub>T</sub> = z·V<sub>u</sub></td><td>m³ (1 cm³ = 10⁻⁶ m³)</td></tr>
+<tr><td>Relació de compressió</td><td class="f">r = (V<sub>u</sub> + V<sub>c</sub>)/V<sub>c</sub></td><td>—</td></tr>
+<tr><td>Potència d'un motor</td><td class="f">P = M·ω ; ω = 2·π·n/60</td><td>W (M en N·m)</td></tr>
+<tr><td>Energia</td><td class="f">1 kWh = 3,6·10⁶ J</td><td>—</td></tr>
+</table></div>
+</section>
+
+<section class="blk" id="exemples"><h2>3. Exemples resolts</h2>
+<div class="card"><h3 style="margin-top:0">Exemple 1. Rendiment d'un motor <span class="lvl b">bàsic</span></h3>
+<p>Un motor tèrmic rep 2000 J de calor per cicle i en fa 600 J de treball. Calcula el rendiment i la calor que cedeix.</p>
+<div class="step"><span class="k">Rendiment:</span> η = W/Q₁ = 600/2000 → <span class="res">η = 0,3 = 30 %</span></div>
+<div class="step"><span class="k">Calor cedida:</span> Q₂ = Q₁ − W = 2000 − 600 → <span class="res">Q₂ = 1400 J</span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 2. Rendiment de Carnot <span class="lvl b">bàsic</span></h3>
+<p>Quin és el rendiment màxim d'un motor que treballa entre 500 °C i 30 °C?</p>
+<div class="step"><span class="k">Kelvin:</span> T₁ = 500 + 273,15 = 773,15 K · T₂ = 30 + 273,15 = 303,15 K</div>
+<div class="step"><span class="k">Carnot:</span> η = 1 − T₂/T₁ = 1 − 303,15/773,15 → <span class="res">η<sub>C</sub> = 0,6079 = 60,79 %</span></div>
+<div class="step"><span class="k">Compte:</span> amb °C sortiria 1 − 30/500 = 94 %, que és fals.</div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 3. COP d'un frigorífic <span class="lvl b">bàsic</span></h3>
+<p>Un frigorífic treu 900 J de l'interior consumint 300 J de treball. Calcula el COP i la calor que expulsa a la cuina.</p>
+<div class="step"><span class="k">COP:</span> COP<sub>f</sub> = Q₂/W = 900/300 → <span class="res">COP<sub>f</sub> = 3</span></div>
+<div class="step"><span class="k">Calor expulsada:</span> Q₁ = Q₂ + W = 900 + 300 → <span class="res">Q₁ = 1200 J</span></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Exemple 4. Primer principi a pressió constant <span class="lvl p">nivell PAU</span></h3>
+<p>Un gas a 2 bar s'expandeix a pressió constant de 3 L a 7 L i absorbeix 1500 J de calor. Calcula el treball i la variació d'energia interna.</p>
+<div class="step"><span class="k">Unitats:</span> p = 2·10⁵ Pa · ΔV = 7 − 3 = 4 L = 4·10⁻³ m³</div>
+<div class="step"><span class="k">Treball:</span> W = p·ΔV = 2·10⁵ · 4·10⁻³ → <span class="res">W = 800 J</span> (positiu: el gas fa treball)</div>
+<div class="step"><span class="k">Energia interna:</span> ΔU = Q − W = 1500 − 800 → <span class="res">ΔU = 700 J</span></div>
+</div>
+</section>
+
+<section class="blk" id="exercicis"><h2>4. Exercicis tipus PAU</h2>
+<div class="note">Exercicis inventats amb l'estil i la puntuació de la PAU (2,5 punts cadascun). Uns 20-25 min per exercici.</div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 1. Furgoneta dièsel <span class="lvl p">nivell PAU</span></h3>
+<p>Una furgoneta de 2100 kg arrenca i arriba a 72 km/h en un tram pla. El motor dièsel té un rendiment del 32 %. El gasoil té un poder calorífic de 43 MJ/kg i una densitat de 0,84 kg/L, i en cremar-se emet 2,65 kg de CO₂ per litre. Negligiu les resistències passives.</p>
+<ol class="ap" type="a">
+<li>Calculeu el treball que ha de fer el motor. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu l'energia que ha d'aportar el combustible. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu la massa i el volum de gasoil consumits. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu la massa de CO₂ emesa. <span class="pts">[0,5 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> v = 72 / 3,6 = 20 m/s · W = ½·m·v² = 0,5·2100·20² → <span class="res">W = 420 kJ</span></div>
+<div class="step"><span class="k">b)</span> Q = W/η = 420 000 / 0,32 → <span class="res">Q = 1,313 MJ</span></div>
+<div class="step"><span class="k">c)</span> m = Q/P<sub>c</sub> = 1,3125·10⁶ / 43·10⁶ → <span class="res">m = 30,52 g</span> · V = m/ρ = 0,03052 / 0,84 → <span class="res">V = 0,03634 L = 36,34 mL</span></div>
+<div class="step"><span class="k">d)</span> m<sub>CO₂</sub> = 0,03634 · 2,65 → <span class="res">96,29 g de CO₂</span></div>
+</div></details></div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 2. Motor de quatre cilindres <span class="lvl p">nivell PAU</span></h3>
+<p>Un motor de gasolina de quatre temps i quatre cilindres té un diàmetre de cilindre de 82 mm, una cursa de 90 mm i una relació de compressió de 10,5. A 3200 min⁻¹ dóna un parell de 160 N·m i consumeix 14 kg/h de gasolina (P<sub>c</sub> = 44 MJ/kg).</p>
+<ol class="ap" type="a">
+<li>Calculeu la cilindrada unitària i total, en cm³. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu el volum de la cambra de combustió d'un cilindre. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu la potència del motor en aquest punt de funcionament. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu el rendiment del motor. <span class="pts">[0,75 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> V<sub>u</sub> = π·D²/4·L = π·8,2²/4·9 (en cm) → <span class="res">V<sub>u</sub> = 475,3 cm³</span> · V<sub>T</sub> = 4 · 475,3 → <span class="res">V<sub>T</sub> = 1901 cm³</span></div>
+<div class="step"><span class="k">b)</span> V<sub>c</sub> = V<sub>u</sub>/(r − 1) = 475,3 / 9,5 → <span class="res">V<sub>c</sub> = 50,03 cm³</span></div>
+<div class="step"><span class="k">c)</span> ω = 2·π·3200/60 = 335,1 rad/s · P = M·ω = 160 · 335,1 → <span class="res">P = 53,62 kW</span></div>
+<div class="step"><span class="k">d)</span> ṁ = 14/3600 = 3,889·10⁻³ kg/s · P<sub>q</sub> = ṁ·P<sub>c</sub> = 3,889·10⁻³ · 44·10⁶ = 171,1 kW · η = 53,62/171,1 → <span class="res">η = 0,3133 = 31,33 %</span></div>
+</div></details></div>
+
+<div class="card"><h3 style="margin-top:0">Exercici 3. Bomba de calor d'un habitatge <span class="lvl p">nivell PAU</span></h3>
+<p>Una bomba de calor manté un habitatge a 22 °C quan a l'exterior hi ha 2 °C. Consumeix una potència elèctrica de 1,5 kW i té un COP real de 3,8.</p>
+<ol class="ap" type="a">
+<li>Calculeu el COP de la bomba de calor ideal de Carnot que treballés entre aquestes temperatures. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu la potència calorífica que aporta a l'habitatge i la calor que dóna en una hora, en MJ. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu la potència calorífica que extreu de l'aire exterior. <span class="pts">[0,5 punts]</span></li>
+<li>Calculeu el cost de 8 h de funcionament si el preu és 0,17 €/kWh. <span class="pts">[0,75 punts]</span></li>
+</ol>
+<details class="sol"><summary>Solució</summary><div>
+<div class="step"><span class="k">a)</span> T₁ = 295,15 K · T₂ = 275,15 K · COP<sub>bc,C</sub> = T₁/(T₁ − T₂) = 295,15/20 → <span class="res">14,76</span></div>
+<div class="step"><span class="k">b)</span> P₁ = COP·W = 3,8 · 1,5 → <span class="res">P₁ = 5,7 kW</span> · Q₁(1 h) = 5,7·10³ · 3600 → <span class="res">20,52 MJ</span></div>
+<div class="step"><span class="k">c)</span> P₂ = P₁ − W = 5,7 − 1,5 → <span class="res">P₂ = 4,2 kW</span></div>
+<div class="step"><span class="k">d)</span> E = 1,5 kW · 8 h = 12 kWh · cost = 12 · 0,17 → <span class="res">2,04 €</span></div>
+</div></details></div>
+</section>
+
+<section class="blk" id="generador"><h2>5. Generador d'exercicis</h2>
+<div class="card noprint" style="border-color:var(--acc)"><b>Tens un exercici de motors, frigorífics o bombes de calor?</b> Posa'n les dades al <a href="simuladors/maquina-termica.html">simulador de màquines tèrmiques</a>: et dona el balanç energètic, el límit de Carnot i la resolució pas a pas.</div>
+<div class="card noprint"><p style="margin-top:0">Cada clic genera un exercici nou. Escriu els resultats (amb coma o punt) i prem <b>Comprova</b>. S'accepta un error del 1 %.</p><div id="genBtns"></div></div>
+<div id="genOut"></div>
+<div class="card noprint"><b>Fitxa per imprimir:</b> un exercici de cada tipus amb la solució al final. <button class="btn sec" id="btnFitxa">Genera la fitxa</button> <button class="btn sec" id="btnPrint">Imprimeix / desa en PDF</button></div>
+<div id="fitxaOut"></div>
+</section>
+
+<section class="blk" id="test"><h2>6. Test tipus PAU</h2>
+<div class="card noprint"><p style="margin-top:0">8 preguntes, en contestes <b>només 5</b>. Encert +0,5 · error −0,16 · en blanc 0.</p><button class="btn" id="btnTest">Nou test</button></div>
+<div id="testOut"></div>
+</section>
+
+<section class="blk" id="simuladors"><h2>7. Simuladors</h2>
+<div class="grid">
+  <a class="tile" href="simuladors/maquina-termica.html"><h3>Màquines tèrmiques</h3><p>Motor, frigorífic i bomba de calor: diagrama de fluxos d'energia, límit de Carnot, resolució pas a pas i vista 3D.</p><span class="lvl p">nivell PAU</span></a>
+</div>
+</section>
+<footer>Tecnologia i Enginyeria II · 2n BAT · INS Montserrat Roig. Exercicis tipus PAU inventats per practicar.</footer>
+</main>
+<script src="assets/bloc.js"></script>
+<script src="assets/termodinamica.js"></script>
+</body>
+</html>
