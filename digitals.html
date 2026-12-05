@@ -37,7 +37,7 @@
 
 <h3>1.2 Portes lògiques</h3>
 <div class="gt" id="gates"></div>
-<p style="color:var(--mute);font-size:.9rem">Símbols de la norma americana (ANSI), els més habituals a la PAU. La NAND i la NOR són <b>universals</b>: amb només un d'aquests tipus es pot fer qualsevol funció.</p>
+<div class="warn"><b>A la PAU cal fer servir els símbols normalitzats (IEC, rectangulars)</b>: &amp; (AND), ≥1 (OR), 1 (NOT), =1 (XOR), amb un cercle a la sortida per indicar la negació. Segons els criteris de correcció de la PAU 2027, fer servir portes no normatives (tipus ASA/ANSI, les de forma arrodonida) <b>anul·la la puntuació de l'apartat</b>.</div><p style="color:var(--mute);font-size:.9rem">La NAND i la NOR són <b>universals</b>: amb només un d'aquests tipus es pot fer qualsevol funció.</p>
 
 <h3>1.3 Àlgebra de Boole</h3>
 <div class="card tablewrap"><table class="ftab">
@@ -243,11 +243,12 @@
 var L=window.LG,NS='http://www.w3.org/2000/svg';
 // símbols de portes
 var G=[['NOT','S = <span class="ov">a</span>','not',[1,0]],['AND','S = a·b','and',[0,0,0,1]],['OR','S = a + b','or',[0,1,1,1]],['NAND','S = <span class="ov">a·b</span>','nand',[1,1,1,0]],['NOR','S = <span class="ov">a + b</span>','nor',[1,0,0,0]],['XOR','S = a ⊕ b','xor',[0,1,1,0]]];
-function sym(k){var s='<svg viewBox="0 0 150 70" role="img" aria-label="Porta '+k+'"><g fill="#fff3d6" stroke="#b9770e" stroke-width="2.4">',inp='<g stroke="currentColor" stroke-width="2"><line x1="10" y1="25" x2="45" y2="25"/><line x1="10" y1="45" x2="45" y2="45"/></g>',bub=function(x){return '<circle cx="'+x+'" cy="35" r="5"/>'};
- if(k==='not')return s+'<path d="M50,15 L50,55 L90,35 Z"/>'+bub(95)+'</g><g stroke="currentColor" stroke-width="2"><line x1="10" y1="35" x2="50" y2="35"/><line x1="100" y1="35" x2="140" y2="35"/></g></svg>';
- var body=(k==='and'||k==='nand')?'<path d="M45,12 H75 A23,23 0 0 1 75,58 H45 Z"/>':'<path d="M42,12 Q58,35 42,58 Q85,58 102,35 Q85,12 42,12 Z"/>'+(k==='xor'?'<path d="M34,12 Q50,35 34,58" fill="none"/>':'');
- var end=(k==='and'||k==='or'||k==='xor')?(k==='and'?98:102):(k==='nand'?103:107);
- return s+body+((k==='nand'||k==='nor')?bub(k==='nand'?103:107):'')+'</g>'+inp+'<line x1="'+(end+((k==='nand'||k==='nor')?5:0))+'" y1="35" x2="140" y2="35" stroke="currentColor" stroke-width="2"/></svg>'}
+function sym(k){var lab={not:'1',and:'&amp;',or:'≥1',nand:'&amp;',nor:'≥1',xor:'=1'}[k],neg=(k==='not'||k==='nand'||k==='nor'),one=k==='not';
+ var h='<svg viewBox="0 0 150 70" role="img" aria-label="Porta '+k+'"><g stroke="currentColor" stroke-width="2">';
+ h+=one?'<line x1="10" y1="35" x2="50" y2="35"/>':'<line x1="10" y1="22" x2="50" y2="22"/><line x1="10" y1="48" x2="50" y2="48"/>';
+ h+='<rect x="50" y="8" width="44" height="54" fill="#fff3d6" stroke="#b9770e" stroke-width="2.4"/>';
+ h+=neg?'<circle cx="99" cy="35" r="5" fill="#fff3d6" stroke="#b9770e" stroke-width="2.2"/><line x1="104" y1="35" x2="140" y2="35"/>':'<line x1="94" y1="35" x2="140" y2="35"/>';
+ return h+'</g><text x="72" y="31" text-anchor="middle" font-size="16" font-weight="700" fill="#8a5a00">'+lab+'</text></svg>'}
 document.getElementById('gates').innerHTML=G.map(function(g){var n=g[3].length===2?1:2,h='<table class="ftab tt" style="margin:6px auto 0"><tr>'+(n===1?'<th>a</th>':'<th>a</th><th>b</th>')+'<th>S</th></tr>';g[3].forEach(function(v,m){h+='<tr>'+(n===1?'<td>'+m+'</td>':'<td>'+(m>>1)+'</td><td>'+(m&1)+'</td>')+'<td><b>'+v+'</b></td></tr>'});
  return '<div class="card"><b>'+g[0]+'</b><br>'+sym(g[2])+'<div class="f">'+g[1]+'</div>'+h+'</table></div>'}).join('');
 document.querySelectorAll('svg[data-lg]').forEach(function(s){var v=s.dataset.v.split(','),t=L.tt(L.parse(s.dataset.f,v),v.length),m=L.minimize(t,v.length);L[s.dataset.lg](s,s.dataset.lg==='kmap'?t:m,s.dataset.lg==='kmap'?v:v,s.dataset.lg==='kmap'?m:undefined)});

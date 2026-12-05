@@ -414,6 +414,12 @@ function init3d(){const T=THREE,host=$('v3c'),w=host.clientWidth||600,h=host.cli
     if(!c.s)for(let k=0;k<4;k++){const bb=new T.Mesh(new T.CylinderGeometry(.252,.252,.08,20),M(bandC[k]));bb.position.y=-L*.32+k*L*.16;g.add(bb)}
     if(c.o==='h')g.rotation.z=Math.PI/2;else g.rotation.x=Math.PI/2;g.position.copy(p);grp.add(g);
     label(grp,c.lab.replace(/<[^>]+>/g,''),'#1c2430',c.o==='h'?new T.Vector3(p.x,1,p.z-.75):new T.Vector3(p.x+1.5,1,p.z))}});
+  const mm=M(0x6a3d9a,{emissive:0x2a1040}),am=M(0x215f89,{emissive:0x153a55});
+  (G.meshes||[]).forEach(m=>{const[cx,cy,sg,t]=m,cw=sg>0,r=36,a0=(cw?-70:250)*Math.PI/180,a1=(cw?220:-40)*Math.PI/180,pts=[];for(let i=0;i<=40;i++){const a=a0+(a1-a0)*i/40,v=W3(cx+r*Math.cos(a),cy+r*Math.sin(a));v.y=.4;pts.push(v)}
+   grp.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),60,.05,8,false),mm));const end=pts[pts.length-1],dir=new T.Vector3().subVectors(end,pts[pts.length-2]).normalize(),tip=new T.Mesh(new T.ConeGeometry(.22,.55,16),mm);tip.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir);tip.position.copy(end).add(dir.clone().multiplyScalar(.15));grp.add(tip);
+   const c=W3(cx,cy+62);label(grp,(t==='M1'?'Malla 1 ':'Malla 2 ')+(cw?'horari ↻':'antihorari ↺'),'#6a3d9a',new T.Vector3(c.x,1,c.z))});
+  (G.arrows||[]).forEach(a=>{const[x,y,d,t]=a,p=W3(x,y),dir=new T.Vector3(0,0,d>0?-1:1);const sh=new T.Mesh(new T.CylinderGeometry(.04,.04,.7,8),am);sh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir);sh.position.copy(p).add(dir.clone().multiplyScalar(-.1));sh.position.y=.6;grp.add(sh);
+   const tp=new T.Mesh(new T.ConeGeometry(.14,.36,14),am);tp.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir);tp.position.copy(p).add(dir.clone().multiplyScalar(.4));tp.position.y=.6;grp.add(tp)});
   G.segs.forEach((s,i)=>{const L=Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1]),n=Math.max(2,Math.round(L/34));for(let j=0;j<n;j++){const m=new T.Mesh(new T.SphereGeometry(.09,10,8),dm);grp.add(m);d3.push({i,o:j/n,L,m})}})};
  V3.render=function(){const maxI=Math.max(1e-9,...Object.values(CUR).map(Math.abs)),k=60/maxI;
   d3.forEach(d=>{const s=SEGS[d.i];if(!s)return;const I=CUR[s.c]||0,u=((d.o+ph*I*k/d.L)%1+1)%1;d.m.position.copy(W3(s.a[0]+(s.b[0]-s.a[0])*u,s.a[1]+(s.b[1]-s.a[1])*u));d.m.visible=Math.abs(I)>1e-6});ctl.update();rd.render(sc,cam)};

@@ -13,13 +13,13 @@ window.BLOC={titol:'Pneumàtica i oleohidràulica',tipus:{
  }},
  aire:{nom:'Consum d\'aire',nivell:'p',gen:function(){
   var D=rnd([25,32,40,50,63]),d=rnd([10,12,16,20]),c=rnd([100,150,200,320,400]),p=rnd([5,6,7]),nc=rnd([8,10,15,20,25]);if(d>=D/2)d=Math.round(D/3);
-  var S=PI*Math.pow(D/1000,2)/4,s=PI*Math.pow(d/1000,2)/4,V=(S+(S-s))*c/1000,Vl=V*(p+1),Q=Vl*nc;
-  return {tit:'Consum d\'aire d\'un cilindre',enun:'Un cilindre de doble efecte (èmbol <b>'+D+' mm</b>, tija <b>'+d+' mm</b>, cursa <b>'+c+' mm</b>) treballa a <b>'+p+' bar</b> i fa <b>'+nc+' cicles/min</b>. Preneu p<sub>atm</sub> = 1 bar.',
-   ans:[['Volum per cicle a la pressió de treball','L',V*1000],['Aire lliure per cicle','L',Vl*1000],['Consum d\'aire lliure','L/min',Q*1000]],
+  var S=PI*Math.pow(D/1000,2)/4,s=PI*Math.pow(d/1000,2)/4,V=(S+(S-s))*c/1000,ncy=rnd([50,100,200,500]),Vn=V*ncy,Q=V*nc;
+  return {tit:'Consum d\'aire d\'un cilindre',enun:'Un cilindre de doble efecte (èmbol <b>'+D+' mm</b>, tija <b>'+d+' mm</b>, cursa <b>'+c+' mm</b>) treballa a <b>'+p+' bar</b> i fa <b>'+nc+' cicles/min</b>.',
+   ans:[['Volum d\'aire per cicle','L',V*1000],['Consum en '+ncy+' cicles','L',Vn*1000],['Consum per minut','L/min',Q*1000]],
    sol:[P('Superfícies','','S = π·D²/4 ; S − s','S = π·'+n(D/1000)+'²/4 · s = π·'+n(d/1000)+'²/4','S = '+f4(S)+' m² · S − s = '+f4(S-s)+' m²'),
     P('Volum per cicle','Un cicle és un avanç (S·c) i un retrocés ((S − s)·c). Cursa en m: '+n(c/1000)+' m.','V = S·c + (S − s)·c','V = '+f4(S)+'·'+n(c/1000)+' + '+f4(S-s)+'·'+n(c/1000),'V = '+f4(V)+' m³ = '+f4(V*1000)+' L'),
-    P('Aire lliure (Boyle)','L\'aire es comprimeix de 1 bar a '+(p+1)+' bar absoluts: n\'agafem '+(p+1)+' vegades més de l\'atmosfera.','V<sub>lliure</sub> = V·(p<sub>rel</sub> + p<sub>atm</sub>)/p<sub>atm</sub>','V<sub>lliure</sub> = '+f4(V*1000)+'·('+p+' + 1)/1','V<sub>lliure</sub> = '+f4(Vl*1000)+' L per cicle'),
-    P('Consum per minut','','Consum = V<sub>lliure</sub> · n',f4(Vl*1000)+' · '+nc,f4(Q*1000)+' L/min')]};
+    P('Consum en '+ncy+' cicles','','V<sub>n</sub> = V·n',f4(V*1000)+' · '+ncy,f4(Vn*1000)+' L'),
+    P('Consum per minut','Es multiplica el volum d\'un cicle pels cicles que fa en un minut.','Consum = V · cicles/min',f4(V*1000)+' · '+nc,f4(Q*1000)+' L/min')]};
  }},
  pascal:{nom:'Premsa hidràulica (Pascal)',nivell:'b',gen:function(){
   var D1=rnd([20,25,30,40]),D2=rnd([120,160,200,250]),F1=rnd([150,200,300,400]),x1=rnd([100,150,200]);
@@ -56,7 +56,7 @@ test:[
  ['En la mateixa premsa (superfícies 1:25), si l\'èmbol petit baixa 100 mm, el gran puja:',['4 mm','25 mm','100 mm','2500 mm'],0],
  ['La potència hidràulica d\'una bomba és:',['P = p · Q','P = p / Q','P = F / S','P = Q / S'],0],
  ['1 L/min equival a:',['1,667·10⁻⁵ m³/s','10⁻³ m³/s','60 m³/s','1/60 m³/s'],0],
- ['Per calcular el consum d\'aire lliure d\'un cilindre es fa servir la pressió:',['Absoluta','Relativa','Atmosfèrica sola','De la tija'],0],
+ ['Per calcular la força d\'un cilindre es fa servir la pressió:',['Relativa (la del manòmetre)','Absoluta més 1 bar','Atmosfèrica sola','De la tija'],0],
  ['Respecte de la pneumàtica, l\'oleohidràulica:',['Fa forces més grans a menys velocitat','És més ràpida i fa menys força','Treballa a pressions més baixes','Retorna el fluid a l\'atmosfera'],0],
  ['Un cilindre de simple efecte torna a la posició inicial gràcies a:',['Una molla','L\'aire de la cambra anterior','La tija','Una vàlvula selectora'],0],
  ['Amb el mateix cabal, el retrocés d\'un cilindre de doble efecte és:',['Més ràpid que l\'avanç','Més lent que l\'avanç','Igual de ràpid','Impossible de calcular'],0],

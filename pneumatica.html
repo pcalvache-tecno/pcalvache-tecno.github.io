@@ -29,7 +29,7 @@
 <ul>
 <li><b>1 bar = 10⁵ Pa = 0,1 MPa</b> · 1 MPa = 10 bar · 1 atm ≈ 1,013 bar.</li>
 <li><b>Pressió relativa</b> (o manomètrica): la que marca el manòmetre. <b>Pressió absoluta</b> = relativa + atmosfèrica: <span class="f">p<sub>abs</sub> = p<sub>rel</sub> + p<sub>atm</sub></span>.</li>
-<li>Per calcular forces es fa servir la <b>pressió relativa</b>; per calcular el consum d'aire lliure, la <b>absoluta</b>.</li>
+<li>Per calcular forces i consums es fa servir la <b>pressió relativa</b> (la del manòmetre), que és la que dona l'enunciat.</li>
 </ul>
 <div class="warn"><b>Unitats, sempre:</b> passa els diàmetres de mm a m (1 mm = 10⁻³ m) i les pressions de bar a Pa abans de multiplicar. Una superfície en mm² · una pressió en bar no dona newtons.</div>
 </div>
@@ -83,8 +83,14 @@
 <li><b>Simple efecte</b>: l'aire només empeny en un sentit; torna amb una molla. <span class="f">F<sub>avanç</sub> = p·S − F<sub>molla</sub></span>.</li>
 <li><b>Doble efecte</b>: l'aire empeny en els dos sentits.
  <ul>
- <li>Avanç (l'aire entra per darrere, on hi ha tota la superfície): <span class="f">F<sub>a</sub> = p · S</span>, amb <span class="f">S = π·D²/4</span>.</li>
- <li>Retrocés (l'aire entra per davant, on hi ha la tija): <span class="f">F<sub>r</sub> = p · (S − s)</span>, amb <span class="f">s = π·d²/4</span>. Per això el retrocés té <b>menys força</b>.</li>
+ <li><b>Avanç</b> (l'aire entra per la cambra posterior i empeny tota la cara de l'èmbol):
+  <div style="text-align:center;margin:6px 0"><span class="f">S = π·D²/4</span> &nbsp;→&nbsp; <span class="f">F<sub>a</sub> = p · S = p · π·D²/4</span></div></li>
+ <li><b>Retrocés</b> (l'aire entra per la cambra anterior, on hi ha la tija). La tija ocupa una part de la cara de l'èmbol, de manera que l'aire només empeny la <b>corona circular</b> que queda:
+  <div style="text-align:center;margin:6px 0"><span class="f">s = π·d²/4</span> (secció de la tija) &nbsp;→&nbsp; <span class="f">S − s = π·D²/4 − π·d²/4 = π·(D² − d²)/4</span></div>
+  <div style="text-align:center;margin:6px 0"><span class="f">F<sub>r</sub> = p · (S − s) = p · π·(D² − d²)/4</span></div>
+  Com que S − s &lt; S, el retrocés sempre té <b>menys força</b> que l'avanç (amb la mateixa pressió).</li>
+ <li><b>Amb rendiment</b>: <span class="f">F<sub>a</sub> = η · p · π·D²/4</span> &nbsp;i&nbsp; <span class="f">F<sub>r</sub> = η · p · π·(D² − d²)/4</span>.</li>
+ <li><b>Compte</b>: D i d en metres i p en pascals → F en newtons. Error típic: restar els diàmetres, (D − d)², en lloc de restar les superfícies, D² − d².</li>
  </ul></li>
 <li><b>Rendiment</b>: els fregaments fan que la força real sigui <span class="f">F<sub>real</sub> = η · F<sub>teòrica</sub></span>.</li>
 </ul>
@@ -92,10 +98,13 @@
 
 <h3>1.4 Consum d'aire</h3>
 <div class="card">
-<p>Cada cop que el cilindre fa una cursa, s'omple una cambra amb aire a la pressió de treball:</p>
+<p>Cada cop que el cilindre fa una cursa, s'omple una cambra amb aire a la pressió de treball. El volum que gasta és la superfície útil per la cursa:</p>
 <p style="text-align:center"><span class="f">V<sub>avanç</sub> = S · c</span> &nbsp;&nbsp; <span class="f">V<sub>retrocés</sub> = (S − s) · c</span> &nbsp;&nbsp; <span class="f">V<sub>cicle</sub> = V<sub>avanç</sub> + V<sub>retrocés</sub></span></p>
-<p>El compressor aspira aire a pressió atmosfèrica. Per la <b>llei de Boyle</b> (temperatura constant, <span class="f">p<sub>1</sub>·V<sub>1</sub> = p<sub>2</sub>·V<sub>2</sub></span>), el volum d'<b>aire lliure</b> és més gran:</p>
-<p style="text-align:center"><span class="f">V<sub>aire lliure</sub> = V<sub>cicle</sub> · (p<sub>rel</sub> + p<sub>atm</sub>) / p<sub>atm</sub></span> &nbsp;&nbsp; <span class="f">Consum = V<sub>aire lliure</sub> · n</span> &nbsp;(n = cicles per minut)</p>
+<p>Un <b>cicle</b> és un avanç i un retrocés. En un cilindre de <b>simple efecte</b> només es gasta aire a l'avanç: V<sub>cicle</sub> = S · c.</p>
+<p style="text-align:center"><span class="f">Consum de n cicles = V<sub>cicle</sub> · n</span> &nbsp;&nbsp; <span class="f">Consum per minut = V<sub>cicle</sub> · (cicles per minut)</span></p>
+<p>Unitats: si S és en m² i c en m, V surt en m³ (1 m³ = 1000 L).</p>
+<details class="sol"><summary>Per ampliar (no l'hem fet a classe): consum d'aire lliure</summary><div>
+<p style="margin-top:0">Algun enunciat pot demanar el volum d'aire <b>a pressió atmosfèrica</b> que ha d'aspirar el compressor. Llavors cal la llei de Boyle (p₁·V₁ = p₂·V₂) amb pressions absolutes: <span class="f">V<sub>lliure</sub> = V<sub>cicle</sub> · (p<sub>rel</sub> + p<sub>atm</sub>) / p<sub>atm</sub></span>. Si l'enunciat no ho diu explícitament, <b>el consum es dona a la pressió de treball</b>.</p></div></details>
 </div>
 
 <h3>1.5 Cabal, velocitat i potència</h3>
@@ -112,7 +121,12 @@
 <div class="card">
 <p>La pressió aplicada a un fluid tancat es transmet igual a tots els punts. En una premsa amb dos èmbols:</p>
 <p style="text-align:center"><span class="f">F<sub>1</sub> / S<sub>1</sub> = F<sub>2</sub> / S<sub>2</sub></span> &nbsp;&nbsp; i, com que el volum desplaçat és el mateix, &nbsp;&nbsp; <span class="f">S<sub>1</sub> · x<sub>1</sub> = S<sub>2</sub> · x<sub>2</sub></span></p>
-<p style="margin:0">Es guanya força però es perd recorregut: si l'èmbol gran té 25 vegades més superfície, fa 25 vegades més força i es mou 25 vegades menys.</p>
+<ul>
+<li>F<sub>1</sub>, S<sub>1</sub>, x<sub>1</sub>: força, superfície i <b>desplaçament (recorregut)</b> de l'èmbol petit, el que empenyem.</li>
+<li>F<sub>2</sub>, S<sub>2</sub>, x<sub>2</sub>: força, superfície i <b>desplaçament</b> de l'èmbol gran, el que aixeca la càrrega.</li>
+<li>L'oli que surt de sota l'èmbol petit (volum S<sub>1</sub>·x<sub>1</sub>) és el mateix que entra sota l'èmbol gran (S<sub>2</sub>·x<sub>2</sub>): per això S<sub>1</sub>·x<sub>1</sub> = S<sub>2</sub>·x<sub>2</sub>.</li>
+</ul>
+<p style="margin:0">Es guanya força però es perd recorregut. Exemple: si S<sub>2</sub> = 25·S<sub>1</sub>, l'èmbol gran fa <b>25 vegades més força</b> (F<sub>2</sub> = 25·F<sub>1</sub>) però es mou <b>25 vegades menys</b>: si baixem l'èmbol petit 100 mm (x<sub>1</sub>), el gran només puja 4 mm (x<sub>2</sub>).</p>
 </div>
 
 <h3>1.7 Vàlvules i esquemes</h3>
@@ -137,7 +151,7 @@
 <tr><td>Força d'avanç</td><td class="f">F<sub>a</sub> = p·S (·η) ; simple efecte: p·S − F<sub>molla</sub></td><td>N</td></tr>
 <tr><td>Força de retrocés</td><td class="f">F<sub>r</sub> = p·(S − s) (·η)</td><td>N</td></tr>
 <tr><td>Volum per cicle</td><td class="f">V = S·c + (S − s)·c</td><td>m³ (1 L = 10⁻³ m³)</td></tr>
-<tr><td>Aire lliure (Boyle)</td><td class="f">V<sub>lliure</sub> = V · (p<sub>rel</sub> + p<sub>atm</sub>) / p<sub>atm</sub></td><td>m³ o L</td></tr>
+<tr><td>Consum d'aire</td><td class="f">V<sub>cicle</sub> = S·c + (S − s)·c ; consum = V<sub>cicle</sub>·n</td><td>m³ o L</td></tr>
 <tr><td>Cabal</td><td class="f">Q = V/t = v·S</td><td>m³/s (1 L/min = 1/60 000 m³/s)</td></tr>
 <tr><td>Potència</td><td class="f">P = p·Q = F·v ; P<sub>motor</sub> = P/η</td><td>W</td></tr>
 <tr><td>Pascal</td><td class="f">F₁/S₁ = F₂/S₂ ; S₁·x₁ = S₂·x₂</td><td>N, m</td></tr>
@@ -155,7 +169,7 @@
 <div class="card"><h3 style="margin-top:0">Exemple 2. De bar a newtons, el pas que més s'oblida <span class="lvl b">bàsic</span></h3>
 <p>Un manòmetre marca 7 bar. Quina pressió absoluta hi ha, en Pa, si la pressió atmosfèrica és 1 bar?</p>
 <div class="step"><span class="k">Absoluta:</span> p<sub>abs</sub> = 7 + 1 = 8 bar → <span class="res">p<sub>abs</sub> = 8·10⁵ Pa</span></div>
-<div class="step"><span class="k">Per a què serveix?</span> Per a la força es fa servir la relativa (7 bar); per a l'aire lliure, la relació 8/1: cada litre a 7 bar ve de 8 litres d'aire de l'atmosfera.</div>
+<div class="step"><span class="k">Quina fem servir?</span> Per a les forces i els consums, la relativa (7 bar = 7·10⁵ Pa), que és la que marca el manòmetre i la que donen els enunciats.</div>
 </div>
 </section>
 
@@ -168,13 +182,13 @@
 <li>Calculeu la superfície útil de l'èmbol en l'avanç i en el retrocés. <span class="pts">[0,5 punts]</span></li>
 <li>Calculeu la força real d'avanç i de retrocés. <span class="pts">[0,75 punts]</span></li>
 <li>Calculeu el volum d'aire a la pressió de treball que consumeix en un cicle, en litres. <span class="pts">[0,5 punts]</span></li>
-<li>Calculeu el consum d'aire lliure (a pressió atmosfèrica), en L/min. <span class="pts">[0,75 punts]</span></li>
+<li>Calculeu el consum d'aire per minut i en una hora de funcionament. <span class="pts">[0,75 punts]</span></li>
 </ol>
 <details class="sol"><summary>Solució</summary><div>
 <div class="step"><span class="k">a)</span> S = π·0,040²/4 → <span class="res">S = 1,257·10⁻³ m²</span> · s = π·0,016²/4 = 2,011·10⁻⁴ m² · S − s = 1,257·10⁻³ − 0,2011·10⁻³ → <span class="res">S − s = 1,056·10⁻³ m²</span></div>
 <div class="step"><span class="k">b)</span> p = 7·10⁵ Pa · F<sub>a</sub> = η·p·S = 0,88 · 7·10⁵ · 1,257·10⁻³ → <span class="res">F<sub>a</sub> = 774,1 N</span> · F<sub>r</sub> = 0,88 · 7·10⁵ · 1,056·10⁻³ → <span class="res">F<sub>r</sub> = 650,2 N</span></div>
 <div class="step"><span class="k">c)</span> V<sub>a</sub> = S·c = 1,257·10⁻³ · 0,32 = 4,021·10⁻⁴ m³ · V<sub>r</sub> = 1,056·10⁻³ · 0,32 = 3,378·10⁻⁴ m³ · V = 7,399·10⁻⁴ m³ → <span class="res">V = 0,7399 L</span></div>
-<div class="step"><span class="k">d)</span> V<sub>lliure</sub> = V·(p<sub>rel</sub> + p<sub>atm</sub>)/p<sub>atm</sub> = 0,7399 · (7 + 1)/1 = 5,919 L per cicle · Consum = 5,919 · 15 → <span class="res">88,79 L/min</span></div>
+<div class="step"><span class="k">d)</span> Consum per minut = V<sub>cicle</sub> · cicles/min = 0,7399 · 15 → <span class="res">11,10 L/min</span> · en una hora: 11,10 · 60 → <span class="res">665,9 L</span> (a la pressió de treball)</div>
 </div></details></div>
 
 <div class="card"><h3 style="margin-top:0">Exercici 2. Cilindre oleohidràulic d'una premsa <span class="lvl p">nivell PAU</span></h3>

@@ -60,7 +60,7 @@ function read(){const o={};F[mode].forEach(a=>{if(a[4]==='tipus'){o.tipus=$('f_t
 function solve(o){const D=o.D/1000,c=o.c/1000,S=PI*D*D/4,simple=mode==='pn'&&o.tipus==='simple',d=simple?0:o.d/1000,s=PI*d*d/4,p=o.p*1e5,eta=o.eta||1;
  const r={S,s,Sr:S-s,p,simple};
  r.Fa=eta*p*S-(simple?o.Fm:0);r.Fr=simple?o.Fm:eta*p*(S-s);
- if(mode==='pn'){r.Va=S*c;r.Vr=simple?0:(S-s)*c;r.V=r.Va+r.Vr;r.Vl=r.V*(o.p+1);r.Qc=r.Vl*o.nc;r.tc=60/o.nc}
+ if(mode==='pn'){r.Va=S*c;r.Vr=simple?0:(S-s)*c;r.V=r.Va+r.Vr;r.Qc=r.V*o.nc;r.Qh=r.Qc*60;r.tc=60/o.nc}
  else{const Q=o.Q/60000;r.Q=Q;r.va=Q/S;r.vr=Q/(S-s);r.ta=c/r.va;r.tr=c/r.vr;r.Ph=p*Q;r.Pm=r.Ph/o.etab}
  return r}
 
@@ -112,9 +112,9 @@ requestAnimationFrame(tick);
 /* ---------- càlcul i textos ---------- */
 function calc(){O=read();R=solve(O);draw();const r=R,simple=mode==='pn'&&O.tipus==='simple';
  $('mFa').textContent=f4(r.Fa)+' N';$('mFr').textContent=simple?'molla':f4(r.Fr)+' N';
- if(mode==='pn'){$('m3l').textContent='Consum d\'aire lliure';$('m3').textContent=f4(r.Qc*1000)+' L/min'}else{$('m3l').textContent='Potència del motor';$('m3').textContent=f4(r.Pm)+' W'}
+ if(mode==='pn'){$('m3l').textContent='Consum d\'aire';$('m3').textContent=f4(r.Qc*1000)+' L/min'}else{$('m3l').textContent='Potència del motor';$('m3').textContent=f4(r.Pm)+' W'}
  const rows=[['S (avanç)',f4(r.S*1e4)+' cm²']];if(!simple)rows.push(['S − s (retrocés)',f4(r.Sr*1e4)+' cm²']);
- if(mode==='pn'){rows.push(['Volum per cicle (a '+nn(O.p)+' bar)',f4(r.V*1000)+' L'],['Aire lliure per cicle',f4(r.Vl*1000)+' L'],['Consum',f4(r.Qc*1000)+' L/min'],['Temps per cicle',f4(r.tc)+' s'])}
+ if(mode==='pn'){rows.push(['Volum per cicle (a '+nn(O.p)+' bar)',f4(r.V*1000)+' L'],['Consum per minut',f4(r.Qc*1000)+' L/min'],['Consum en una hora',f4(r.Qh*1000)+' L'],['Temps per cicle',f4(r.tc)+' s'])}
  else rows.push(['Velocitat d\'avanç',f4(r.va)+' m/s'],['Velocitat de retrocés',f4(r.vr)+' m/s'],['Temps d\'avanç',f4(r.ta)+' s'],['Temps de retrocés',f4(r.tr)+' s'],['Potència hidràulica',f4(r.Ph)+' W'],['Potència del motor',f4(r.Pm)+' W']);
  $('tab').innerHTML='<table class="ftab">'+rows.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table>';
  // passos
@@ -125,8 +125,7 @@ function calc(){O=read();R=solve(O);draw();const r=R,simple=mode==='pn'&&O.tipus
  else st('Forces','Multipliquem per η per tenir en compte els fregaments.','F<sub>a</sub> = η·p·S ; F<sub>r</sub> = η·p·(S − s)','F<sub>a</sub> = '+nn(O.eta)+'·'+nn(O.p)+'·10⁵·'+f4(r.S)+' · F<sub>r</sub> = '+nn(O.eta)+'·'+nn(O.p)+'·10⁵·'+f4(r.Sr),'F<sub>a</sub> = '+f4(r.Fa)+' N · F<sub>r</sub> = '+f4(r.Fr)+' N');
  if(mode==='pn'){
   st('Volum per cicle',simple?'Només s\'omple la cambra posterior.':'Un cicle = avanç (S·c) + retrocés ((S − s)·c).',simple?'V = S·c':'V = S·c + (S − s)·c',simple?f4(r.S)+'·'+nn(O.c/1000):f4(r.S)+'·'+nn(O.c/1000)+' + '+f4(r.Sr)+'·'+nn(O.c/1000),'V = '+f4(r.V)+' m³ = '+f4(r.V*1000)+' L');
-  st('Aire lliure (llei de Boyle)','A temperatura constant p₁·V₁ = p₂·V₂. L\'aire passa de 1 bar a '+nn(O.p+1)+' bar absoluts.','V<sub>lliure</sub> = V·(p<sub>rel</sub> + p<sub>atm</sub>)/p<sub>atm</sub>',f4(r.V*1000)+'·('+nn(O.p)+' + 1)/1','V<sub>lliure</sub> = '+f4(r.Vl*1000)+' L per cicle');
-  st('Consum per minut','','Consum = V<sub>lliure</sub> · n',f4(r.Vl*1000)+' · '+nn(O.nc),f4(r.Qc*1000)+' L/min');
+  st('Consum per minut','Es multiplica el volum d\'un cicle pels cicles que fa en un minut (a la pressió de treball).','Consum = V<sub>cicle</sub> · cicles/min',f4(r.V*1000)+' · '+nn(O.nc),f4(r.Qc*1000)+' L/min (en una hora: '+f4(r.Qh*1000)+' L)');
  } else {
   st('Cabal en unitats del SI','1 L/min = 1/60 000 m³/s.','Q = L/min / 60 000',nn(O.Q)+' / 60 000','Q = '+f4(r.Q)+' m³/s');
   st('Velocitats','Amb el mateix cabal, on hi ha menys superfície l\'èmbol va més ràpid.','v = Q / S','v<sub>a</sub> = '+f4(r.Q)+' / '+f4(r.S)+' · v<sub>r</sub> = '+f4(r.Q)+' / '+f4(r.Sr),'v<sub>a</sub> = '+f4(r.va)+' m/s · v<sub>r</sub> = '+f4(r.vr)+' m/s');
@@ -137,7 +136,7 @@ function calc(){O=read();R=solve(O);draw();const r=R,simple=mode==='pn'&&O.tipus
  // enunciat
  let en,ap;
  if(mode==='pn'){en='Un cilindre pneumàtic de '+(simple?'simple efecte amb retorn per molla ('+nn(O.Fm)+' N)':'doble efecte')+' té un èmbol de '+nn(O.D)+' mm de diàmetre'+(simple?'':', una tija de '+nn(O.d)+' mm')+' i una cursa de '+nn(O.c)+' mm. Treballa a una pressió relativa de '+nn(O.p)+' bar'+(O.eta<1?', amb un rendiment del '+f4(O.eta*100)+' %':'')+', i fa '+nn(O.nc)+' cicles per minut. Preneu p<sub>atm</sub> = 1 bar.';
-  ap=[[simple?'Calculeu la superfície de l\'èmbol.':'Calculeu la superfície útil en l\'avanç i en el retrocés.',0.5],[simple?'Calculeu la força útil d\'avanç.':'Calculeu la força real d\'avanç i de retrocés.',0.75],['Calculeu el volum d\'aire a la pressió de treball que consumeix en un cicle, en litres.',0.5],['Calculeu el consum d\'aire lliure, en L/min.',0.75]]}
+  ap=[[simple?'Calculeu la superfície de l\'èmbol.':'Calculeu la superfície útil en l\'avanç i en el retrocés.',0.5],[simple?'Calculeu la força útil d\'avanç.':'Calculeu la força real d\'avanç i de retrocés.',0.75],['Calculeu el volum d\'aire a la pressió de treball que consumeix en un cicle, en litres.',0.5],['Calculeu el consum d\'aire per minut i en una hora.',0.75]]}
  else{en='Un cilindre oleohidràulic de doble efecte té un èmbol de '+nn(O.D)+' mm, una tija de '+nn(O.d)+' mm i una cursa de '+nn(O.c)+' mm. La bomba dona un cabal de '+nn(O.Q)+' L/min a '+nn(O.p)+' bar, amb un rendiment del '+f4(O.etab*100)+' %.';
   ap=[['Calculeu la força d\'avanç i de retrocés.',0.75],['Calculeu la velocitat d\'avanç i de retrocés.',0.75],['Calculeu el temps que dura un cicle complet.',0.5],['Calculeu la potència hidràulica i la del motor que mou la bomba.',0.5]]}
  $('enun').innerHTML='<p>'+en+'</p><ol class="ap" type="a">'+ap.map(a=>'<li>'+a[0]+' <span class="pts">['+nn(a[1])+(a[1]===1?' punt':' punts')+']</span></li>').join('')+'</ol>';
