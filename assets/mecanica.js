@@ -81,6 +81,17 @@ test:[
  ['Per elevar 50 kg a 3 m d\'alçada cal una energia potencial de:',['1471,5 J','150 J','490,5 J','14,7 J'],0],
  ['Un motor de 1500 W funciona 2 h. Consumeix:',['3 kWh','0,75 kWh','3000 kWh','750 Wh'],0],
  ['36 km/h equivalen a:',['10 m/s','3,6 m/s','129,6 m/s','36 m/s'],0],
- ['La força tractora d\'un vehicle que avança a velocitat constant en pla i sense resistències és:',['zero','igual al pes','igual a m·a','màxima'],0]
+ ['La força tractora d\'un vehicle que avança a velocitat constant en pla i sense resistències és:',['zero','igual al pes','igual a m·a','màxima'],0],
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var n1=p([960,1200,1440,2800]),d1=p([60,80,100]),d2=p([150,200,240,300]);return T.q('Politja motriu de '+d1+' mm a '+n1+' min⁻¹ i politja conduïda de '+d2+' mm. La conduïda gira a:',n1*d1/d2,[n1*d2/d1,n1*(d2-d1)/d2,n1],'min⁻¹')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var n1=p([600,900,1200,1500]),z1=p([12,15,20]),z2=p([36,45,60,80]);return T.q('Un pinyó de '+z1+' dents a '+n1+' min⁻¹ engrana amb una roda de '+z2+' dents. Aquesta gira a:',n1*z1/z2,[n1*z2/z1,n1-z2+z1,n1],'min⁻¹')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var a=p([12,15,18]),b=p([36,45,54]),c=p([10,14,16]),d=p([40,56,64]);return T.q('Tren de dues etapes: '+a+'/'+b+' i '+c+'/'+d+' dents. La relació total i = n_s/n_e és:',a/b*c/d,[a/b+c/d,b/a*d/c,a*c/(b+d)])},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var nr=p([300,600,1000,1440,3000]);return T.q('Velocitat angular d\'un eix que gira a '+nr+' min⁻¹:',2*PI*nr/60,[nr/60,2*PI*nr,nr*60/(2*PI)],'rad/s')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var w=p([5,10,20,40]),D=p([0.3,0.5,0.6,0.8]);return T.q('Una roda de '+n(D)+' m de diàmetre gira a '+w+' rad/s. La velocitat lineal és:',w*D/2,[w*D,w/D,w*D/4],'m/s')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var M=p([20,40,80,150]),nr=p([500,1000,1450,3000]),P=M*2*PI*nr/60;return T.q('Un eix transmet '+M+' N·m a '+nr+' min⁻¹. La potència és:',P,[M*nr,M*nr/60,P/1000],'W')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var M1=p([10,15,20,30]),k=p([5,10,20,30]),e=p([0.8,0.85,0.9]);return T.q('Un reductor 1:'+k+' amb rendiment '+n(e)+' rep '+M1+' N·m. El parell de sortida és:',M1*k*e,[M1*k,M1*k/e,M1/k*e],'N·m')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var m=p([800,1000,1200,1500]),v=p([10,15,20,25]),Ec=0.5*m*v*v;return T.q('Energia cinètica d\'un vehicle de '+m+' kg a '+v+' m/s:',Ec/1000,[m*v*v/1000,0.5*m*v/1000,Ec/1000/2],'kJ')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var m=p([80,100,120,1000]),a=p([3,5,8,10]),F=m*g*Math.sin(a*PI/180);return T.q('Força per pujar a velocitat constant un vehicle de '+m+' kg per una pendent de '+a+'° (sense fregaments):',F,[m*g*Math.cos(a*PI/180),m*g,m*g*Math.tan(a*PI/180)*2],'N')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=p([12,24,36,48]),C=p([7,10,12,20]);return T.q('Energia d\'una bateria de '+U+' V i '+C+' A·h:',U*C,[U/C,U+C,U*C*3.6],'W·h')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var E=p([360,480,720,1000]),P=p([120,180,240,250]);return T.q('Una bateria de '+E+' W·h alimenta un motor que consumeix '+P+' W. Quant dura?',E/P,[P/E,E/P*60,E*P/1000],'h')}
 ]};
 })();

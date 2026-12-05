@@ -84,6 +84,16 @@ test:[
  ['Per limitar el corrent d\'arrencada d\'un motor de c.c. es fa servir…',['un reòstat d\'arrencada en sèrie amb l\'induït','un condensador en paral·lel','un transformador','més tensió'],0],
  ['La potència útil d\'un motor que dona 30 N·m a 1000 min⁻¹ és aproximadament:',['3,14 kW','30 kW','1,59 kW','314 W'],0],
  ['L\'inductor d\'un motor de c.c. està a…',['l\'estator','el rotor','el col·lector','les escombretes'],0],
- ['Un motor que absorbeix 5 kW i té η = 0,8 perd:',['1 kW','4 kW','0,8 kW','6,25 kW'],0]
+ ['Un motor que absorbeix 5 kW i té η = 0,8 perd:',['1 kW','4 kW','0,8 kW','6,25 kW'],0],
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=p([24,48,110,220]),Ri=p([0.2,0.4,0.5,1]),I=p([5,8,10,20]),e=U-Ri*I;return T.q('Motor de c.c.: U = '+U+' V, Rᵢ = '+n(Ri)+' Ω, I = '+I+' A. La fcem és:',e,[U+Ri*I,U-Ri*I*I,U/Ri],'V')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=p([48,110,230]),Ri=p([0.3,0.5,0.8]),I=p([6,10,15]),e=U-Ri*I;return T.q('Motor de c.c. sense pèrdues mecàniques: U = '+U+' V, Rᵢ = '+n(Ri)+' Ω, I = '+I+' A. La potència útil és:',e*I,[U*I,Ri*I*I,U*I+Ri*I*I],'W')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var Pa=p([1500,2400,3000,5000]),Pu=Pa*p([0.75,0.8,0.85,0.9]);return T.q('Un motor absorbeix '+Pa+' W i en dona '+f(Pu)+' W útils. El rendiment és:',Pu/Pa*100,[Pa/Pu*100,(Pa-Pu)/Pa*100,Pu/Pa],'%')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var P=p([750,1500,2200,4000]),nr=p([960,1440,1450,2880]),w=2*PI*nr/60;return T.q('Un motor de '+P+' W gira a '+nr+' min⁻¹. El parell útil és:',P/w,[P/nr,P*w,P*60/nr],'N·m')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var pol=p([2,4,6,8]),fr=p([50,60]),ns=60*fr/(pol/2);return T.q('Velocitat de sincronisme d\'un motor de '+pol+' pols a '+fr+' Hz:',ns,[60*fr/pol,ns*2,fr*pol],'min⁻¹')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var pol=p([2,4,6]),ns=3000/(pol/2),s=p([0.02,0.03,0.04,0.05]),nr=Math.round(ns*(1-s));return T.q('Un motor asíncron de '+pol+' pols a 50 Hz gira a '+nr+' min⁻¹. El lliscament és:',(ns-nr)/ns*100,[(ns-nr)/nr*100,nr/ns*100,(ns-nr)],'%')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=p([110,200,230]),Ri=p([0.25,0.4,0.5,1]);return T.q('Motor de c.c. amb U = '+U+' V i Rᵢ = '+n(Ri)+' Ω. El corrent d\'arrencada directa és:',U/Ri,[U*Ri,U/Ri/10,U],'A')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=400,I=p([8,10,12,16]),c=p([0.8,0.82,0.85]),P=Math.sqrt(3)*U*I*c;return T.q('Potència absorbida per un motor trifàsic: 400 V, '+I+' A, cos φ = '+n(c)+':',P,[U*I*c,3*U*I*c,Math.sqrt(3)*U*I],'W')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=p([110,220,230]),Rx=p([55,110,115,220]),I=p([12,20,25]),Ix=U/Rx;return T.q('Motor derivació: U = '+U+' V, R_exc = '+Rx+' Ω, I línia = '+I+' A. El corrent de l\'induït és:',I-Ix,[I+Ix,Ix,I],'A')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=230,Ri=0.4,I1=p([20,25,30]),I2=p([10,12,15]),n1=p([1400,1450,1500]),e1=U-Ri*I1,e2=U-Ri*I2;return T.q('Motor d\'excitació independent (flux constant) a '+n1+' min⁻¹ amb ε\' = '+f(e1)+' V. Si ε\' passa a '+f(e2)+' V, gira a:',n1*e2/e1,[n1*e1/e2,n1,n1*I2/I1],'min⁻¹')}
 ]};
 })();

@@ -89,7 +89,17 @@ var BANK=[
 ['En un circuit purament resistiu de c.a., el factor de potència és:',['1','0','0,5','depèn de la freqüència'],0],
 ['La reactància inductiva XL = 2·π·f·L, si augmenta la freqüència…',['augmenta','disminueix','no canvia','es fa zero'],0],
 ['La potència aparent es mesura en…',['VA','W','var','J'],0],
-['Per compensar el factor de potència d\'una instal·lació inductiva s\'afegeixen…',['condensadors en paral·lel','bobines en sèrie','resistències en sèrie','transformadors'],0]
+['Per compensar el factor de potència d\'una instal·lació inductiva s\'afegeixen…',['condensadors en paral·lel','bobines en sèrie','resistències en sèrie','transformadors'],0],
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var f0=p([50,60]),L=p([0.05,0.1,0.2,0.3]),X=2*PI*f0*L;return T.q('Reactància d\'una bobina de '+n(L)+' H a '+f0+' Hz:',X,[f0*L,1/X,2*PI*L],'Ω')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var f0=p([50,60]),C=p([10,22,47,100]),X=1/(2*PI*f0*C*1e-6);return T.q('Reactància d\'un condensador de '+C+' µF a '+f0+' Hz:',X,[2*PI*f0*C*1e-6,1/(2*PI*f0*C),X/10],'Ω')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var R=p([6,8,12,30]),X=p([8,6,16,40]),Z=Math.hypot(R,X);return T.q('Impedància d\'un circuit RL sèrie amb R = '+R+' Ω i X_L = '+X+' Ω:',Z,[R+X,Math.abs(X-R),R*X/(R+X)],'Ω')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=p([120,230]),Z=p([20,23,46,50]);return T.q('Un circuit de '+Z+' Ω d\'impedància connectat a '+U+' V. Intensitat eficaç:',U/Z,[U*Z,U/Z*Math.SQRT2,Z/U],'A')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var R=p([30,40,60,80]),X=p([40,30,80,60]),Z=Math.hypot(R,X);return T.q('Factor de potència d\'un circuit amb R = '+R+' Ω i X = '+X+' Ω:',R/Z,[X/Z,R/X,Z/R])},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=230,I=p([2,4,5,10]),c=p([0.6,0.8,0.85,0.9]);return T.q('Potència activa: 230 V, '+I+' A, cos φ = '+n(c)+':',U*I*c,[U*I,U*I/c,U*I*Math.sqrt(1-c*c)],'W')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=230,I=p([3,4,6,8]);return T.q('Potència aparent d\'un circuit de 230 V i '+I+' A:',U*I,[U/I,U*I*0.8,U*I/1000],'VA')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=230,I=p([4,5,10]),c=p([0.6,0.8]),Q=U*I*Math.sqrt(1-c*c);return T.q('Potència reactiva: 230 V, '+I+' A, cos φ = '+n(c)+':',Q,[U*I*c,U*I,U*I/c],'var')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var L=p([0.1,0.15,0.2]),C=p([22,47,100]),f0=1/(2*PI*Math.sqrt(L*C*1e-6));return T.q('Freqüència de ressonància amb L = '+n(L)+' H i C = '+C+' µF:',f0,[1/Math.sqrt(L*C*1e-6),2*PI*Math.sqrt(L*C*1e-6),f0*2*PI],'Hz')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var Im=p([2,5,10,14.14]);return T.q('Un corrent sinusoïdal té un valor màxim de '+n(Im)+' A. El valor eficaç és:',Im/Math.SQRT2,[Im*Math.SQRT2,Im/2,Im*0.9],'A')}
 ];
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var cur=null;
@@ -99,7 +109,7 @@ function pick8(bank){var key='tq_'+location.pathname,st;try{st=JSON.parse(sessio
  while(sel.length<8){var cand=st.pool.filter(fresh);if(!cand.length){var all=[];for(var i=0;i<bank.length;i++)if(fresh(i))all.push(i);if(!all.length){for(var k=0;k<bank.length;k++)if(sel.indexOf(k)<0)all.push(k)}if(!all.length)break;st.pool=shuffle(all);continue}
   var x=cand[0];st.pool.splice(st.pool.indexOf(x),1);sel.push(x)}
  st.last=sel;try{sessionStorage.setItem(key,JSON.stringify(st))}catch(e){}return sel.map(function(i){return bank[i]})}
-function newTest(){var qs=pick8(BANK).map(function(q){return {q:q[0],o:shuffle(q[1].map(function(t,i){return {t:t,c:i===q[2]}}))}});cur=qs;
+function newTest(){var qs=pick8(BANK).map(function(q){return typeof q==='function'?q():q}).map(function(q){return {q:q[0],o:shuffle(q[1].map(function(t,i){return {t:t,c:i===q[2]}}))}});cur=qs;
  var h='';qs.forEach(function(q,i){h+='<div class="q"><b>'+(i+1)+'.</b> '+q.q;q.o.forEach(function(o,j){h+='<label><input type="radio" name="tq'+i+'" value="'+j+'"> '+String.fromCharCode(97+j)+') '+o.t+'</label>'});h+='<div id="tf'+i+'"></div></div>'});
  h+='<button class="btn" id="btnCorr">Corregeix</button><div id="tRes" class="card" hidden></div>';$('testOut').innerHTML=h;$('btnCorr').onclick=corr}
 function markQ(i,q,s){document.querySelectorAll('input[name=tq'+i+']').forEach(function(inp,j){var l=inp.parentNode,old=l.querySelector('.mk');if(old)old.remove();l.classList.remove('opt-ok','opt-bad');

@@ -86,6 +86,16 @@ test:[
  ['Quin instrument té millor apreciació?',['El micròmetre (0,01 mm)','El peu de rei (0,05 mm)','El regle (1 mm)','La cinta mètrica'],0],
  ['La precisió d\'un aparell de mesura indica…',['que les mesures repetides donen valors molt semblants','que la mesura és igual al valor real','la mida màxima que pot mesurar','el preu de l\'aparell'],0],
  ['Quin procés és de mecanització per arrencament de material?',['El tornejat','L\'extrusió','La forja','La injecció'],0],
- ['Un forat de 30,000 a 30,021 mm i un eix de 29,980 a 29,993 mm formen un ajustatge…',['amb joc','amb serratge','indeterminat','impossible'],0]
+ ['Un forat de 30,000 a 30,021 mm i un eix de 29,980 a 29,993 mm formen un ajustatge…',['amb joc','amb serratge','indeterminat','impossible'],0],
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var F=p([10,15,20,30,40]),d=p([8,10,12,14]),S=PI*d*d/4;return T.q('Una proveta de '+d+' mm de diàmetre rep '+F+' kN. La tensió és:',F*1000/S,[F*1000/(PI*d*d),F/S,F*1000/(d*d)],'MPa')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var L0=p([40,50,60,100]),dL=p([0.03,0.05,0.08,0.12]);return T.q('Una proveta de '+L0+' mm s\'allarga '+n(dL)+' mm. La deformació unitària és:',dL/L0,[L0/dL,dL*L0,dL/L0*100])},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var s=p([100,150,200,250]),e=p([0.0005,0.001,0.0012,0.0015]);return T.q('A la zona elàstica, σ = '+s+' MPa i ε = '+n(e)+'. El mòdul d\'elasticitat és:',s/e/1000,[s*e,s/e,e/s],'GPa')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var L0=p([40,50,60,80]),A=p([15,20,25,30]),Lf=L0*(1+A/100);return T.q('Una proveta de '+L0+' mm mesura '+n(+Lf.toFixed(1))+' mm després de trencar-se. L\'allargament a la ruptura és:',A,[(Lf-L0),Lf/L0*100,A/100],'%')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var se=p([235,275,355,420]),k=p([1.5,2,2.5,3]);return T.q('Tensió admissible d\'un acer de σₑ = '+se+' MPa amb coeficient de seguretat '+n(k)+':',se/k,[se*k,se-k,se/k/2],'MPa')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var m=p([15,20,25,30]),h0=p([1,1.2,1.5]),h1=p([0.3,0.4,0.6]);return T.q('Pèndol de Charpy de '+m+' kg: cau de '+n(h0)+' m i puja fins a '+n(h1)+' m. Energia absorbida:',m*g*(h0-h1),[m*(h0-h1),m*g*h0,m*g*(h0+h1)],'J')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var E=p([80,120,160,240]);return T.q('Una proveta Charpy de 80 mm² absorbeix '+E+' J. La resiliència és:',E/80,[E*80,E/80*100,80/E],'J/mm²')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var x0=p([20,25,40,50]),ea=p([0.02,0.03,0.05]);return T.q('Una peça de '+x0+',00 mm mesura '+n(+(x0+ea).toFixed(2))+' mm. L\'error relatiu és:',ea/x0*100,[ea*100,ea/x0,ea],'%')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var N=p([20,30,40,50]),ds=p([0.021,0.025,0.03,0.039]),di=p([0,-0.009,-0.016]);return T.q('Tolerància de la cota Ø '+N+' '+(ds>0?'+':'')+n(ds)+' / '+n(di)+' mm:',ds-di,[ds+di,N+ds,ds],'mm')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var D=p([30,40,50,80]),nr=p([400,600,800,1200]);return T.q('Velocitat de tall en un torn: peça de '+D+' mm a '+nr+' min⁻¹:',PI*D*nr/1000,[D*nr/1000,PI*D*nr,PI*D*nr/60000],'m/min')}
 ]};
 })();

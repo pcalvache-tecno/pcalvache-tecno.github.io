@@ -123,7 +123,17 @@ var BANK=[
 ['Dues resistències de 6 Ω en paral·lel equivalen a:',['3 Ω','12 Ω','6 Ω','36 Ω'],0],
 ['Un voltímetre ideal es connecta…',['en paral·lel i té resistència infinita','en sèrie i té resistència nul·la','en sèrie i té resistència infinita','en paral·lel i té resistència nul·la'],0],
 ['Si es duplica la longitud d\'un cable, la seva resistència…',['es duplica','es redueix a la meitat','no canvia','es quadruplica'],0],
-['Un aparell de 1000 W funciona 30 min. Consumeix:',['0,5 kWh','30 kWh','2 kWh','500 kWh'],0]
+['Un aparell de 1000 W funciona 30 min. Consumeix:',['0,5 kWh','30 kWh','2 kWh','500 kWh'],0],
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=p([6,9,12,24,230]),R=p([10,20,47,100,220]);return T.q('Una resistència de '+R+' Ω connectada a '+U+' V. Intensitat:',U/R,[U*R,R/U,U/R*1000],'A')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var a=p([10,22,47]),b=p([15,33,68]),c=p([4.7,12,100]);return T.q('Resistència equivalent de '+a+' Ω, '+b+' Ω i '+n(c)+' Ω en sèrie:',a+b+c,[1/(1/a+1/b+1/c),(a+b+c)/3,a*b*c/(a+b+c)],'Ω')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var a=p([6,10,12,20,30]),b=p([3,15,20,40,60]);return T.q('Resistència equivalent de '+a+' Ω i '+b+' Ω en paral·lel:',1/(1/a+1/b),[a+b,(a+b)/2,1/a+1/b],'Ω')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=p([12,24,230]),R=p([6,12,23,46,100]);return T.q('Potència que dissipa una resistència de '+R+' Ω a '+U+' V:',U*U/R,[U*R,U/R,U*U*R],'W')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var P=p([1000,1500,2000,2500]),h=p([2,3,5]),pr=p([0.15,0.2]);return T.q('Un radiador de '+P+' W funciona '+h+' h a '+n(pr)+' €/kWh. Cost:',P/1000*h*pr,[P*h*pr,P/1000*h,P*h*pr/100],'€')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var rho=p([0.0172,0.028]),L=p([10,25,50,100]),S=p([1.5,2.5,4]);return T.q('Resistència d\'un fil de '+L+' m i '+n(S)+' mm² (ρ = '+n(rho)+' Ω·mm²/m):',rho*L/S,[rho*S/L,L/(rho*S),rho*L*S],'Ω')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var E=p([6,9,12,24]),r=p([0.1,0.2,0.5,1]),I=p([1,2,3,4]);return T.q('Generador de fem '+E+' V i r = '+n(r)+' Ω que dona '+I+' A. Tensió als borns:',E-r*I,[E+r*I,E,r*I],'V')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var U=p([12,24,36]),a=p([10,20,30]),b=p([20,30,60]);return T.q('Divisor de tensió: '+U+' V sobre '+a+' Ω i '+b+' Ω en sèrie. Tensió a la de '+b+' Ω:',U*b/(a+b),[U*a/(a+b),U/2,U*b/a],'V')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var I=p([2,3,5,10]),R=p([5,10,20]),t=p([5,10,30]);return T.q('Calor per efecte Joule en una resistència de '+R+' Ω amb '+I+' A durant '+t+' min:',I*I*R*t*60/1000,[I*R*t*60/1000,I*I*R*t/1000,I*I*R*t*60],'kJ')},
+function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var P=p([2000,3000,3450,5000]),U=230,d=p([15,20,30]),e=p([0.03,0.05]),I=P/U,S=0.0172*2*d*I/(e*U);return T.q('Secció mínima de coure (ρ = 0,0172 Ω·mm²/m) per a '+P+' W a 230 V, a '+d+' m, amb una caiguda del '+(e*100)+' %:',S,[S/2,0.0172*d*I/(e*U)*4,S*U/100],'mm²')}
 ];
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var cur=null;
@@ -133,7 +143,7 @@ function pick8(bank){var key='tq_'+location.pathname,st;try{st=JSON.parse(sessio
  while(sel.length<8){var cand=st.pool.filter(fresh);if(!cand.length){var all=[];for(var i=0;i<bank.length;i++)if(fresh(i))all.push(i);if(!all.length){for(var k=0;k<bank.length;k++)if(sel.indexOf(k)<0)all.push(k)}if(!all.length)break;st.pool=shuffle(all);continue}
   var x=cand[0];st.pool.splice(st.pool.indexOf(x),1);sel.push(x)}
  st.last=sel;try{sessionStorage.setItem(key,JSON.stringify(st))}catch(e){}return sel.map(function(i){return bank[i]})}
-function newTest(){var qs=pick8(BANK).map(function(q){var o=q[1].map(function(t,i){return {t:t,c:i===q[2]}});return {q:q[0],o:shuffle(o)}});cur=qs;
+function newTest(){var qs=pick8(BANK).map(function(q){return typeof q==='function'?q():q}).map(function(q){var o=q[1].map(function(t,i){return {t:t,c:i===q[2]}});return {q:q[0],o:shuffle(o)}});cur=qs;
  var h='';qs.forEach(function(q,i){h+='<div class="q"><b>'+(i+1)+'.</b> '+q.q;q.o.forEach(function(o,j){h+='<label><input type="radio" name="tq'+i+'" value="'+j+'"> '+String.fromCharCode(97+j)+') '+o.t+'</label>'});h+='<div id="tf'+i+'"></div></div>'});
  h+='<button class="btn" id="btnCorr">Corregeix</button><div id="tRes" class="card" hidden></div>';$('testOut').innerHTML=h;$('btnCorr').onclick=corr}
 function markQ(i,q,s){document.querySelectorAll('input[name=tq'+i+']').forEach(function(inp,j){var l=inp.parentNode,old=l.querySelector('.mk');if(old)old.remove();l.classList.remove('opt-ok','opt-bad');

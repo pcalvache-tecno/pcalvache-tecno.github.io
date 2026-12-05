@@ -69,6 +69,15 @@ test:[
  ['Una estructura plana isostàtica té…',['tantes reaccions desconegudes com equacions d\'equilibri (3)','més reaccions que equacions','cap reacció','només reaccions verticals'],0],
  ['Una força de 60 N forma 60° amb l\'horitzontal. La component horitzontal és:',['30 N','51,96 N','60 N','34,64 N'],0],
  ['Una palanca de primer grau té el punt de suport…',['entre la força i la resistència','a un extrem, amb la resistència al mig','a un extrem, amb la força al mig','fora de la palanca'],0],
- ['Un tirant de 20 mm² de secció suporta 5 kN. La tensió és:',['250 MPa','100 MPa','4 MPa','2,5 MPa'],0]
+ ['Un tirant de 20 mm² de secció suporta 5 kN. La tensió és:',['250 MPa','100 MPa','4 MPa','2,5 MPa'],0],
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var F=p([40,80,120,250]),d=p([0.2,0.3,0.5,0.8,1.2]);return T.q('Moment d\'una força de '+F+' N perpendicular a un braç de '+n(d)+' m:',F*d,[F/d,F+d,F*d*2],'N·m')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var F=p([50,100,150]),d=p([0.3,0.4,0.6]),a=p([30,45,60]),M=F*Math.sin(a*PI/180)*d;return T.q('Una força de '+F+' N forma '+a+'° amb un braç de '+n(d)+' m. El moment és:',M,[F*d,F*Math.cos(a*PI/180)*d,F*d/Math.sin(a*PI/180)],'N·m')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var L=p([4,5,6,8,10]),F=p([600,900,1200,2000]),a=p([1,1.5,2,3]),RB=F*a/L;return T.q('Biga de '+L+' m recolzada als extrems amb '+F+' N a '+n(a)+' m d\'A. La reacció a B és:',RB,[F-RB,F/2,F*L/a],'N')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var q=p([150,200,300,500]),Lq=p([2,3,4,5]);return T.q('Una càrrega distribuïda de '+q+' N/m sobre '+Lq+' m equival a una força de:',q*Lq,[q/Lq,q*Lq/2,q],'N')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var m=p([5,10,20,40]),a=p([30,40,45,60]),Tn=m*g/(2*Math.sin(a*PI/180));return T.q('Un objecte de '+m+' kg penja de dos cables simètrics a '+a+'° de l\'horitzontal. La tensió de cada cable és:',Tn,[m*g/2,m*g/(2*Math.cos(a*PI/180)),m*g/Math.sin(a*PI/180)],'N')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var F=p([50,80,120,200]),a=p([20,30,37,45,60]),Fx=F*Math.cos(a*PI/180);return T.q('Una força de '+F+' N forma '+a+'° amb l\'horitzontal. La component horitzontal és:',Fx,[F*Math.sin(a*PI/180),F/Math.cos(a*PI/180),F*a/90],'N')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var m=p([50,80,100,150]),a=p([0.3,0.4,0.5]),b=p([1.2,1.5,2]),F=m*g*a/b;return T.q('Palanca: una pedra de '+m+' kg a '+n(a)+' m del suport. Força per aixecar-la a '+n(b)+' m de l\'altre costat:',F,[m*g*b/a,m*a/b,m*g],'N')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var m=p([20,40,60,80]),mu=p([0.2,0.3,0.4,0.5]);return T.q('Força de fregament màxima d\'un cos de '+m+' kg sobre un terra horitzontal amb μ = '+n(mu)+':',mu*m*g,[mu*m,m*g/mu,m*g],'N')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var F=p([5,10,20,30]),d=p([4,6,8,10]),S=PI*d*d/4;return T.q('Un cable de '+d+' mm de diàmetre suporta '+F+' kN. La tensió normal és:',F*1000/S,[F*1000/(PI*d*d),F/S,F*1000/(d*d)],'MPa')}
 ]};
 })();

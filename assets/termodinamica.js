@@ -76,6 +76,18 @@ test:[
  ['En una transformació isotèrmica d\'un gas ideal…',['ΔU = 0 i Q = W','W = 0','Q = 0','la pressió és constant'],0],
  ['El cicle teòric d\'un motor de gasolina és el…',['cicle Otto','cicle Diesel','cicle de Carnot','cicle frigorífic'],0],
  ['Una bomba de calor amb COP = 4 que consumeix 2 kW aporta:',['8 kW de calor','2 kW de calor','0,5 kW de calor','6 kW de calor'],0],
- ['Un motor de quatre temps fa un cicle cada…',['dues voltes del cigonyal','una volta del cigonyal','quatre voltes del cigonyal','mitja volta'],0]
+ ['Un motor de quatre temps fa un cicle cada…',['dues voltes del cigonyal','una volta del cigonyal','quatre voltes del cigonyal','mitja volta'],0],
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var t1=p([300,400,450,500,600]),t2=p([20,25,30,40]),e=1-(t2+273.15)/(t1+273.15);return T.q('Rendiment de Carnot entre '+t1+' °C i '+t2+' °C:',e*100,[(1-t2/t1)*100,(t2+273.15)/(t1+273.15)*100,e*50],'%')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var ti=p([-20,-18,-10,2,4]),te=p([25,30,35]),T1=te+273.15,T2=ti+273.15,c=T2/(T1-T2);return T.q('COP de Carnot d\'un frigorífic entre '+ti+' °C (interior) i '+te+' °C (exterior):',c,[T1/(T1-T2),Math.abs(ti/(te-ti)),c/2])},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var ti=p([20,21,22]),te=p([-5,0,5,8]),T1=ti+273.15,T2=te+273.15,c=T1/(T1-T2);return T.q('COP de Carnot d\'una bomba de calor entre '+te+' °C (exterior) i '+ti+' °C (interior):',c,[T2/(T1-T2),ti/(ti-te),c/2])},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var m=p([0.5,1,2,5,10]),dT=p([20,30,45,60,80]),Q=m*4180*dT;return T.q('Calor per escalfar '+n(m)+' kg d\'aigua '+dT+' °C (c = 4180 J/(kg·K)):',Q/1000,[Q,m*4.18*dT/1000,Q/1000*2],'kJ')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var Q1=p([1200,2000,2500,4000,5000]),W=Q1*p([0.2,0.25,0.3,0.35]);return T.q('Un motor rep '+Q1+' J i fa '+f(W)+' J de treball. El rendiment és:',W/Q1*100,[Q1/W*100,(Q1-W)/Q1*100,W/(Q1-W)*100],'%')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var Q1=p([1500,2400,3600,5000]),e=p([0.22,0.28,0.32,0.4]),W=Q1*e;return T.q('Un motor amb rendiment '+n(e)+' rep '+Q1+' J. Quina calor cedeix al focus fred?',Q1-W,[W,Q1+W,Q1*(1+e)],'J')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var b=p([1,2,3,5]),V1=p([2,3,4]),V2=V1+p([2,3,5,6]),W=b*1e5*(V2-V1)/1000;return T.q('Un gas s\'expandeix a '+b+' bar de '+V1+' L a '+V2+' L. El treball és:',W,[b*(V2-V1),b*1e5*(V2-V1),W*10],'J')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var Q=p([800,1200,1500,2000]),W=p([300,400,500,600]);return T.q('Un gas rep '+Q+' J de calor i fa '+W+' J de treball. ΔU val:',Q-W,[Q+W,W-Q,Q],'J')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var z=p([2,3,4,6]),D=p([70,75,80,86]),L=p([70,80,86,90]),V=z*PI*Math.pow(D/10,2)/4*(L/10);return T.q('Cilindrada total d\'un motor de '+z+' cilindres, '+D+' mm de diàmetre i '+L+' mm de cursa:',V,[V/z,z*PI*Math.pow(D/10,2)*(L/10),V*10],'cm³')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var Vu=p([300,400,450,500]),Vc=p([40,45,50,55]);return T.q('Un cilindre té una cilindrada unitària de '+Vu+' cm³ i una cambra de combustió de '+Vc+' cm³. La relació de compressió és:',(Vu+Vc)/Vc,[Vu/Vc,(Vu+Vc)/Vu,(Vu-Vc)/Vc])},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var M=p([120,150,200,250]),nr=p([2000,2500,3000,4000]),P=M*2*PI*nr/60;return T.q('Un motor dona '+M+' N·m a '+nr+' min⁻¹. La potència és:',P/1000,[M*nr/1000,M*nr/60/1000,P/1000*60],'kW')},
+ function(){var T=TQ,p=T.pick,f=T.f4,n=T.n,PI=Math.PI,g=9.81;var m=p([2,5,10,20]),pc=p([42,43,44,46]),Q=m*pc;return T.q('Energia que allibera la combustió de '+m+' kg d\'un combustible de '+pc+' MJ/kg:',Q,[pc/m,Q*1000,m+pc],'MJ')}
 ]};
 })();
