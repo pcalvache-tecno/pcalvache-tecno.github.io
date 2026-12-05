@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador de les lleis de Kirchhoff</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#5d6877;--line:#d9dee6;--acc:#215f89;--wire:#37414f;--gen:#1a8a4a;--rec:#c2410c;--ok:#1a8a4a;--bad:#c62828;--dot:#f5a524;--soft:#eef3fb}
-@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e8ecf1;--mute:#98a3b3;--line:#2c3542;--acc:#6fb3e0;--wire:#b9c3d1;--gen:#4cc88a;--rec:#ff9a62;--ok:#4cc88a;--bad:#ff7b72;--dot:#ffc24d;--soft:#202938}}
+:root{--bg:#f7f7f7;--card:#ffffff;--ink:#232323;--mute:#676767;--line:#dedede;--acc:#222222;--wire:#404040;--gen:#6e6e6e;--rec:#595959;--ok:#6e6e6e;--bad:#4a4a4a;--dot:#8a8a8a;--soft:#f3f3f3}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--card:#202020;--ink:#ececec;--mute:#a2a2a2;--line:#343434;--acc:#dddddd;--wire:#c2c2c2;--gen:#a9a9a9;--rec:#ababab;--ok:#a9a9a9;--bad:#969696;--dot:#bbbbbb;--soft:#282828}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.bar{background:#111;color:#fff}
+.bar{background:#111111;color:#ffffff}
 .bar div{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
-.bar a{color:#fff;text-decoration:none;font-size:.95rem}.bar a:first-child{font-weight:700;margin-right:auto}.bar a:hover{text-decoration:underline}
+.bar a{color:#ffffff;text-decoration:none;font-size:.95rem}.bar a:first-child{font-weight:700;margin-right:auto}.bar a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -23,7 +23,7 @@ header h1{margin:0;font-size:1.5rem}
 header p{margin:4px 0 0;color:var(--mute);font-size:.95rem}
 .tabs{display:flex;gap:8px;max-width:1100px;margin:10px auto 0;padding:0 20px}
 .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
-.tab[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#ffffff}
 main{max-width:1100px;margin:12px auto 40px;padding:0 20px;display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .card h2{margin:0 0 8px;font-size:1.05rem}
@@ -45,8 +45,8 @@ svg#c{width:100%;height:auto;display:block}
     <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap"><button class="tab" id="vEsq" aria-pressed="true">Esquema</button><button class="tab" id="v3d" aria-pressed="false">Vista 3D</button></div>
     <svg id="c" viewBox="0 40 760 345" role="img" aria-label="Circuit amb dues fonts i tres resistències"></svg>
     <div id="v3w" hidden><div id="v3c" style="height:440px;border-radius:10px;overflow:hidden;background:var(--soft);touch-action:none"></div><p id="v3msg" style="margin:6px 0 0;color:var(--bad);font-size:.9rem"></p>
-    <p style="margin:6px 0 0;color:var(--mute);font-size:.88rem">Arrossega per girar la taula, roda o pessiga per apropar-te. Les fletxes blaves són els sentits que triem; les esferes grogues, el corrent real (si va al revés, la intensitat és negativa). Resistències amb les seves bandes de color, piles amb el pol + en vermell.</p></div>
-    <p id="legend2d" style="margin:6px 0 0;color:var(--mute);font-size:.88rem">Fletxes discontínues: sentits que triem (I₁ i I₂ pugen per les fonts, I₃ baixa per R₃). Punts grocs: sentit real del corrent; com més ràpids, més intensitat. Si una intensitat surt negativa, el sentit real és el contrari del dibuixat.</p>
+    <p style="margin:6px 0 0;color:var(--mute);font-size:.88rem">Arrossega per girar la taula, roda o pessiga per apropar-te. Les fletxes blaves són els sentits que triem; les esferes grises, el corrent real (si va al revés, la intensitat és negativa). Resistències amb les seves bandes de color, piles amb el pol + en vermell.</p></div>
+    <p id="legend2d" style="margin:6px 0 0;color:var(--mute);font-size:.88rem">Fletxes discontínues: sentits que triem (I₁ i I₂ pugen per les fonts, I₃ baixa per R₃). Punts grisos: sentit real del corrent; com més ràpids, més intensitat. Si una intensitat surt negativa, el sentit real és el contrari del dibuixat.</p>
   </section>
   <div class="row2">
     <section class="card" id="ctrl">
@@ -246,32 +246,32 @@ function init3d(){
  var sh=dl.shadow.camera;sh.left=-9;sh.right=9;sh.top=7;sh.bottom=-7;sc.add(dl);
  function W3(p){return new T.Vector3((p[0]-380)/50,0,(p[1]-210)/50)}
  function M(c,o){return new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o||{}))}
- var bd=new T.Mesh(new T.BoxGeometry(13.4,.4,8.4),M(0xb08a5a,{roughness:.85}));bd.position.y=-.2;bd.receiveShadow=true;sc.add(bd);
- var mat=new T.Mesh(new T.BoxGeometry(12.6,.04,7.6),M(0x2f6b4f,{roughness:.9}));mat.position.y=.02;mat.receiveShadow=true;sc.add(mat);
- var YW=.26,wm=M(0xcfd5dc,{metalness:.6,roughness:.35});
+ var bd=new T.Mesh(new T.BoxGeometry(13.4,.4,8.4),M(0xcfcfcf,{roughness:.85}));bd.position.y=-.2;bd.receiveShadow=true;sc.add(bd);
+ var mat=new T.Mesh(new T.BoxGeometry(12.6,.04,7.6),M(0xeeeeee,{roughness:.9}));mat.position.y=.02;mat.receiveShadow=true;sc.add(mat);
+ var YW=.26,wm=M(0xd4d4d4,{metalness:.6,roughness:.35});
  function cyl(a,b,r,m){var d=new T.Vector3().subVectors(b,a),L=d.length(),c=new T.Mesh(new T.CylinderGeometry(r,r,L,14),m);c.position.copy(a).add(b).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());c.castShadow=true;sc.add(c);return c}
  function wp(x,y){var v=W3([x,y]);v.y=YW;return v}
  var corners=[[X1,YB],[X1,YT],[X3,YT],[X3,YB],[X1,YB]];
  for(var i=1;i<corners.length;i++)cyl(wp(corners[i-1][0],corners[i-1][1]),wp(corners[i][0],corners[i][1]),.07,wm);
  cyl(wp(X2,YT),wp(X2,YB),.07,wm);
  [[X1,YB],[X1,YT],[X3,YT],[X3,YB]].forEach(function(p){var s=new T.Mesh(new T.SphereGeometry(.09,12,10),wm);s.position.copy(wp(p[0],p[1]));sc.add(s)});
- [[X2,YT],[X2,YB]].forEach(function(p){var s=new T.Mesh(new T.SphereGeometry(.17,16,12),M(0x37414f));s.position.copy(wp(p[0],p[1]));s.castShadow=true;sc.add(s)});
- var bandC=[0x7a3e12,0x111111,0xd23b2b,0xd4af37];
- function resistor(x,y,len){var g=new T.Group(),body=new T.Mesh(new T.CylinderGeometry(.24,.24,len,20),M(0xdcc9a0));body.castShadow=true;g.add(body);
+ [[X2,YT],[X2,YB]].forEach(function(p){var s=new T.Mesh(new T.SphereGeometry(.17,16,12),M(0x404040));s.position.copy(wp(p[0],p[1]));s.castShadow=true;sc.add(s)});
+ var bandC=[0x484848,0x111111,0xf2f2f2,0xaeaeae];
+ function resistor(x,y,len){var g=new T.Group(),body=new T.Mesh(new T.CylinderGeometry(.24,.24,len,20),M(0xcacaca));body.castShadow=true;g.add(body);
   for(var k=0;k<4;k++){var b=new T.Mesh(new T.CylinderGeometry(.252,.252,.09,20),M(bandC[k]));b.position.y=-len*.32+k*len*.16;g.add(b)}
   g.rotation.x=Math.PI/2;g.position.copy(W3([x,y]));g.position.y=YW;sc.add(g)}
  resistor(X1,170,1.4);resistor(X3,170,1.4);resistor(X2,210,1.8);
- function battery(x,y){var g=new T.Group(),b=new T.Mesh(new T.CylinderGeometry(.34,.34,1.1,24),M(0x1d4e89));b.castShadow=true;g.add(b);
-  var plus=new T.Mesh(new T.CylinderGeometry(.35,.35,.28,24),M(0xd23b2b));plus.position.y=-.5;g.add(plus);
+ function battery(x,y){var g=new T.Group(),b=new T.Mesh(new T.CylinderGeometry(.34,.34,1.1,24),M(0x484848));b.castShadow=true;g.add(b);
+  var plus=new T.Mesh(new T.CylinderGeometry(.35,.35,.28,24),M(0xf2f2f2));plus.position.y=-.5;g.add(plus);
   var nub=new T.Mesh(new T.CylinderGeometry(.12,.12,.16,16),wm);nub.position.y=-.64;g.add(nub);
-  var minus=new T.Mesh(new T.CylinderGeometry(.35,.35,.08,24),M(0x222831));minus.position.y=.55;g.add(minus);
+  var minus=new T.Mesh(new T.CylinderGeometry(.35,.35,.08,24),M(0x272727));minus.position.y=.55;g.add(minus);
   g.rotation.x=Math.PI/2;g.position.copy(W3([x,y]));g.position.y=YW+.08;sc.add(g)}
  battery(X1,275);battery(X3,275);
- function cone(x,y,dir){var c=new T.Mesh(new T.ConeGeometry(.16,.5,16),M(0x215f89,{emissive:0x153a55}));c.rotation.x=dir*Math.PI/2;c.position.copy(W3([x,y]));c.position.y=.95;sc.add(c);
-  var s=new T.Mesh(new T.CylinderGeometry(.04,.04,.7,8),M(0x215f89));s.rotation.x=Math.PI/2;s.position.copy(c.position);s.position.z-=dir*.55;sc.add(s)}
+ function cone(x,y,dir){var c=new T.Mesh(new T.ConeGeometry(.16,.5,16),M(0x222222,{emissive:0x111111}));c.rotation.x=dir*Math.PI/2;c.position.copy(W3([x,y]));c.position.y=.95;sc.add(c);
+  var s=new T.Mesh(new T.CylinderGeometry(.04,.04,.7,8),M(0x222222));s.rotation.x=Math.PI/2;s.position.copy(c.position);s.position.z-=dir*.55;sc.add(s)}
  cone(X1+30,150,-1);cone(X3-30,150,-1);cone(X2+34,250,1);
  function label(){var cv=document.createElement('canvas');cv.width=320;cv.height=96;var tx=new T.CanvasTexture(cv),sp=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,depthTest:false}));sp.scale.set(2.0,.6,1);sp.renderOrder=5;sc.add(sp);
-  sp.userData={cv:cv,tx:tx,t:null,col:'#1c2430'};return sp}
+  sp.userData={cv:cv,tx:tx,t:null,col:'#232323'};return sp}
  function setL(sp,t,col){if(sp.userData.t===t+col)return;sp.userData.t=t+col;var c=sp.userData.cv.getContext('2d');c.clearRect(0,0,320,96);
   if(!t){sp.userData.tx.needsUpdate=true;return}
   c.fillStyle='rgba(255,255,255,.92)';c.strokeStyle=col;c.lineWidth=3;var r=14,w=312,h=72,x=4,y=12;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fill();c.stroke();
@@ -280,9 +280,9 @@ function init3d(){
  function put(sp,p,y){var v=W3(p);sp.position.set(v.x,y,v.z)}
  put(L.e1,[X1-50,285],.9);put(L.e2,[X3+50,285],.9);put(L.r1,[X1-75,170],.9);put(L.r2,[X3+75,170],.9);put(L.r3,[X2+80,185],.9);
  put(L.i1,[X1+88,150],.9);put(L.i2,[X3-88,150],.9);put(L.i3,[X2+88,265],.9);put(L.u,[X2-90,110],.9);
- var dm=new T.MeshBasicMaterial({color:0xf5a524}),d3=PL.map(function(pl,k){var n=Math.round(pl.L/34),a=[];for(var i=0;i<n;i++){var m=new T.Mesh(new T.SphereGeometry(.105,10,8),dm);sc.add(m);a.push({o:i*pl.L/n,m:m})}return a});
- V3.sync=function(){setL(L.e1,lE1.textContent,'#1a8a4a');setL(L.e2,lE2.textContent,'#1a8a4a');setL(L.r1,lR1.textContent,'#1c2430');setL(L.r2,lR2.textContent,'#1c2430');setL(L.r3,lR3.textContent,'#1c2430');
-  setL(L.i1,lI1.textContent,'#215f89');setL(L.i2,lI2.textContent,'#215f89');setL(L.i3,lI3.textContent,'#215f89');setL(L.u,lU.textContent,'#5d6877')};
+ var dm=new T.MeshBasicMaterial({color:0x333333}),d3=PL.map(function(pl,k){var n=Math.round(pl.L/34),a=[];for(var i=0;i<n;i++){var m=new T.Mesh(new T.SphereGeometry(.105,10,8),dm);sc.add(m);a.push({o:i*pl.L/n,m:m})}return a});
+ V3.sync=function(){setL(L.e1,lE1.textContent,'#6e6e6e');setL(L.e2,lE2.textContent,'#6e6e6e');setL(L.r1,lR1.textContent,'#232323');setL(L.r2,lR2.textContent,'#232323');setL(L.r3,lR3.textContent,'#232323');
+  setL(L.i1,lI1.textContent,'#222222');setL(L.i2,lI2.textContent,'#222222');setL(L.i3,lI3.textContent,'#222222');setL(L.u,lU.textContent,'#676767')};
  V3.render=function(){PL.forEach(function(pl,k){d3[k].forEach(function(d){var p=at(pl,d.o+phase[k]),v=W3(p);d.m.position.set(v.x,YW,v.z)})});ctl.update();rd.render(sc,cam)};
  V3.resize=function(){var w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
  window.addEventListener('resize',V3.resize);
