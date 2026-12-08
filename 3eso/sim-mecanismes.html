@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador d'engranatges i bicicleta · 3r ESO</title>
+<link rel="stylesheet" href="../assets/estil.css?v=3">
+<style>
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.row2{grid-template-columns:minmax(0,1fr)}}
+svg.big{width:100%;max-width:780px;margin:0 auto;height:auto;display:block;color:var(--ink)}
+.meters{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top noprint"><div class="in">
+  <a class="brand" href="index.html">Tecnologia i Digitalització · 3r ESO</a>
+  <nav><a href="index.html">Inici</a><a href="index.html#simuladors" aria-current="page">Simuladors</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb noprint"><a href="../index.html">Tecnologia</a> / <a href="index.html">3r ESO</a> / Simulador d'engranatges i bicicleta</p>
+<div class="hero"><h1>Engranatges i bicicleta</h1>
+<p>Parell d'engranatges, tren d'engranatges simple i compost, cargol sense fi i transmissió per cadena d'una bicicleta. Tria les dents i les velocitats: veuràs com giren, en quin sentit i a quina velocitat. Cada configuració crea un exercici amb la resolució pas a pas.</p></div>
+
+<section class="card">
+ <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap">
+  <button class="tg" id="mG">Engranatges</button><button class="tg" id="mW">Cargol sense fi</button><button class="tg" id="mB">Bicicleta</button>
+  <span style="flex:1"></span><button class="tg" id="vEsq" aria-pressed="true">Esquema</button><button class="tg" id="v3d" aria-pressed="false">Vista 3D</button></div>
+ <svg id="sch" class="big" viewBox="0 0 780 340" role="img" aria-label="Esquema del mecanisme"></svg>
+ <div id="v3w" hidden><div id="v3c" style="height:400px;border-radius:10px;overflow:hidden;background:var(--soft);touch-action:none;margin-top:8px"></div><p id="v3msg" style="margin:6px 0 0;color:var(--bad);font-size:.9rem"></p><p style="margin:4px 0 0;color:var(--mute);font-size:.85rem">Arrossega per girar la vista i fes servir la roda del ratolí per apropar-te.</p></div>
+ <p style="margin:6px 0 0;color:var(--mute);font-size:.85rem">L'animació va més lenta que la realitat, però manté la proporció de velocitats entre les rodes.</p>
+</section>
+
+<div class="row2">
+<section class="card noprint"><h2 style="margin-top:0;font-size:1.05rem">Dades</h2>
+ <div id="form"></div>
+ <p id="warn" class="warn" hidden></p>
+ <p style="margin:6px 0 0;color:var(--mute);font-size:.85rem">π = 3,14. Pots escriure decimals amb coma.</p>
+</section>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Resultats</h2>
+ <div class="meters"><div class="meter"><small id="l1"></small><span id="v1"></span></div><div class="meter"><small id="l2"></small><span id="v2"></span></div></div>
+ <div id="tab" class="tablewrap" style="margin-top:10px"></div></section>
+</div>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Enunciat de l'exercici</h2><div id="enun"></div>
+<div class="noprint"><button class="btn sec" id="bCopy">Copia l'enunciat</button><button class="btn sec" id="bLink">Copia l'enllaç d'aquest exercici</button><button class="btn sec" id="bPrint">Imprimeix / desa en PDF</button></div><p id="msg" style="color:var(--mute);font-size:.88rem;margin:4px 0 0"></p></section>
+<section class="card"><h2 style="margin-top:0;font-size:1.05rem">Resolució pas a pas</h2><details class="sol" id="solBox"><summary>Mostra la resolució</summary><div id="sol"></div></details></section>
+<footer class="noprint">Simulador de la unitat <a href="mecanismes.html">Mecanismes</a>.<br>Web creada per <b>Paco Calvache</b>, professor de Tecnologia de l'INS Montserrat Roig, amb l'ajuda de Claude (IA).</footer>
+</main>
+<script src="../assets/bloc.js?v=3"></script>
+<script>
+{
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',U=window.U,f4=U.f4,nn=U.n,PS=U.pas,PI=Math.PI,PIc=3.14;
+const COL=['#215f89','#c0392b','#1e7a46','#b9770e'];
+let mode='g';
+const F={
+ g:[['tp','Tipus','',0,[[0,'Parell d\'engranatges (motriu → sortida)'],[1,'Tren simple A → B → C'],[2,'Tren compost: A → B = C → D']]],['nA','Velocitat del motriu A','rpm',300],['zA','Dents de A (motriu)','dents',15],['zB','Dents de B','dents',45],['zC','Dents de C','dents',20],['zD','Dents de D','dents',40],['sA','Sentit de gir de A','',0,[[0,'horari'],[1,'antihorari']]]],
+ w:[['nm','Velocitat del cargol (motor)','rpm',1500],['z','Dents de la roda','dents',30]],
+ b:[['pl','Dents del plat','dents',42],['pi','Dents del pinyó','dents',16],['np','Pedalades per minut','rpm',70],['r','Radi de la roda','cm',34]]};
+function num(s){s=String(s).trim().replace(',','.');const v=parseFloat(s);return isFinite(v)?v:0}
+function form(keep){$('form').innerHTML=F[mode].map(a=>{const[k,l,u,d,opts]=a;
+  if(opts)return '<div class="fld" id="w_'+k+'"><label for="f_'+k+'">'+l+'</label><select id="f_'+k+'">'+opts.map(o=>'<option value="'+o[0]+'"'+(o[0]==d?' selected':'')+'>'+o[1]+'</option>').join('')+'</select><span class="u"></span></div>';
+  return '<div class="fld" id="w_'+k+'"><label for="f_'+k+'">'+l+'</label><input id="f_'+k+'" inputmode="decimal" autocomplete="off" value="'+nn(d)+'"><span class="u">'+u+'</span></div>'}).join('');
+ if(keep)Object.keys(keep).forEach(k=>{const e=$('f_'+k);if(e)e.value=keep[k]});
+ $('form').querySelectorAll('input,select').forEach(e=>e.addEventListener(e.tagName==='SELECT'?'change':'input',calc))}
+function read(){const o={};F[mode].forEach(a=>o[a[0]]=num($('f_'+a[0]).value));return o}
+const tipus=i=>i>1?'multiplicador':i<1?'reductor':'ni multiplica ni redueix';
+const SN=d=>d>0?'horari':'antihorari';
+let O,R,T0=performance.now(),anim=null;
+function solve(o){const r={ok:true,w:'',wh:[]};
+ if(mode==='g'){const d0=o.sA==0?1:-1;r.wh.push({z:o.zA,n:o.nA,d:d0,nm:'A'});
+  const nB=o.nA*o.zA/o.zB;r.wh.push({z:o.zB,n:nB,d:-d0,nm:'B'});
+  if(o.tp==1){const nC=nB*o.zB/o.zC;r.wh.push({z:o.zC,n:nC,d:d0,nm:'C'})}
+  if(o.tp==2){r.wh.push({z:o.zC,n:nB,d:-d0,nm:'C',same:true});const nD=nB*o.zC/o.zD;r.wh.push({z:o.zD,n:nD,d:d0,nm:'D'})}
+  const L=r.wh[r.wh.length-1];r.nout=L.n;r.i=L.n/o.nA;r.ok=[o.zA,o.zB,o.nA].every(v=>v>0)&&(o.tp!=1||o.zC>0)&&(o.tp!=2||o.zC>0&&o.zD>0);
+  if(r.wh.some(w=>w.z<6))r.w='Un engranatge real té com a mínim unes 6-8 dents.'}
+ if(mode==='w'){r.nout=o.nm/o.z;r.i=1/o.z;r.ok=o.nm>0&&o.z>0}
+ if(mode==='b'){r.nr=o.np*o.pl/o.pi;r.i=o.pl/o.pi;r.P=2*PIc*o.r/100;r.vmin=r.nr*r.P;r.v=r.vmin/60;r.kmh=r.v*3.6;r.ok=o.pl>0&&o.pi>0&&o.np>0&&o.r>0;
+  if(r.kmh>80)r.w='Aquesta velocitat és molt alta per a una bicicleta: revisa les dades.'}
+ return r}
+
+const sch=$('sch');
+function el(n,a,p,t){if(typeof p==='string'||typeof p==='number'){const q=t;t=p;p=(q&&typeof q==='object')?q:null}const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;(p||sch).appendChild(e);return e}
+function defs(){const d=el('defs',{});const m=el('marker',{id:'aK',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'},d);el('path',{d:'M0,0 L10,5 L0,10 z',fill:'currentColor'},m)}
+function gear(cx,cy,R,z,col){const g=el('g',{transform:'translate('+cx+','+cy+')'});const T=Math.max(6,Math.min(80,Math.round(z))),ri=R-5,ro=R+4;let d='';
+ for(let k=0;k<T;k++){const a0=2*PI*k/T,s=PI/T;[[ri,a0],[ri,a0+s*.3],[ro,a0+s*.55],[ro,a0+s*1.15],[ri,a0+s*1.4],[ri,a0+2*s]].forEach((p,j)=>d+=(k||j?'L':'M')+(p[0]*Math.cos(p[1])).toFixed(1)+','+(p[0]*Math.sin(p[1])).toFixed(1))}
+ el('path',{d:d+'Z',fill:col,'fill-opacity':.25,stroke:col,'stroke-width':1.6},g);el('circle',{r:Math.max(4,R*.25),fill:'none',stroke:col,'stroke-width':2},g);el('line',{x1:0,y1:0,x2:ri-3,y2:0,stroke:col,'stroke-width':3},g);el('circle',{r:4,fill:'currentColor'},g);return g}
+function rotArrow(cx,cy,R,d,col){const a1=-PI/2-.5,a2=-PI/2+.5,rr=R+14;const [s,e]=d>0?[a1,a2]:[a2,a1];el('path',{d:'M'+(cx+rr*Math.cos(s))+','+(cy+rr*Math.sin(s))+' A'+rr+','+rr+' 0 0 '+(d>0?1:0)+' '+(cx+rr*Math.cos(e))+','+(cy+rr*Math.sin(e)),fill:'none',stroke:col,'stroke-width':2.2,'marker-end':'url(#aK)'})}
+function draw(){sch.innerHTML='';defs();anim=null;const o=O,r=R,rots=[];
+ const spin=(g,cx,cy,n,d,ph)=>rots.push({g,cx,cy,w:n,d,ph:ph||0});
+ if(mode==='g'){const W=r.wh,mod=3.2;let Rs=W.map(w=>w.z*mod/2);let tot=0;
+  // posicions
+  const pos=[];let x=0;W.forEach((w,k)=>{if(k===0){pos.push(0);return}if(w.same){pos.push(pos[k-1]);return}const prev=W[k-1];pos.push(pos[k-1]+(Rs[k-1]+Rs[k])+3)});
+  const span=pos[pos.length-1]+Rs[0]+Rs[Rs.length-1],maxR=Math.max(...Rs);let s=Math.min(1,600/span,105/maxR);Rs=Rs.map(v=>v*s);
+  const x0=390-((pos[pos.length-1])*s)/2,cy=170;
+  W.forEach((w,k)=>{const cx=x0+pos[k]*s,R0=Rs[k],col=COL[k%4],yy=w.same?cy:cy;const ph=(k%2)?PI/w.z:0;
+   if(w.same){el('circle',{cx,cy,r:6,fill:'currentColor'})}
+   const g=gear(cx,cy,R0,w.z,col);if(w.same)g.setAttribute('opacity','.9');spin(g,cx,cy,w.n,w.d,ph);
+   rotArrow(cx,cy,R0,w.d,col);
+   const RB=Rs[1],up=(k%2&&!w.same&&Math.abs(R0-Rs[k-1])<30)?36:0;
+   if(w.same){el('text',{x:cx,y:cy+Math.max(RB,R0)+24,'text-anchor':'middle','font-size':13,'font-weight':700,fill:col},'C: Z = '+nn(w.z)+' (mateix eix que B)');el('text',{x:cx,y:cy+Math.max(RB,R0)+40,'text-anchor':'middle','font-size':12,fill:'currentColor'},f4(w.n)+' rpm · '+SN(w.d))}
+   else{el('text',{x:cx,y:cy-R0-38-up,'text-anchor':'middle','font-size':13,'font-weight':700,fill:col},w.nm+': Z = '+nn(w.z));el('text',{x:cx,y:cy-R0-22-up,'text-anchor':'middle','font-size':12,fill:'currentColor'},f4(w.n)+' rpm · '+SN(w.d))}});
+  if(o.tp==2){const gB=rots[1].g;gB.querySelector('path').setAttribute('fill-opacity','.08');gB.querySelector('path').setAttribute('stroke-dasharray','4 3');el('text',{x:390,y:332,'text-anchor':'middle','font-size':12,fill:'var(--mute)'},'B queda al darrere (línia discontínua); C i D estan en un pla per davant.')}
+  el('text',{x:390,y:312,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'currentColor'},'i = '+f4(r.i)+' → '+tipus(r.i))}
+ if(mode==='w'){const R0=Math.min(110,Math.max(45,o.z*2.2)),cx=470,cy=190;const g=gear(cx,cy,R0,o.z,COL[1]);spin(g,cx,cy,r.nout,1);
+  const wy=cy-R0-14,wx1=170,wx2=640;el('rect',{x:wx1,y:wy-14,width:wx2-wx1,height:28,rx:12,fill:'#dbeaf5',stroke:COL[0],'stroke-width':2});
+  const th=el('g',{});const cl=el('clipPath',{id:'cw'});el('rect',{x:wx1,y:wy-14,width:wx2-wx1,height:28,rx:12},cl);th.setAttribute('clip-path','url(#cw)');const inner=el('g',{},th);for(let k=-2;k<40;k++)el('line',{x1:wx1+k*14,y1:wy+14,x2:wx1+k*14+10,y2:wy-14,stroke:COL[0],'stroke-width':3},inner);
+  el('rect',{x:80,y:wy-26,width:80,height:52,rx:8,fill:'#fff3d6',stroke:'#b9770e','stroke-width':2});el('text',{x:120,y:wy+6,'text-anchor':'middle','font-size':18,'font-weight':700,fill:'#8a5a00'},'M');
+  el('text',{x:400,y:wy-24,'text-anchor':'middle','font-size':13,'font-weight':700,fill:COL[0]},'Cargol sense fi: '+nn(o.nm)+' rpm (compta com 1 dent)');
+  el('text',{x:cx,y:cy+R0+30,'text-anchor':'middle','font-size':13,'font-weight':700,fill:COL[1]},'Roda de '+nn(o.z)+' dents: '+f4(r.nout)+' rpm');
+  el('text',{x:150,y:300,'font-size':13,fill:'var(--mute)'},'A cada volta del cargol, la roda avança 1 dent: i = 1/'+nn(o.z)+' = '+f4(r.i));
+  anim=t=>{inner.setAttribute('transform','translate('+((t*o.nm/1500*40)%14)+',0)')}}
+ if(mode==='b'){const s=Math.min(1,1),cxP=430,cy=230,Rp=Math.max(20,o.pl*1.3),Rq=Math.max(9,o.pi*1.3),cxQ=200,Rw=Math.min(105,Math.max(70,o.r*2.4));
+  el('line',{x1:30,y1:cy+Rw+2,x2:750,y2:cy+Rw+2,stroke:'currentColor','stroke-width':2});
+  const wh=el('g',{transform:'translate('+cxQ+','+cy+')'});el('circle',{r:Rw,fill:'none',stroke:'#333','stroke-width':7},wh);for(let k=0;k<12;k++){const a=k*PI/6;el('line',{x1:0,y1:0,x2:Rw*Math.cos(a),y2:Rw*Math.sin(a),stroke:'#999','stroke-width':1.2},wh)}spin(wh,cxQ,cy,r.nr,1);
+  [[-1],[1]].forEach(([sg])=>el('line',{x1:cxQ,y1:cy+sg*(Rq+3),x2:cxP,y2:cy+sg*(Rp+3),stroke:'#555','stroke-width':3,'stroke-dasharray':'6 3',class:'ch'}));
+  const gp=gear(cxP,cy,Rp,o.pl,COL[1]),gq=gear(cxQ,cy,Rq,o.pi,COL[0]);spin(gp,cxP,cy,o.np,1);spin(gq,cxQ,cy,r.nr,1);
+  const cr=el('g',{transform:'translate('+cxP+','+cy+')'});el('line',{x1:0,y1:0,x2:Rp+30,y2:0,stroke:'#333','stroke-width':6,'stroke-linecap':'round'},cr);el('rect',{x:Rp+22,y:-5,width:22,height:10,fill:'#111'},cr);spin(cr,cxP,cy,o.np,1);
+  el('text',{x:cxP,y:cy-Rp-44,'text-anchor':'middle','font-size':13,'font-weight':700,fill:COL[1]},'Plat: '+nn(o.pl)+' dents · '+nn(o.np)+' rpm');
+  el('text',{x:cxQ,y:cy-Rw-12,'text-anchor':'middle','font-size':13,'font-weight':700,fill:COL[0]},'Pinyó: '+nn(o.pi)+' dents · roda a '+f4(r.nr)+' rpm');
+  el('text',{x:560,y:60,'font-size':22,'font-weight':700,fill:'currentColor'},f4(r.kmh)+' km/h');el('text',{x:560,y:84,'font-size':13,fill:'var(--mute)'},'= '+f4(r.v)+' m/s · i = '+f4(r.i));
+  const ch=[...sch.querySelectorAll('.ch')];anim=t=>{ch.forEach(l=>l.setAttribute('stroke-dashoffset',-(t*o.np/60*o.pl*3)%9))}}
+ const prev=anim,maxN=Math.max(...rots.map(q=>q.w),1),k=Math.min(1,40/maxN);
+ anim=t=>{rots.forEach(q=>q.g.setAttribute('transform','translate('+q.cx+','+q.cy+') rotate('+((q.d*t*q.w*k*6)+q.ph*180/PI)+')'));if(prev)prev(t)}}
+
+function calc(){O=read();R=solve(O);const o=O,r=R;
+ if(mode==='g'){$('w_zC').hidden=o.tp==0;$('w_zD').hidden=o.tp!=2;$('f_zC').previousElementSibling.textContent=o.tp==2?'Dents de C (mateix eix que B)':'Dents de C'}
+ $('warn').hidden=!r.w;$('warn').textContent=r.w;
+ if(!r.ok){sch.innerHTML='';$('sol').innerHTML='';$('tab').innerHTML='';$('enun').innerHTML='<p>Revisa les dades: han de ser positives.</p>';$('v1').textContent=$('v2').textContent='—';return}
+ let rows=[],h='',en,ap;
+ if(mode==='g'){$('l1').textContent='Velocitat de sortida';$('v1').textContent=f4(r.nout)+' rpm';$('l2').textContent='Relació de transmissió i';$('v2').textContent=f4(r.i);
+  rows=r.wh.map(w=>[w.nm+' ('+nn(w.z)+' dents)',f4(w.n)+' rpm · '+SN(w.d)]);rows.push(['Relació i',f4(r.i)+' → '+tipus(r.i)]);
+  const W=r.wh;
+  h+=PS('Roda B','Les dents que passen per A passen per B. Dos engranatges en contacte giren en sentit contrari.','Z<sub>A</sub>·N<sub>A</sub> = Z<sub>B</sub>·N<sub>B</sub> → N<sub>B</sub> = Z<sub>A</sub>·N<sub>A</sub>/Z<sub>B</sub>',nn(o.zA)+' · '+nn(o.nA)+' / '+nn(o.zB),f4(W[1].n)+' rpm, sentit '+SN(W[1].d));
+  if(o.tp==1)h+=PS('Roda C','B fa de motriu per a C. Torna a canviar el sentit.','N<sub>C</sub> = Z<sub>B</sub>·N<sub>B</sub>/Z<sub>C</sub>',nn(o.zB)+' · '+f4(W[1].n)+' / '+nn(o.zC),f4(W[2].n)+' rpm, sentit '+SN(W[2].d));
+  if(o.tp==2)h+=PS('Roda C','C va al mateix eix que B: gira a la mateixa velocitat i en el mateix sentit.','N<sub>C</sub> = N<sub>B</sub>','',f4(W[2].n)+' rpm')+PS('Roda D','','N<sub>D</sub> = Z<sub>C</sub>·N<sub>C</sub>/Z<sub>D</sub>',nn(o.zC)+' · '+f4(W[2].n)+' / '+nn(o.zD),f4(W[3].n)+' rpm, sentit '+SN(W[3].d));
+  const fi=o.tp==0?['i = Z<sub>A</sub>/Z<sub>B</sub>',nn(o.zA)+' / '+nn(o.zB)]:o.tp==1?['i = N<sub>C</sub>/N<sub>A</sub> (= Z<sub>A</sub>/Z<sub>C</sub>: la roda B només canvia el sentit)',f4(r.nout)+' / '+nn(o.nA)]:['i = (Z<sub>A</sub>/Z<sub>B</sub>)·(Z<sub>C</sub>/Z<sub>D</sub>)','('+nn(o.zA)+'/'+nn(o.zB)+')·('+nn(o.zC)+'/'+nn(o.zD)+')'];
+  h+=PS('Relació de transmissió','i > 1 multiplicador · i < 1 reductor.',fi[0],fi[1],'i = '+f4(r.i)+' → '+tipus(r.i));
+  const sA=SN(o.sA==0?1:-1);
+  en=o.tp==0?'Un engranatge motriu A de '+nn(o.zA)+' dents gira a '+nn(o.nA)+' rpm en sentit '+sA+' i mou un engranatge B de '+nn(o.zB)+' dents.':o.tp==1?'Un tren d\'engranatges té un engranatge motriu A de '+nn(o.zA)+' dents que gira a '+nn(o.nA)+' rpm en sentit '+sA+'. A engrana amb B ('+nn(o.zB)+' dents) i B engrana amb C ('+nn(o.zC)+' dents).':'En un tren compost, l\'engranatge A ('+nn(o.zA)+' dents) gira a '+nn(o.nA)+' rpm en sentit '+sA+' i engrana amb B ('+nn(o.zB)+' dents). L\'engranatge C ('+nn(o.zC)+' dents) va muntat al mateix eix que B i engrana amb D ('+nn(o.zD)+' dents).';
+  ap=o.tp==0?['Calcula la velocitat de B.','En quin sentit gira B?','Calcula la relació de transmissió. És un multiplicador o un reductor?']:o.tp==1?['Calcula la velocitat de B i de C.','Indica el sentit de gir de cada engranatge.','Calcula la relació de transmissió total. És multiplicador o reductor?']:['Calcula la velocitat de B, C i D.','Indica el sentit de gir de D.','Calcula la relació de transmissió total. És multiplicador o reductor?']}
+ if(mode==='w'){$('l1').textContent='Velocitat de la roda';$('v1').textContent=f4(r.nout)+' rpm';$('l2').textContent='Relació de transmissió i';$('v2').textContent=f4(r.i);
+  rows=[['Cargol (Z = 1)',nn(o.nm)+' rpm'],['Roda ('+nn(o.z)+' dents)',f4(r.nout)+' rpm'],['Relació i',f4(r.i)+' → reductor']];
+  h=PS('Velocitat de la roda','El cargol sense fi compta com un engranatge d\'1 dent: a cada volta, la roda avança una dent.','Z<sub>m</sub>·N<sub>m</sub> = Z<sub>s</sub>·N<sub>s</sub> amb Z<sub>m</sub> = 1','N<sub>s</sub> = 1 · '+nn(o.nm)+' / '+nn(o.z),f4(r.nout)+' rpm')+PS('Relació de transmissió','És un reductor molt gran: també augmenta molt la força.','i = 1/Z<sub>s</sub>','1 / '+nn(o.z),'i = '+f4(r.i));
+  en='Un motor fa girar un cargol sense fi a '+nn(o.nm)+' rpm. El cargol mou una roda dentada de '+nn(o.z)+' dents.';ap=['Calcula la velocitat de la roda.','Calcula la relació de transmissió.','Per què es diu que és un bon reductor? Posa\'n un exemple d\'ús.']}
+ if(mode==='b'){$('l1').textContent='Velocitat de la bici';$('v1').textContent=f4(r.kmh)+' km/h';$('l2').textContent='Relació de transmissió i';$('v2').textContent=f4(r.i);
+  rows=[['Roda (= pinyó)',f4(r.nr)+' rpm'],['Perímetre de la roda',f4(r.P)+' m'],['Velocitat',f4(r.vmin)+' m/min'],['Velocitat',f4(r.v)+' m/s'],['Velocitat',f4(r.kmh)+' km/h']];
+  h=PS('Velocitat de la roda','El plat (pedals) és la roda motriu i el pinyó, la de sortida. La roda posterior gira amb el pinyó.','Z<sub>plat</sub>·N<sub>pedals</sub> = Z<sub>pinyó</sub>·N<sub>roda</sub>','N<sub>roda</sub> = '+nn(o.pl)+' · '+nn(o.np)+' / '+nn(o.pi),f4(r.nr)+' rpm')
+   +PS('Relació de transmissió','','i = Z<sub>plat</sub>/Z<sub>pinyó</sub>',nn(o.pl)+' / '+nn(o.pi),'i = '+f4(r.i)+' → '+tipus(r.i))
+   +PS('Perímetre de la roda','Passem el radi a metres: '+nn(o.r)+' cm = '+nn(o.r/100)+' m.','P = 2·π·r','2 · 3,14 · '+nn(o.r/100),f4(r.P)+' m')
+   +PS('Velocitat','A cada volta la roda avança un perímetre.','v = N·P',f4(r.nr)+' · '+f4(r.P),f4(r.vmin)+' m/min')
+   +PS('Canvi d\'unitats','1 min = 60 s · 1 m/s = 3,6 km/h','',f4(r.vmin)+' / 60 = '+f4(r.v)+' m/s · '+f4(r.v)+' · 3,6',f4(r.kmh)+' km/h');
+  en='Una bicicleta té un plat de '+nn(o.pl)+' dents i un pinyó de '+nn(o.pi)+' dents. El ciclista pedala a '+nn(o.np)+' rpm i la roda té un radi de '+nn(o.r)+' cm (π = 3,14).';
+  ap=['Calcula la velocitat de gir de la roda.','Calcula la relació de transmissió.','Calcula el perímetre de la roda.','Calcula la velocitat de la bicicleta en m/min, m/s i km/h.']}
+ $('tab').innerHTML='<table class="ftab">'+rows.map(x=>'<tr><td>'+x[0]+'</td><td><b>'+x[1]+'</b></td></tr>').join('')+'</table>';
+ $('sol').innerHTML=h;$('enun').innerHTML='<p>'+en+'</p><ol class="ap" type="a">'+ap.map(a=>'<li>'+a+'</li>').join('')+'</ol>';
+ draw();if(V3.ready)V3.rebuild()}
+
+function setMode(m,keep){mode=m;[['g','mG'],['w','mW'],['b','mB']].forEach(([a,b])=>$(b).setAttribute('aria-pressed',a===m));form(keep);calc()}
+$('mG').onclick=()=>setMode('g');$('mW').onclick=()=>setMode('w');$('mB').onclick=()=>setMode('b');
+function view(v){$('vEsq').setAttribute('aria-pressed',v==='e');$('v3d').setAttribute('aria-pressed',v==='3');sch.style.display=v==='e'?'block':'none';$('v3w').hidden=v!=='3';if(v!=='3'){V3.on=false;return}ensure(()=>{if(!V3.ready)init3d();V3.on=true;V3.resize()})}
+$('vEsq').onclick=()=>view('e');$('v3d').onclick=()=>view('3');
+$('bCopy').onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText($('enun').innerText).then(()=>$('msg').textContent='Enunciat copiat.')};
+$('bLink').onclick=()=>{const vals={};$('form').querySelectorAll('input,select').forEach(e=>vals[e.id.slice(2)]=e.value);const url=location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify({m:mode,v:vals}));try{history.replaceState(null,'',url)}catch(e){}
+ if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>$('msg').textContent='Enllaç copiat. Qui l\'obri veurà aquest mateix exercici.',()=>$('msg').textContent=url);else $('msg').textContent=url};
+$('bPrint').onclick=()=>{$('solBox').open=true;window.print()};
+
+/* ---------- 3D ---------- */
+const V3={ready:false,on:false},CDN='https://cdn.jsdelivr.net/npm/three@0.128.0/';
+function loadS(src,ok,bad){const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)}
+function ensure(cb){const m=$('v3msg');if(window.THREE&&THREE.OrbitControls){cb();return}m.textContent='Carregant el motor 3D…';const bad=()=>{m.textContent='No s\'ha pogut carregar el motor 3D (cal connexió a internet).'};loadS(CDN+'build/three.min.js',()=>loadS(CDN+'examples/js/controls/OrbitControls.js',()=>{m.textContent='';cb()},bad),bad)}
+function label(T,t,col){const cv=document.createElement('canvas');cv.width=420;cv.height=96;const c=cv.getContext('2d');c.fillStyle='rgba(255,255,255,.94)';c.strokeStyle=col||'#222';c.lineWidth=3;c.beginPath();if(c.roundRect)c.roundRect(4,12,412,72,14);else c.rect(4,12,412,72);c.fill();c.stroke();c.fillStyle=col||'#222';c.font='700 30px system-ui,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,210,50);
+ const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),transparent:true,depthTest:false}));sp.scale.set(3.1,.72,1);sp.renderOrder=5;return sp}
+function init3d(){const T=THREE,host=$('v3c'),w=host.clientWidth||600,h=host.clientHeight||400;
+ const rd=new T.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.setSize(w,h);host.appendChild(rd.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,w/h,.1,200);cam.position.set(1.5,4,11);const ctl=new T.OrbitControls(cam,rd.domElement);ctl.enableDamping=true;ctl.target.set(0,2,0);
+ sc.add(new T.AmbientLight(0xffffff,.65));const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(4,10,6);sc.add(dl);
+ const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.35},o||{}));
+ const base=new T.Mesh(new T.BoxGeometry(14,.2,5),M(0xd8c7a8,{roughness:.95,metalness:0}));base.position.y=-.1;sc.add(base);
+ let grp=new T.Group(),rot=[];sc.add(grp);let extra=()=>{};
+ const gear3=(r,z,col,th)=>{const g=new T.Group();const body=new T.Mesh(new T.CylinderGeometry(r,r,th||.3,40),M(col));body.rotation.x=PI/2;g.add(body);const n=Math.max(6,Math.min(70,Math.round(z)));
+  for(let k=0;k<n;k++){const a=2*PI*k/n,t=new T.Mesh(new T.BoxGeometry(Math.min(.16,PI*r/n*.9),.16,th||.3),M(col));t.position.set((r+.06)*Math.cos(a),(r+.06)*Math.sin(a),0);t.rotation.z=a;g.add(t)}
+  const mk=new T.Mesh(new T.BoxGeometry(r*.8,.07,(th||.3)+.02),M(0xffffff));mk.position.x=r*.4;g.add(mk);return g};
+ V3.rebuild=()=>{sc.remove(grp);grp=new T.Group();sc.add(grp);rot=[];extra=()=>{};const o=O,r=R;if(!r.ok)return;const Y=2.4;
+  if(mode==='g'){const W=r.wh,mod=.065;let Rs=W.map(w=>w.z*mod/2);const pos=[0];for(let k=1;k<W.length;k++)pos.push(W[k].same?pos[k-1]:pos[k-1]+Rs[k-1]+Rs[k]+.12);
+   const span=pos[pos.length-1]+Rs[0]+Rs[Rs.length-1],s=Math.min(1,9/span,1.8/Math.max(...Rs));Rs=Rs.map(v=>v*s);const x0=-pos[pos.length-1]*s/2;
+   W.forEach((w,k)=>{const col=new T.Color(COL[k%4]).getHex();const z=w.same||(W[k+1]&&W[k+1].same)?(w.same?.4:0):0;const zz=o.tp==2?(k>=2?.4:0):0;const gg=gear3(Rs[k],w.z,col);gg.position.set(x0+pos[k]*s,Y,zz);grp.add(gg);rot.push({g:gg,n:w.n,d:w.d,ph:(k%2)?PI/w.z:0});
+    const ax=new T.Mesh(new T.CylinderGeometry(.06,.06,1.2,10),M(0x999999));ax.rotation.x=PI/2;ax.position.set(x0+pos[k]*s,Y,.2);grp.add(ax);
+    const st=new T.Mesh(new T.BoxGeometry(.15,Y,.15),M(0x888888));st.position.set(x0+pos[k]*s,Y/2,-.5);grp.add(st);
+    if(!w.same){const lb=label(T,w.nm+': '+f4(w.n)+' rpm',COL[k%4]);lb.position.set(x0+pos[k]*s,Y+Rs[k]+.7,0);grp.add(lb)}else{const lb=label(T,'C: '+f4(w.n)+' rpm',COL[k%4]);lb.position.set(x0+pos[k]*s,Y-Rs[k]-.7,.4);grp.add(lb)}})}
+  if(mode==='w'){const Rr=Math.min(1.8,Math.max(.8,o.z*.04));const wh=gear3(Rr,o.z,new T.Color(COL[1]).getHex(),.35);wh.position.set(0,Y,0);grp.add(wh);rot.push({g:wh,n:r.nout,d:1});
+   const worm=new T.Group();const core=new T.Mesh(new T.CylinderGeometry(.22,.22,4,20),M(0x215f89));worm.add(core);
+   for(let k=0;k<26;k++){const ring=new T.Mesh(new T.TorusGeometry(.26,.06,6,16),M(0x215f89));ring.rotation.x=PI/2+.25;ring.position.y=-1.9+k*.152;worm.add(ring)}
+   worm.rotation.x=PI/2;worm.rotation.z=0;const wg=new T.Group();wg.add(worm);wg.rotation.y=PI/2;wg.position.set(0,Y+Rr+.32,0);grp.add(wg);
+   const lb=label(T,'Cargol: '+nn(o.nm)+' rpm','#215f89');lb.position.set(-3,Y+Rr+1.1,0);grp.add(lb);const lb2=label(T,'Roda: '+f4(r.nout)+' rpm','#c0392b');lb2.position.set(2.8,Y-.8,0);grp.add(lb2);
+   extra=(t,dt)=>{worm.rotation.y+=dt*o.nm/1500*6}}
+  if(mode==='b'){const Rw=1.5,xQ=-2,xP=1.4,yy=Rw,rp=Math.max(.3,o.pl*.018),rq=Math.max(.14,o.pi*.018);
+   const wheel=new T.Group();wheel.add(new T.Mesh(new T.TorusGeometry(Rw,.08,10,48),M(0x222222,{metalness:0})));for(let k=0;k<12;k++){const sp=new T.Mesh(new T.CylinderGeometry(.012,.012,Rw*2,4),M(0xaaaaaa));sp.rotation.z=k*PI/12;wheel.add(sp)}wheel.position.set(xQ,yy,-.15);grp.add(wheel);rot.push({g:wheel,n:r.nr,d:-1});
+   const p=gear3(rp,o.pl,new T.Color(COL[1]).getHex(),.08),q=gear3(rq,o.pi,new T.Color(COL[0]).getHex(),.08);p.position.set(xP,yy,.12);q.position.set(xQ,yy,.12);grp.add(p,q);rot.push({g:p,n:o.np,d:-1},{g:q,n:r.nr,d:-1});
+   const crank=new T.Mesh(new T.BoxGeometry(rp+.5,.1,.06),M(0x333333));crank.position.x=(rp+.5)/2;const cg=new T.Group();cg.add(crank);cg.position.set(xP,yy,.22);grp.add(cg);rot.push({g:cg,n:o.np,d:-1});
+   [1,-1].forEach(sg=>{const dx=xP-xQ,dy=(rp-rq)*sg,len=Math.hypot(dx,dy);const c=new T.Mesh(new T.BoxGeometry(len,.04,.05),M(0x444444));c.position.set((xP+xQ)/2,yy+sg*(rp+rq)/2,.12);c.rotation.z=Math.atan2(dy,dx);grp.add(c)});
+   const fr=new T.Mesh(new T.CylinderGeometry(.05,.05,Math.hypot(xP-xQ,0),8),M(0x2c3e50));fr.rotation.z=PI/2;fr.position.set((xP+xQ)/2,yy,-.05);grp.add(fr);
+   const lb=label(T,f4(r.kmh)+' km/h · i = '+f4(r.i));lb.position.set(0,yy+Rw+.9,0);grp.add(lb)}};
+ let last=0;V3.render=t=>{const dt=Math.min(.05,t-last||0);last=t;const mx=Math.max(...rot.map(q=>q.n),1),k=Math.min(1,40/mx);rot.forEach(q=>q.g.rotation.z-=dt*q.d*q.n*k*.105);extra(t,dt);ctl.update();rd.render(sc,cam)};
+ V3.resize=()=>{const a=host.clientWidth,b=host.clientHeight;if(!a||!b)return;rd.setSize(a,b);cam.aspect=a/b;cam.updateProjectionMatrix()};
+ addEventListener('resize',V3.resize);V3.ready=true;V3.rebuild()}
+
+function loop(now){const t=(now-T0)/1000;if(anim&&sch.style.display!=='none')anim(t);if(V3.on&&V3.render)V3.render(t);requestAnimationFrame(loop)}
+let sm='g',keep=null;try{if(location.hash.length>1){const d=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(d&&'gwb'.includes(d.m)){sm=d.m;keep=d.v}}}catch(e){}
+setMode(sm,keep);requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
