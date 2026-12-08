@@ -136,6 +136,42 @@
 <div class="note">La resistència interna no ha sortit a la PAU real. Saber-la et va bé per entendre per què una pila "baixa" quan dona molt corrent.</div>
 </div>
 
+<h3>1.8a Kirchhoff explicat fàcil: la idea</h3>
+<div class="card">
+<p style="margin-top:0">Abans de fer equacions, Kirchhoff són només dues idees de sentit comú: <b>el corrent no es perd</b> i <b>la tensió de la font es gasta pel camí</b>.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px">
+<div style="flex:1 1 300px;min-width:0">
+<h4 style="margin:4px 0">1a llei · corrents: el que entra = el que surt</h4>
+<svg class="fig" viewBox="0 0 320 170" width="320" role="img" aria-label="Nus on entren 9 A i surten 4 A, 3 A i 2 A">
+ <defs><marker id="kx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#215f89"/></marker></defs>
+ <g stroke="#8a8a8a" stroke-width="6" stroke-linecap="round"><line x1="20" y1="85" x2="160" y2="85"/><line x1="160" y1="85" x2="290" y2="25"/><line x1="160" y1="85" x2="300" y2="85"/><line x1="160" y1="85" x2="290" y2="145"/></g>
+ <circle cx="160" cy="85" r="9" fill="#f1c40f" stroke="#8a6d00" stroke-width="2"/>
+ <g stroke="#215f89" stroke-width="3" marker-end="url(#kx)"><line x1="50" y1="70" x2="120" y2="70"/><line x1="195" y1="56" x2="245" y2="33"/><line x1="205" y1="100" x2="265" y2="100"/><line x1="195" y1="114" x2="245" y2="137"/></g>
+ <g font-size="14" font-weight="700" fill="#215f89"><text x="60" y="60">entren 9 A</text><text x="236" y="22">4 A</text><text x="268" y="105">3 A</text><text x="248" y="160">2 A</text></g>
+ <text x="160" y="118" text-anchor="middle" font-size="12" fill="currentColor">nus</text>
+</svg>
+<p style="margin:4px 0">Com l'aigua en una canonada en forma de T: si entren 20 L/min i per una sortida en surten 12, per l'altra n'han de sortir 8. Al nus del dibuix: <b>9 A = 4 A + 3 A + 2 A</b>. El nus no guarda corrent.</p>
+</div>
+<div style="flex:1 1 300px;min-width:0">
+<h4 style="margin:4px 0">2a llei · tensions: font = suma de caigudes</h4>
+<svg class="fig" viewBox="0 0 320 170" width="320" role="img" aria-label="Pila de 12 V amb resistències de 4 i 2 ohms en sèrie: cauen 8 V i 4 V">
+ <g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M50,40 H110 M170,40 H270 V70 M270,130 V140 H50 V105 M50,75 V40"/></g>
+ <path d="M110,40 l5,-8 l10,16 l10,-16 l10,16 l10,-16 l10,16 l5,-8" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+ <path d="M270,70 l-8,5 l16,8 l-16,8 l16,8 l-16,8 l16,8 l-8,5" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+ <g stroke="currentColor" stroke-width="3"><line x1="36" y1="75" x2="64" y2="75"/><line x1="43" y1="83" x2="57" y2="83" stroke-width="5"/></g>
+ <g font-size="13" font-weight="700"><text x="6" y="100" fill="#1e7a46">12 V</text><text x="125" y="26" fill="#c0392b">4 Ω → cauen 8 V</text><text x="200" y="100" fill="#c0392b" text-anchor="end">2 Ω →</text><text x="200" y="116" fill="#c0392b" text-anchor="end">cauen 4 V</text></g>
+ <text x="160" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">8 V + 4 V = 12 V ✔</text>
+</svg>
+<p style="margin:4px 0">Fent una volta tancada (una <b>malla</b>), tota la tensió que dona la font es gasta a les resistències: ni un volt de més ni de menys. Aquí R = 4 + 2 = 6 Ω, I = 12/6 = 2 A, i les caigudes són 4·2 = <b>8 V</b> i 2·2 = <b>4 V</b>.</p>
+</div>
+</div>
+<ul style="margin-bottom:0">
+<li><b>Els cables també fan caure tensió.</b> Si una bateria de 24 V alimenta un motor llunyà i a cada cable (anada i tornada) cauen 0,6 V, al motor hi arriben 24 − 0,6 − 0,6 = <b>22,8 V</b>. Per això les línies llargues necessiten cables més gruixuts (apartat 1.3b).</li>
+<li><b>Per buscar avaries amb el voltímetre:</b> en un circuit que funciona, la tensió de la font es reparteix entre els receptors. Si mesures tensió on no n'hi hauria d'haver (en un interruptor tancat, en un empalmament o en un cable), allà hi ha una resistència que no toca: un interruptor obert, un contacte fluix o un cable tallat.</li>
+<li><b>Amb dues fonts</b> ja no es pot fer «de cap» i cal el mètode de l'apartat següent. Però en acabar, comprova sempre les dues idees: a cada nus, el que entra = el que surt; a cada malla, fonts = suma de caigudes. El <a href="simuladors/kirchhoff.html">simulador</a> ho fa amb els teus valors.</li>
+</ul>
+</div>
+
 <h3>1.8 Lleis de Kirchhoff <span class="lvl s">per sobre de PAU</span></h3>
 <div class="card">
 <ul>

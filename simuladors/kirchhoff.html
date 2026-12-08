@@ -192,7 +192,11 @@ function renderEq(S){var A=S.i1+S.i2,m1=P.r1*S.i1+P.r3*S.i3,m2=P.r2*S.i2+P.r3*S.
  ['Nus A (1a llei): I₁ + I₂ = I₃','('+fmt(S.i1)+') + ('+fmt(S.i2)+') = '+fmt(A)+' &nbsp;→ I₃ = '+fmt(S.i3),Math.abs(A-S.i3)<1e-6],
  ['Malla 1 (2a llei): ε₁ = R₁·I₁ + R₃·I₃',P.e1+' = '+P.r1+'·('+fmt(S.i1)+') + '+P.r3+'·('+fmt(S.i3)+') = '+fmt(m1)+' V',Math.abs(m1-P.e1)<1e-6],
  ['Malla 2 (2a llei): ε₂ = R₂·I₂ + R₃·I₃',P.e2+' = '+P.r2+'·('+fmt(S.i2)+') + '+P.r3+'·('+fmt(S.i3)+') = '+fmt(m2)+' V',Math.abs(m2-P.e2)<1e-6]];
- var h='';rows.forEach(function(r){h+='<div class="eqrow"><div class="eqn">'+r[0]+'</div><div class="sub">'+r[1]+' '+ck(r[2])+'</div></div>'});
+ var ab=function(x){return fmt(Math.abs(x))};var inn=[],out=[];[['I₁',S.i1,1],['I₂',S.i2,1],['I₃',S.i3,-1]].forEach(function(q){var v=q[1]*q[2];if(Math.abs(v)<1e-9)return;(v>0?inn:out).push(q[0]+' = '+ab(q[1])+' A'+((q[1]<0)?' (va al revés)':''))});
+ var sumIn=0;[[S.i1,1],[S.i2,1],[S.i3,-1]].forEach(function(q){if(q[0]*q[1]>0)sumIn+=Math.abs(q[0])});
+ var drop=function(e,parts){var t=e+' V = ',first=true;parts.forEach(function(q){var v=q[0];if(Math.abs(v)<1e-9)return;t+=(first?(v<0?'− ':''):(v<0?' − ':' + '))+ab(v)+' V ('+q[1]+(v<0?', el corrent hi va al revés':'')+')';first=false});return 'Font = suma de caigudes: '+t};
+ var easy=['El que entra al nus A = el que en surt. Entren: '+inn.join(' i ')+' · Surten: '+out.join(' i ')+' → '+fmt(sumIn)+' A = '+fmt(sumIn)+' A',drop(P.e1,[[P.r1*S.i1,'a R₁'],[P.r3*S.i3,'a R₃']]),drop(P.e2,[[P.r3*S.i3,'a R₃'],[P.r2*S.i2,'a R₂']])];
+ var h='';rows.forEach(function(r,j){h+='<div class="eqrow"><div class="eqn">'+r[0]+'</div><div class="sub">'+r[1]+' '+ck(r[2])+'</div><div class="sub" style="color:var(--ink)">👉 '+easy[j]+'</div></div>'});
  h+='<div class="sub" style="margin-top:8px">Aquestes tres equacions, amb tres incògnites (I₁, I₂, I₃), són el sistema que cal resoldre.</div>';eqEl.innerHTML=h}
 function role(p){return Math.abs(p)<0.005?'<span>no intervé</span>':(p>0?'<span class="gen">generador (entrega energia)</span>':'<span class="rec">receptor (absorbeix energia)</span>')}
 function renderPw(S){var pe1=P.e1*S.i1,pe2=P.e2*S.i2,p1=P.r1*S.i1*S.i1,p2=P.r2*S.i2*S.i2,p3=P.r3*S.i3*S.i3,sf=pe1+pe2,sr=p1+p2+p3;
