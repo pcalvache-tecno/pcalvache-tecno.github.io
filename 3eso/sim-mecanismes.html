@@ -177,6 +177,10 @@ function init3d(){const T=THREE,host=$('v3c'),w=host.clientWidth||600,h=host.cli
  const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.35},o||{}));
  const base=new T.Mesh(new T.BoxGeometry(14,.2,5),M(0xd8c7a8,{roughness:.95,metalness:0}));base.position.y=-.1;sc.add(base);
  let grp=new T.Group(),rot=[];sc.add(grp);let extra=()=>{};
+ const dim3=(a,b,t,off,col,par)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),len=d.length();if(len<1e-3)return;const u=d.clone().normalize(),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),u),mt=M(col||0x222222,{metalness:0});const P=par||grp;
+  const ln=new T.Mesh(new T.CylinderGeometry(.022,.022,Math.max(.01,len-.3),8),mt);ln.position.copy(A.clone().add(B).multiplyScalar(.5));ln.quaternion.copy(q);P.add(ln);
+  [[A,u.clone().negate()],[B,u]].forEach(([p,dir])=>{const c=new T.Mesh(new T.ConeGeometry(.07,.18,12),mt);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir);c.position.copy(p.clone().sub(dir.clone().multiplyScalar(.09)));P.add(c)});
+  const lb=label(T,t,col?'#'+new T.Color(col).getHexString():'#222');lb.scale.multiplyScalar(.8);lb.position.copy(A.clone().add(B).multiplyScalar(.5).add(new T.Vector3(...(off||[0,.35,0]))));P.add(lb)};
  const gear3=(r,z,col,th)=>{const g=new T.Group();const body=new T.Mesh(new T.CylinderGeometry(r,r,th||.3,40),M(col));body.rotation.x=PI/2;g.add(body);const n=Math.max(6,Math.min(70,Math.round(z)));
   for(let k=0;k<n;k++){const a=2*PI*k/n,t=new T.Mesh(new T.BoxGeometry(Math.min(.16,PI*r/n*.9),.16,th||.3),M(col));t.position.set((r+.06)*Math.cos(a),(r+.06)*Math.sin(a),0);t.rotation.z=a;g.add(t)}
   const mk=new T.Mesh(new T.BoxGeometry(r*.8,.07,(th||.3)+.02),M(0xffffff));mk.position.x=r*.4;g.add(mk);return g};
@@ -186,7 +190,7 @@ function init3d(){const T=THREE,host=$('v3c'),w=host.clientWidth||600,h=host.cli
    W.forEach((w,k)=>{const col=new T.Color(COL[k%4]).getHex();const z=w.same||(W[k+1]&&W[k+1].same)?(w.same?.4:0):0;const zz=o.tp==2?(k>=2?.4:0):0;const gg=gear3(Rs[k],w.z,col);gg.position.set(x0+pos[k]*s,Y,zz);grp.add(gg);rot.push({g:gg,n:w.n,d:w.d,ph:(k%2)?PI/w.z:0});
     const ax=new T.Mesh(new T.CylinderGeometry(.06,.06,1.2,10),M(0x999999));ax.rotation.x=PI/2;ax.position.set(x0+pos[k]*s,Y,.2);grp.add(ax);
     const st=new T.Mesh(new T.BoxGeometry(.15,Y,.15),M(0x888888));st.position.set(x0+pos[k]*s,Y/2,-.5);grp.add(st);
-    if(!w.same){const lb=label(T,w.nm+': '+f4(w.n)+' rpm',COL[k%4]);lb.position.set(x0+pos[k]*s,Y+Rs[k]+.7,0);grp.add(lb)}else{const lb=label(T,'C: '+f4(w.n)+' rpm',COL[k%4]);lb.position.set(x0+pos[k]*s,Y-Rs[k]-.7,.4);grp.add(lb)}})}
+    {const lb=label(T,w.nm+': Z = '+nn(w.z)+' · '+f4(w.n)+' rpm',COL[k%4]);lb.scale.multiplyScalar(.85);const up=o.tp==2?k!==1:(w.same||k%2===0);const rr=w.same?Math.max(Rs[k],Rs[1])+.7:Rs[k];lb.position.set(x0+pos[k]*s,up?Y+rr+.6:Math.max(.5,Y-rr-.6),.6);grp.add(lb)}})}
   if(mode==='w'){const Rr=Math.min(1.8,Math.max(.8,o.z*.04));const wh=gear3(Rr,o.z,new T.Color(COL[1]).getHex(),.35);wh.position.set(0,Y,0);grp.add(wh);rot.push({g:wh,n:r.nout,d:1});
    const worm=new T.Group();const core=new T.Mesh(new T.CylinderGeometry(.22,.22,4,20),M(0x215f89));worm.add(core);
    for(let k=0;k<26;k++){const ring=new T.Mesh(new T.TorusGeometry(.26,.06,6,16),M(0x215f89));ring.rotation.x=PI/2+.25;ring.position.y=-1.9+k*.152;worm.add(ring)}
@@ -199,7 +203,8 @@ function init3d(){const T=THREE,host=$('v3c'),w=host.clientWidth||600,h=host.cli
    const crank=new T.Mesh(new T.BoxGeometry(rp+.5,.1,.06),M(0x333333));crank.position.x=(rp+.5)/2;const cg=new T.Group();cg.add(crank);cg.position.set(xP,yy,.22);grp.add(cg);rot.push({g:cg,n:o.np,d:-1});
    [1,-1].forEach(sg=>{const dx=xP-xQ,dy=(rp-rq)*sg,len=Math.hypot(dx,dy);const c=new T.Mesh(new T.BoxGeometry(len,.04,.05),M(0x444444));c.position.set((xP+xQ)/2,yy+sg*(rp+rq)/2,.12);c.rotation.z=Math.atan2(dy,dx);grp.add(c)});
    const fr=new T.Mesh(new T.CylinderGeometry(.05,.05,Math.hypot(xP-xQ,0),8),M(0x2c3e50));fr.rotation.z=PI/2;fr.position.set((xP+xQ)/2,yy,-.05);grp.add(fr);
-   const lb=label(T,f4(r.kmh)+' km/h · i = '+f4(r.i));lb.position.set(0,yy+Rw+.9,0);grp.add(lb)}};
+   dim3([xQ,yy,.5],[xQ+Rw*Math.cos(-.6),yy+Rw*Math.sin(-.6),.5],'r = '+nn(o.r)+' cm',[.7,-.2,0],0x222222);{const lp=label(T,'Plat '+nn(o.pl)+' dents','#c0392b');lp.scale.multiplyScalar(.75);lp.position.set(xP+.3,yy-rp-.6,.3);grp.add(lp);const lq=label(T,'Pinyó '+nn(o.pi)+' dents','#215f89');lq.scale.multiplyScalar(.75);lq.position.set(xQ,yy+Rw+.35,.3);grp.add(lq)}
+   const lb=label(T,f4(r.kmh)+' km/h · i = '+f4(r.i));lb.position.set(0,yy+Rw+1.2,0);grp.add(lb)}};
  let last=0;V3.render=t=>{const dt=Math.min(.05,t-last||0);last=t;const mx=Math.max(...rot.map(q=>q.n),1),k=Math.min(1,40/mx);rot.forEach(q=>q.g.rotation.z-=dt*q.d*q.n*k*.105);extra(t,dt);ctl.update();rd.render(sc,cam)};
  V3.resize=()=>{const a=host.clientWidth,b=host.clientHeight;if(!a||!b)return;rd.setSize(a,b);cam.aspect=a/b;cam.updateProjectionMatrix()};
  addEventListener('resize',V3.resize);V3.ready=true;V3.rebuild()}

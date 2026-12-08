@@ -185,6 +185,10 @@ function init3d(){const T=THREE,host=$('v3c'),w=host.clientWidth||600,h=host.cli
  const rope=()=>{const m=cyl(.03,1,0x8a5a00);grp.add(m);return m};
  const setRope=(m,x,y1,y2,z)=>{m.position.set(x,(y1+y2)/2,z||0);m.scale.y=Math.max(.02,Math.abs(y2-y1))};
  const crate=(s)=>{const b=new T.Mesh(new T.BoxGeometry(s,s*.8,s),M(0xc89a5a));grp.add(b);return b};
+ const dim3=(a,b,t,off,col,par)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),len=d.length();if(len<1e-3)return;const u=d.clone().normalize(),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),u),mt=M(col||0x222222,{metalness:0});const P=par||grp;
+  const ln=new T.Mesh(new T.CylinderGeometry(.022,.022,Math.max(.01,len-.3),8),mt);ln.position.copy(A.clone().add(B).multiplyScalar(.5));ln.quaternion.copy(q);P.add(ln);
+  [[A,u.clone().negate()],[B,u]].forEach(([p,dir])=>{const c=new T.Mesh(new T.ConeGeometry(.07,.18,12),mt);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir);c.position.copy(p.clone().sub(dir.clone().multiplyScalar(.09)));P.add(c)});
+  const lb=label(T,t,col?'#'+new T.Color(col).getHexString():'#222');lb.scale.multiplyScalar(.8);lb.position.copy(A.clone().add(B).multiplyScalar(.5).add(new T.Vector3(...(off||[0,.35,0]))));P.add(lb)};
  const arr=(dir,len,col)=>{const a=new T.ArrowHelper(new T.Vector3(...dir).normalize(),new T.Vector3(),len,col,.3,.2);grp.add(a);return a};
  V3.rebuild=()=>{sc.remove(grp);grp=new T.Group();sc.add(grp);const o=O,r=R;if(!r.ok)return;const mx=Math.max(r.F,r.R),aL=v=>.6+1.8*v/mx;
   if(mode==='p'){const tot=o.gr==1?o.bF+o.bR:Math.max(o.bF,o.bR),s=8/tot;let xf,xF,xR;if(o.gr==1){xF=-4;xf=xF+o.bF*s;xR=xf+o.bR*s}else{xf=-4;xF=xf+o.bF*s;xR=xf+o.bR*s}
@@ -194,6 +198,8 @@ function init3d(){const T=THREE,host=$('v3c'),w=host.clientWidth||600,h=host.cli
    const aF=new T.ArrowHelper(new T.Vector3(0,o.gr==1?-1:1,0),new T.Vector3(xF-xf,o.gr==1?aL(r.F)+.1:-aL(r.F)-.1,0),aL(r.F),0xc0392b,.3,.22);piv.add(aF);
    const aR=new T.ArrowHelper(new T.Vector3(0,-1,0),new T.Vector3(xR-xf+.7,aL(r.R)+.2,0),aL(r.R),0x215f89,.3,.22);piv.add(aR);
    const lf=label(T,'F = '+f4(r.F)+' N','#c0392b');lf.position.set(xF,o.gr==1?3.6:-.2,.6);grp.add(lf);const lr=label(T,'R = '+f4(r.R)+' N','#215f89');lr.position.set(xR,3.6,.6);grp.add(lr);
+   dim3([xf,.06,1.3],[xF,.06,1.3],'BF = '+nn(o.bF)+' m',[0,.35,0],0xc0392b);dim3([xf,.06,o.gr==1?1.3:2],[xR,.06,o.gr==1?1.3:2],'BR = '+nn(o.bR)+' m',[0,.35,0],0x215f89);
+   [xf,xF,xR].forEach(x=>{const tk=cyl(.015,1,0x888888);tk.position.set(x,.5,o.gr==1?1.3:1.65);grp.add(tk)});
    step=t=>{piv.rotation.z=.04*Math.sin(t*1.6)}}
   if(mode==='q'){const beam=new T.Mesh(new T.BoxGeometry(7,.25,.6),M(0x555555));beam.position.y=5;grp.add(beam);
    const pul=(x,y,c)=>{const p=cyl(.42,.18,c);p.rotation.x=PI/2;p.position.set(x,y,0);grp.add(p);return p};
@@ -206,15 +212,18 @@ function init3d(){const T=THREE,host=$('v3c'),w=host.clientWidth||600,h=host.cli
     step=t=>{const y=1.2*(.5-.5*Math.cos(t*1.2)),yy=1.6+y;mp.forEach((p,j)=>{p.position.y=yy;p.rotation.z=-y*3});fp.forEach(p=>p.rotation.z=y*3);bar.position.set(0,yy-.45,0);b.position.set(0,yy-1.05,0);
      ropes.forEach((rp,j)=>{const top=o.tp==1?5:4.3;setRope(rp[0],xs[j]-.42,yy,top);setRope(rp[1],xs[j]+.42,yy,o.tp==1?3.6-y*0:top)});
      if(o.tp==1){setRope(fr,xe,yy,yy+1.5);af.position.set(xe,yy+1.5,0);lab.position.set(xe+1.2,yy+2,0)}else{const e=Math.min(1.6,y*o.n*.6);setRope(fr,xe,4.72,2.2-e);af.position.set(xe,2.2-e,0);lab.position.set(xe+1.3,1.9-e,0)}}}}
+  if(mode==='q'){dim3([-2.6,.2,0],[-2.6,3.2,0],'h = '+nn(o.h)+' m',[-.9,0,0],0x215f89);const ls=label(T,'corda: '+f4(r.s)+' m','#c0392b');ls.scale.multiplyScalar(.8);ls.position.set(-2.6,3.8,0);grp.add(ls)}
   if(mode==='t'){const s=Math.min(1.6/o.rm,.08),rc=Math.max(.2,o.rc*s),rm=Math.max(rc+.3,o.rm*s);
    [-.9,.9].forEach(z=>{const p=new T.Mesh(new T.BoxGeometry(.25,3.6,.25),M(0x888888));p.position.set(0,1.8,z);grp.add(p)});
    const D=new T.Group();D.position.set(0,3.6,0);grp.add(D);const dr=cyl(rc,1.6,0xb98a55);dr.rotation.x=PI/2;D.add(dr);const ax=cyl(.06,2.6,0x999999);ax.rotation.x=PI/2;D.add(ax);
    const arm=new T.Mesh(new T.BoxGeometry(rm,.12,.12),M(0x555555));arm.position.set(rm/2,0,1.3);D.add(arm);const hd=cyl(.08,.5,0xc0392b);hd.rotation.x=PI/2;hd.position.set(rm,0,1.55);D.add(hd);
-   const rp=rope(),b=crate(.8);const l1=label(T,'F = '+f4(r.F)+' N','#c0392b');l1.position.set(2.6,4.6,1);grp.add(l1);const l2=label(T,'R = '+f4(r.R)+' N','#215f89');l2.position.set(2.6,1.2,0);grp.add(l2);
+   const rp=rope(),b=crate(.8);const l1=label(T,'F = '+f4(r.F)+' N','#c0392b');l1.position.set(2.8,4.3,1);grp.add(l1);const l2=label(T,'R = '+f4(r.R)+' N','#215f89');l2.position.set(2.6,1.2,0);grp.add(l2);
+   dim3([0,3.6+rc+.3,1.9],[rc,3.6+rc+.3,1.9],'r cilindre = '+nn(o.rc)+' cm',[-.9,.4,0],0x8a5a00);dim3([0,3.6-rc-.35,1.9],[rm,3.6-rc-.35,1.9],'r maneta = '+nn(o.rm)+' cm',[.3,-.4,0],0xc0392b);dim3([-1.2,.2,0],[-1.2,2.6,0],'h = '+nn(o.h)+' m',[-.9,0,0],0x215f89);
    step=t=>{const a=t*1.5;D.rotation.z=a;const y=(a*rc)%2.2;b.position.set(rc,.35+y,0);setRope(rp,rc,.7+y,3.6)}}
   if(mode==='i'){const ang=Math.asin(Math.min(.97,o.h/o.L)),Lp=8,x1=Lp*Math.cos(ang),y1=Lp*Math.sin(ang),sc3=Math.min(1,3.6/y1);
    const sh=new T.Shape();sh.moveTo(0,0);sh.lineTo(x1*sc3,0);sh.lineTo(x1*sc3,y1*sc3);sh.lineTo(0,0);const wd=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:2,bevelEnabled:false}),M(0xf6d55c,{roughness:.8,metalness:0}));wd.position.set(-x1*sc3/2,0,-1);grp.add(wd);
-   const b=crate(.8);const a=arr([Math.cos(ang),Math.sin(ang),0],aL(r.F),0xc0392b);const lab=label(T,'F = '+f4(r.F)+' N','#c0392b');grp.add(lab);const l2=label(T,'h = '+nn(o.h)+' m · L = '+nn(o.L)+' m');l2.position.set(0,y1*sc3+1,0);grp.add(l2);
+   const b=crate(.8);const a=arr([Math.cos(ang),Math.sin(ang),0],aL(r.F),0xc0392b);const lab=label(T,'F = '+f4(r.F)+' N','#c0392b');grp.add(lab);
+   {const X0=-x1*sc3/2,X1=X0+x1*sc3,Y1=y1*sc3,nx=-Math.sin(ang)*1.3,ny=Math.cos(ang)*1.3;dim3([X1+.4,0,1.05],[X1+.4,Y1,1.05],'h = '+nn(o.h)+' m',[.8,0,0],0x215f89);dim3([X0+nx,ny,1.05],[X1+nx,Y1+ny,1.05],'L = '+nn(o.L)+' m',[-.3,.45,0],0x222222)}
    step=t=>{const u=.1+.65*(.5-.5*Math.cos(t*.9)),px=-x1*sc3/2+u*x1*sc3,py=u*y1*sc3;const nx=-Math.sin(ang)*.4,ny=Math.cos(ang)*.4;b.position.set(px+nx,py+ny,0);b.rotation.z=ang;a.position.set(px+nx+Math.cos(ang)*.5,py+ny+Math.sin(ang)*.5,0);lab.position.set(px,py+1.4,0)}}};
  V3.render=t=>{step(t);ctl.update();rd.render(sc,cam)};
  V3.resize=()=>{const a=host.clientWidth,b=host.clientHeight;if(!a||!b)return;rd.setSize(a,b);cam.aspect=a/b;cam.updateProjectionMatrix()};
