@@ -63,6 +63,43 @@ var TYPES={
      'E = '+f4(E)+' · 3,6 MJ = <span class="res">'+f4(EJ/1e6)+' MJ</span>',
      'cost = '+f4(E)+' · '+n(preu)+' = <span class="res">'+f4(cost)+' €</span>']};
  }},
+ diametre:{nom:'Fil donat el diàmetre',nivell:'b',gen:function(){
+   var m=rnd([['constantà',0.49,'el reòstat d\'un laboratori'],['ferro',0.1,'una tanca elèctrica'],['tungstè',0.055,'una resistència de prova'],['manganina',0.43,'una resistència de precisió']]);
+   var d=rnd([0.3,0.4,0.5,0.6,1,1.2]),L=rnd([2,3,4,6,8,12,15]),U=rnd([6,9,12,24]);
+   var S=Math.PI*d*d/4,R=m[1]*L/S,I=U/R,P=U*I;
+   return {tit:'Fil de '+m[0],
+    enun:'Per a '+m[2]+' es fa servir un fil de <b>'+m[0]+'</b> (ρ = '+n(m[1])+' Ω·mm²/m) de <b>'+L+' m</b> de llargada i <b>'+n(d)+' mm</b> de diàmetre, connectat a una font de <b>'+U+' V</b>.',
+    ans:[['Secció','mm²',S],['Resistència','Ω',R],['Intensitat','A',I],['Potència','W',P]],
+    sol:['S = π·d²/4 = π · '+n(d)+'² / 4 = <span class="res">'+f4(S)+' mm²</span> (el diàmetre en mm dona la secció en mm²)',
+     'R = ρ·L/S = '+n(m[1])+' · '+L+' / '+f4(S)+' = <span class="res">'+f4(R)+' Ω</span>',
+     'I = U/R = '+U+' / '+f4(R)+' = <span class="res">'+f4(I)+' A</span>',
+     'P = U·I = '+U+' · '+f4(I)+' = <span class="res">'+f4(P)+' W</span>']};
+ }},
+ deduir:{nom:'Troba la resistència que falta',nivell:'p',gen:function(){
+   var R1=rnd([2,6,7,9,10]),R2=rnd([10,15,20,30,40]),Rp=rnd([4,6,8]);if(Rp>=R2)R2=Rp*rnd([2,3,5]);var R3=1/(1/Rp-1/R2),I=rnd([0.5,1.5,2,2.5]);var U=I*(R1+Rp),Up=Rp*I,I2=Up/R2,I3=Up/R3;
+   return {tit:'Troba la resistència que falta',
+    enun:'Una resistència R<sub>1</sub> = '+R1+' Ω està en sèrie amb un paral·lel format per R<sub>2</sub> = '+R2+' Ω i una resistència R<sub>3</sub> desconeguda. Tot el conjunt està connectat a <b>'+f4(U)+' V</b> i un amperímetre a la sortida de la font marca <b>'+n(I)+' A</b>.',
+    ans:[['Tensió a R<sub>1</sub>','V',R1*I],['Tensió al paral·lel','V',Up],['I<sub>2</sub>','A',I2],['I<sub>3</sub>','A',I3],['R<sub>3</sub>','Ω',R3]],
+    sol:['U<sub>1</sub> = R<sub>1</sub>·I = '+R1+' · '+n(I)+' = <span class="res">'+f4(R1*I)+' V</span>',
+     'Kirchhoff de malla: U<sub>p</sub> = U − U<sub>1</sub> = '+f4(U)+' − '+f4(R1*I)+' = <span class="res">'+f4(Up)+' V</span>',
+     'I<sub>2</sub> = U<sub>p</sub>/R<sub>2</sub> = '+f4(Up)+' / '+R2+' = <span class="res">'+f4(I2)+' A</span>',
+     'Nus: I<sub>3</sub> = I − I<sub>2</sub> = '+n(I)+' − '+f4(I2)+' = <span class="res">'+f4(I3)+' A</span>',
+     'R<sub>3</sub> = U<sub>p</sub>/I<sub>3</sub> = '+f4(Up)+' / '+f4(I3)+' = <span class="res">'+f4(R3)+' Ω</span>']};
+ }},
+ calor:{nom:'Energia i calor en un circuit',nivell:'p',gen:function(){
+   var U=rnd([18,30,36,40,54]),R1=rnd([3,4.5,6,9]),R2=rnd([15,18,30,45]),R3=rnd([10,20,36,90]);
+   var Rp=1/(1/R2+1/R3),Req=R1+Rp,I=U/Req,Up=Rp*I,P1=R1*I*I,P2=Up*Up/R2,P3=Up*Up/R3,Pt=U*I,h=rnd([1.5,3,4,5]),mi=rnd([5,15,20,30]);
+   var E=Pt*h/1000,Q=P1*mi*60/1000;
+   return {tit:'Energia i calor en un circuit mixt',
+    enun:'Un equip de <b>'+U+' V</b> té una resistència R<sub>1</sub> = '+n(R1)+' Ω en sèrie amb un paral·lel de R<sub>2</sub> = '+R2+' Ω i R<sub>3</sub> = '+R3+' Ω. Funciona <b>'+n(h)+' h</b> seguides.',
+    ans:[['Intensitat total','A',I],['Potència de R<sub>1</sub>','W',P1],['Potència total','W',Pt],['Energia consumida','kWh',E],['Calor de R<sub>1</sub> en '+mi+' min','kJ',Q]],
+    sol:['R<sub>p</sub> = 1/(1/'+R2+' + 1/'+R3+') = '+f4(Rp)+' Ω · R<sub>eq</sub> = '+n(R1)+' + '+f4(Rp)+' = '+f4(Req)+' Ω',
+     'I = U/R<sub>eq</sub> = '+U+' / '+f4(Req)+' = <span class="res">'+f4(I)+' A</span>',
+     'P<sub>1</sub> = R<sub>1</sub>·I² = '+n(R1)+' · '+f4(I)+'² = <span class="res">'+f4(P1)+' W</span> · P<sub>2</sub> = '+f4(P2)+' W · P<sub>3</sub> = '+f4(P3)+' W',
+     'P<sub>total</sub> = U·I = '+U+' · '+f4(I)+' = <span class="res">'+f4(Pt)+' W</span> (= P<sub>1</sub> + P<sub>2</sub> + P<sub>3</sub>)',
+     'E = P·t = '+f4(Pt/1000)+' kW · '+n(h)+' h = <span class="res">'+f4(E)+' kWh</span>',
+     'Q = R<sub>1</sub>·I²·t = '+f4(P1)+' W · '+(mi*60)+' s = '+f4(P1*mi*60)+' J = <span class="res">'+f4(Q)+' kJ</span>']};
+ }},
  generador:{nom:'Generador real',nivell:'b',gen:function(){
    var e=rnd([4.5,6,9,12,24]),r=rnd([0.2,0.4,0.6,1.5]),R=rnd([2.5,3.5,4.5,6.5,7.5,11]);
    var I=e/(R+r),U=e-r*I,eta=U/e*100,Pr=r*I*I;
