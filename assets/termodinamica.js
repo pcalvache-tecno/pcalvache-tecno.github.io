@@ -29,8 +29,8 @@ window.BLOC={titol:'Termodinàmica i màquines tèrmiques',tipus:{
   return {tit:'Consum d\'un vehicle',enun:'Un vehicle de <b>'+m+' kg</b> arrenca i arriba a <b>'+kmh+' km/h</b> en pla. El motor té un rendiment del <b>'+Math.round(eta*100)+' %</b> i crema '+fu[0]+' (P<sub>c</sub> = '+fu[1]+' MJ/kg, ρ = '+n(fu[2])+' kg/L, '+n(fu[3])+' kg de CO₂ per litre). Negligiu els fregaments.',
    ans:[['Treball del motor','kJ',W/1000],['Energia del combustible','kJ',Q/1000],['Volum de combustible','mL',V*1000],['CO₂ emès','g',co2*1000]],
    sol:[P('Velocitat en m/s','','v = km/h / 3,6',kmh+' / 3,6','v = '+f4(v)+' m/s'),
-    P('Treball del motor','Tot el treball es converteix en energia cinètica.','W = ½·m·v²','0,5 · '+m+' · '+f4(v)+'²','W = '+f4(W/1000)+' kJ'),
-    P('Energia del combustible','El motor només aprofita una part (rendiment).','Q = W / η',f4(W)+' / '+n(eta),'Q = '+f4(Q/1000)+' kJ'),
+    P('Treball del motor','Tot el treball es converteix en energia cinètica.','W = ½·m·v²','0,5 · '+m+' · '+f4(v)+'²','W = '+f4(W)+' J = '+f4(W/1000)+' kJ'),
+    P('Energia del combustible','El motor només aprofita una part (rendiment).','Q = W / η',f4(W)+' / '+n(eta),'Q = '+f4(Q)+' J = '+f4(Q/1000)+' kJ'),
     P('Massa i volum de combustible','','m = Q / P<sub>c</sub> ; V = m / ρ','m = '+f4(Q)+' / '+fu[1]+'·10⁶ = '+f4(mg*1000)+' g · V = '+f4(mg)+' / '+n(fu[2]),'V = '+f4(V*1000)+' mL'),
     P('CO₂ emès','','m<sub>CO₂</sub> = V · factor',f4(V)+' L · '+n(fu[3]),f4(co2*1000)+' g')]};
  }},
@@ -49,7 +49,7 @@ window.BLOC={titol:'Termodinàmica i màquines tèrmiques',tipus:{
   var Q=V*4180*(tf-t0),E=Q/eta,t=E/(Pw*1000);
   return {tit:'Escalfador d\'aigua',enun:'Un escalfador elèctric de <b>'+n(Pw)+' kW</b> i rendiment del <b>'+Math.round(eta*100)+' %</b> escalfa <b>'+V+' L</b> d\'aigua de <b>'+t0+' °C</b> a <b>'+tf+' °C</b>. Preneu c = 4180 J/(kg·K) i 1 L d\'aigua = 1 kg.',
    ans:[['Calor que rep l\'aigua','MJ',Q/1e6],['Energia elèctrica consumida','kWh',E/3.6e6],['Temps d\'escalfament','min',t/60]],
-   sol:[P('Calor sensible','Un increment de °C és igual que un increment de K.','Q = m·c·ΔT',V+' · 4180 · ('+tf+' − '+t0+')','Q = '+f4(Q/1e6)+' MJ'),
+   sol:[P('Calor sensible','Un increment de °C és igual que un increment de K.','Q = m·c·ΔT',V+' · 4180 · ('+tf+' − '+t0+')','Q = '+f4(Q)+' J = '+f4(Q/1e6)+' MJ'),
     P('Energia elèctrica','L\'escalfador perd una part de l\'energia.','E = Q / η',f4(Q)+' / '+n(eta)+' = '+f4(E)+' J','E = '+f4(E/3.6e6)+' kWh'),
     P('Temps','','t = E / P',f4(E)+' / '+n(Pw*1000),'t = '+f4(t)+' s = '+f4(t/60)+' min')]};
  }}

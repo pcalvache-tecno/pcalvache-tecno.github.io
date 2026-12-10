@@ -33,10 +33,10 @@ var TYPES={
     ans:[['R de la línia','Ω',RL],['I','A',I],['U al receptor','V',Ur],['Pèrdues a la línia','W',PL],['Rendiment','%',eta]],
     sol:['L = 2 · '+d+' = '+L+' m (anada i tornada)',
      'R<sub>L</sub> = ρ·L/S = '+n(m[1])+' · '+L+' / '+n(S)+' = <span class="res">'+f4(RL)+' Ω</span>',
-     'I = U/(R + R<sub>L</sub>) = 230 / '+f4(R+RL)+' = <span class="res">'+f4(I)+' A</span>',
+     'I = U/(R + R<sub>L</sub>) = 230 / ('+R+' + '+f4(RL)+') = 230 / '+f4(R+RL)+' = <span class="res">'+f4(I)+' A</span>',
      'U<sub>receptor</sub> = R·I = '+R+' · '+f4(I)+' = <span class="res">'+f4(Ur)+' V</span> (caiguda a la línia: '+f4(dU)+' V)',
      'P<sub>L</sub> = R<sub>L</sub>·I² = '+f4(RL)+' · '+f4(I)+'² = <span class="res">'+f4(PL)+' W</span>',
-     'η = P<sub>receptor</sub> / P<sub>total</sub> = '+f4(Pr)+' / '+f4(Pr+PL)+' = <span class="res">'+f4(eta)+' %</span>']};
+     'P<sub>receptor</sub> = R·I² = '+R+' · '+f4(I)+'² = '+f4(Pr)+' W','P<sub>total</sub> = P<sub>receptor</sub> + P<sub>L</sub> = '+f4(Pr)+' + '+f4(PL)+' = '+f4(Pr+PL)+' W (també U·I = 230 · '+f4(I)+')','η = P<sub>receptor</sub> / P<sub>total</sub> = '+f4(Pr)+' / '+f4(Pr+PL)+' = <span class="res">'+f4(eta)+' %</span>']};
  }},
  seccio:{nom:'Secció del cable',nivell:'p',gen:function(){
    var m=rnd([['coure',0.0171],['alumini',0.0282]]),P=rnd([1150,2300,3450,4600,5750]),U=230,d=rnd([15,20,25,30,40,50]),pc=rnd([1.5,2,3,5]);
@@ -95,7 +95,7 @@ var TYPES={
     ans:[['Intensitat total','A',I],['Potència de R<sub>1</sub>','W',P1],['Potència total','W',Pt],['Energia consumida','kWh',E],['Calor de R<sub>1</sub> en '+mi+' min','kJ',Q]],
     sol:['R<sub>p</sub> = 1/(1/'+R2+' + 1/'+R3+') = '+f4(Rp)+' Ω · R<sub>eq</sub> = '+n(R1)+' + '+f4(Rp)+' = '+f4(Req)+' Ω',
      'I = U/R<sub>eq</sub> = '+U+' / '+f4(Req)+' = <span class="res">'+f4(I)+' A</span>',
-     'P<sub>1</sub> = R<sub>1</sub>·I² = '+n(R1)+' · '+f4(I)+'² = <span class="res">'+f4(P1)+' W</span> · P<sub>2</sub> = '+f4(P2)+' W · P<sub>3</sub> = '+f4(P3)+' W',
+     'P<sub>1</sub> = R<sub>1</sub>·I² = '+n(R1)+' · '+f4(I)+'² = <span class="res">'+f4(P1)+' W</span>','U<sub>p</sub> = R<sub>p</sub>·I = '+f4(Rp)+' · '+f4(I)+' = '+f4(Up)+' V → P<sub>2</sub> = U<sub>p</sub>²/R<sub>2</sub> = '+f4(Up)+'²/'+R2+' = '+f4(P2)+' W · P<sub>3</sub> = '+f4(Up)+'²/'+R3+' = '+f4(P3)+' W',
      'P<sub>total</sub> = U·I = '+U+' · '+f4(I)+' = <span class="res">'+f4(Pt)+' W</span> (= P<sub>1</sub> + P<sub>2</sub> + P<sub>3</sub>)',
      'E = P·t = '+f4(Pt/1000)+' kW · '+n(h)+' h = <span class="res">'+f4(E)+' kWh</span>',
      'Q = R<sub>1</sub>·I²·t = '+f4(P1)+' W · '+(mi*60)+' s = '+f4(P1*mi*60)+' J = <span class="res">'+f4(Q)+' kJ</span>']};

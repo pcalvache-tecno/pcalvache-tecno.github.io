@@ -37,7 +37,7 @@ window.BLOC={titol:'Pneumàtica i oleohidràulica',tipus:{
   return {tit:'Cilindre oleohidràulic i bomba',enun:'Un cilindre oleohidràulic de <b>'+D+' mm</b> ha de fer <b>'+(F/1000)+' kN</b> a <b>'+n(v)+' m/s</b>. La bomba té un rendiment del <b>'+Math.round(eta*100)+' %</b>.',
    ans:[['Pressió de l\'oli','bar',p/1e5],['Cabal','L/min',Q*60000],['Potència hidràulica','W',Ph],['Potència del motor','W',Pm]],
    sol:[P('Superfície','','S = π·D²/4','π·'+n(D/1000)+'²/4','S = '+f4(S)+' m²'),
-    P('Pressió','','p = F / S',F+' / '+f4(S),f4(p)+' Pa = '+f4(p/1e5)+' bar'),
+    P('Pressió','Força en N: F = '+(F/1000)+' kN = '+F+' N.','p = F / S',F+' / '+f4(S),f4(p)+' Pa = '+f4(p/1e5)+' bar'),
     P('Cabal','El cabal és el volum que entra al cilindre cada segon.','Q = v · S ; 1 m³/s = 60 000 L/min',n(v)+' · '+f4(S)+' = '+f4(Q)+' m³/s','Q = '+f4(Q*60000)+' L/min'),
     P('Potències','Comprova-ho amb P = F·v.','P = p·Q ; P<sub>motor</sub> = P/η',f4(p)+' · '+f4(Q)+' · P<sub>motor</sub> = '+f4(Ph)+' / '+n(eta),'P = '+f4(Ph)+' W · P<sub>motor</sub> = '+f4(Pm)+' W')]};
  }}
